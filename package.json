@@ -6,7 +6,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write",
+    "verify": "astro check && eslint . && astro build"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.2.1",
@@ -45,5 +50,9 @@
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.28.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "globals": "^17.15.0"
   }
 }

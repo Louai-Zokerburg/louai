@@ -1,4 +1,4 @@
-// @ts-ignore
+// @ts-expect-error markdown-it ships no types
 import MarkdownIt from 'markdown-it';
 
 const md = new MarkdownIt();
