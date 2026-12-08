@@ -3,9 +3,9 @@ export const PROFILE_INFO = {
   logo: 'Louai.b',
   slogan: 'Coding, Creativity, Coffee...',
   terminal: [
-    "ship --at activepieces --ai",
-    "blog --series backend-journey",
-    "brew coffee --shots=2 --loop",
+    "ship ai --at activepieces",
+    "blog --today-i-learned",
+    "train boxing --rounds 12",
   ],
   currently: [
     "Building AI-first workflow automation at **[Activepieces](https://activepieces.com)**.",
