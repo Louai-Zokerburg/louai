@@ -39,10 +39,8 @@ const panelId = `position-${`${position.title}-${position.year}`
     >
       <div class="overflow-hidden">
         <div
-          set:html={markdownToHtml(
-            position.description,
-            "ml-7 text-sm leading-7"
-          )}
+          class="ml-7 max-w-[65ch] text-sm leading-6 text-foreground/80 [&_li]:relative [&_li]:pl-5 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:font-mono [&_li]:before:text-brand [&_li]:before:content-['▸'] [&_strong]:font-medium [&_strong]:text-foreground [&_ul]:space-y-2.5"
+          set:html={markdownToHtml(position.description, "")}
         />
 
         {
