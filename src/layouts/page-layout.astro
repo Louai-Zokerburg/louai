@@ -1,5 +1,4 @@
 ---
-import { capitalizeFirstLetter } from "@/lib/utils";
 import Layout from "./layout.astro";
 
 import Navbar from "@/components/navbar/index.astro";
@@ -8,7 +7,6 @@ import LinkBtn from "@/components/ui/link-btn.astro";
 import Pattern from "@/components/ui/pattern.astro";
 
 import Box from "@/components/box/index.astro";
-import BoxTitle from "@/components/box/title.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxContent from "@/components/box/content.astro";
 
@@ -43,11 +41,7 @@ const path = Astro.url.pathname.replace(/\/$/, "");
     </Pattern>
 
     <Box>
-      <BoxHeader eyebrow={`~${path}`}>
-        <BoxTitle className="text-2xl !font-black"
-          >{capitalizeFirstLetter(title)}</BoxTitle
-        >
-      </BoxHeader>
+      <BoxHeader eyebrow={`~${path}`} level={1} />
       <BoxContent>
         {description}
       </BoxContent>

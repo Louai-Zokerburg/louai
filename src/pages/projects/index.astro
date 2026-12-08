@@ -4,7 +4,6 @@ import PageLayout from "@/layouts/page-layout.astro";
 
 import Box from "@/components/box/index.astro";
 import BoxHeader from "@/components/box/header.astro";
-import BoxTitle from "@/components/box/title.astro";
 import { getCollection } from "astro:content";
 import ProjectItem from "@/components/sections/projects/project-item.astro";
 
@@ -20,9 +19,7 @@ const sideProjects = projects.filter(project => project.data.type === "side");
 >
   <Pattern />
   <Box>
-    <BoxHeader eyebrow="core">
-      <BoxTitle> Built to Last </BoxTitle>
-    </BoxHeader>
+    <BoxHeader eyebrow="built to last" />
 
     {coreProjects.map(item => <ProjectItem project={item} />)}
   </Box>
@@ -32,9 +29,7 @@ const sideProjects = projects.filter(project => project.data.type === "side");
       <>
         <Pattern />
         <Box>
-          <BoxHeader eyebrow="side">
-            <BoxTitle>Side Hustles</BoxTitle>
-          </BoxHeader>
+          <BoxHeader eyebrow="side hustles" />
           {sideProjects.map(item => (
             <ProjectItem project={item} />
           ))}

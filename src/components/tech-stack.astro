@@ -1,7 +1,6 @@
 ---
 import Box from "@/components/box/index.astro";
 import BoxHeader from "@/components/box/header.astro";
-import BoxTitle from "@/components/box/title.astro";
 import BoxContent from "@/components/box/content.astro";
 import { TECH_STACK, TECH_STACK_CATEGORIES } from "@/lib/constants/tech-stack";
 
@@ -12,9 +11,7 @@ const groups = TECH_STACK_CATEGORIES.map(category => ({
 ---
 
 <Box>
-  <BoxHeader eyebrow="stack">
-    <BoxTitle>Tech Stack</BoxTitle>
-  </BoxHeader>
+  <BoxHeader eyebrow="tech stack" />
   <BoxContent className="space-y-5">
     {
       groups.map(group => (

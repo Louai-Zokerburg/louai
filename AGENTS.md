@@ -54,7 +54,7 @@ Every page follows the same shape. Copy it, do not invent a new layout.
 - `Layout` (head, meta, OG, theme) → `PageLayout` / `ArticleLayout` / `ProjectLayout` add the navbar, footer and back link.
 - Content column is `max-w-3xl` with `md:border-x`.
 - Sections are `Box` > `BoxHeader` > `BoxTitle` + `BoxContent` (`src/components/box/`), separated by `<Pattern />`.
-- `BoxHeader` takes an optional `eyebrow` (`<BoxHeader eyebrow="about">`), rendered as a mono `// about` label above the title. Every section header has one.
+- **One heading per section: the small mono label.** `<BoxHeader eyebrow="latest articles" />` renders `// latest articles` as the section's `<h2>` (`level={1}` for the page header in `PageLayout`). Never add a big `BoxTitle` under a label; Louai rejected the double title. `BoxTitle` is only for an article's or project's own title on its page.
 - Home order (`src/pages/index.astro`): Banner → Profile → About → Currently → Experience → Featured projects (the `core` ones) → Latest articles (3 newest) → Tech stack.
 - **Lists are rows, not cards.** `ProjectItem` and `ArticleItem` share one shape: icon column, title with a chevron, description, badges, and a `ListThumbnail` on the right from `md:` up. `ListThumbnail` shows the image, or a muted box with the item's icon when there is none. Louai rejected card grids and compact one-line indexes, so do not bring them back.
 - **Site search** is Pagefind (`src/integrations/pagefind.ts` builds the index in `astro:build:done` and serves it in `pnpm dev`; `src/components/search.astro` is the ⌘K / `/` dialog in the navbar). Only pages with `data-pagefind-body` are indexed: home, articles and projects. Repeated lists inside them are wrapped in `data-pagefind-ignore`. Set the result title with `data-pagefind-meta="title"` and the label with `data-pagefind-meta="type:..."`, one meta per element (Pagefind does not split `a:1, b:2`). In dev, search needs one `pnpm build` first.
@@ -73,6 +73,8 @@ Every page follows the same shape. Copy it, do not invent a new layout.
 - Every `getCollection("blog")` call must filter `({ data }) => !data.draft`, or drafts leak into lists and get their own pages.
 - Each banner command in `PROFILE_INFO.terminal` must be 29 characters or fewer. With the `~/louai $ ` prompt that is one line at desktop width; anything longer wraps mid-typing. `src/lib/terminal.ts` colours the first word, `--flags` and `"strings"`.
 - Only the first position of the first company starts expanded (`openFirstPosition` in `experience.astro` → `defaultOpen` in `position-item.astro`).
+- Inside a JSX expression or a dynamic tag like `<Heading>`, a literal `//` in markup becomes a JS comment and silently drops the rest of the line. Write `{"//"}`.
+- The global `h1, h2, h3 { font-family: Roboto Condensed }` rule is unlayered too, so a heading needs `!font-mono` to be mono.
 - Lighthouse in `pnpm dev` reports fake layout shift, because Vite injects CSS with JS. Measure on `pnpm build && pnpm preview`.
 - `.prettierignore` is an allowlist: it ignores everything except `src`, `public` and a few config files.
 

@@ -6,7 +6,6 @@ import PageLayout from "@/layouts/page-layout.astro";
 import Pattern from "@/components/ui/pattern.astro";
 
 import Box from "@/components/box/index.astro";
-import BoxTitle from "@/components/box/title.astro";
 import BoxHeader from "@/components/box/header.astro";
 
 export async function getStaticPaths() {
@@ -35,9 +34,7 @@ const description = `Exploring ${category} insights, lessons, and discoveries fr
   <Pattern />
 
   <Box>
-    <BoxHeader>
-      <BoxTitle>Articles</BoxTitle>
-    </BoxHeader>
+    <BoxHeader eyebrow="articles" />
     <div class="flex w-full flex-col">
       {categoryArticles.map(article => <ArticleItem article={article} />)}
     </div>

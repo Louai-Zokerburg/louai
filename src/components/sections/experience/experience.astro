@@ -1,7 +1,6 @@
 ---
 import Box from "@/components/box/index.astro";
 import BoxHeader from "@/components/box/header.astro";
-import BoxTitle from "@/components/box/title.astro";
 import BoxContent from "@/components/box/content.astro";
 
 import { EXPERIENCES } from "@/lib/constants/experience";
@@ -9,9 +8,7 @@ import ExperienceItem from "./experience-item.astro";
 ---
 
 <Box>
-  <BoxHeader eyebrow="experience">
-    <BoxTitle> Experience </BoxTitle>
-  </BoxHeader>
+  <BoxHeader eyebrow="experience" />
   <BoxContent className="px-0">
     {
       EXPERIENCES.map((experience, index) => (

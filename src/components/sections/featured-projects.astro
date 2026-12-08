@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 
 import Box from "@/components/box/index.astro";
 import BoxHeader from "@/components/box/header.astro";
-import BoxTitle from "@/components/box/title.astro";
 import ProjectItem from "@/components/sections/projects/project-item.astro";
 
 const projects = await getCollection(
@@ -15,9 +14,7 @@ const featured = projects.slice(0, 3);
 ---
 
 <Box>
-  <BoxHeader eyebrow="projects">
-    <BoxTitle>Featured Projects</BoxTitle>
-  </BoxHeader>
+  <BoxHeader eyebrow="featured projects" />
   {featured.map(project => <ProjectItem project={project} />)}
   <a
     href="/projects"

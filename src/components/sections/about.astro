@@ -4,14 +4,11 @@ import MarkdownRenderer from "@/components/ui/markdown-renderer.astro";
 
 import Box from "@/components/box/index.astro";
 import BoxHeader from "@/components/box/header.astro";
-import BoxTitle from "@/components/box/title.astro";
 import BoxContent from "@/components/box/content.astro";
 ---
 
 <Box>
-  <BoxHeader eyebrow="about">
-    <BoxTitle> About </BoxTitle>
-  </BoxHeader>
+  <BoxHeader eyebrow="about" />
   <BoxContent>
     <MarkdownRenderer
       className="text-sm leading-7 font-medium"
