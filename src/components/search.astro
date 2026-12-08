@@ -455,8 +455,8 @@ const entries: SearchEntry[] = [
       if (option instanceof HTMLButtonElement) {
         option.type = "button";
         option.addEventListener("click", () => {
-          runAction(row.action);
           dialog.close();
+          runAction(row.action);
         });
       }
 
