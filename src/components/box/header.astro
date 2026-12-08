@@ -2,17 +2,21 @@
 interface Props {
   className?: string;
   eyebrow?: string;
+  id?: string;
   level?: 1 | 2;
 }
 
-const { className, eyebrow, level = 2 } = Astro.props;
+const { className, eyebrow, id, level = 2 } = Astro.props;
 const Heading = level === 1 ? "h1" : "h2";
 ---
 
 <div class:list={["relative px-4", eyebrow ? "pt-4" : "py-2", className]}>
   {
     eyebrow && (
-      <Heading class="!font-mono text-sm font-normal text-muted-foreground">
+      <Heading
+        id={id}
+        class="scroll-mt-20 !font-mono text-sm font-normal text-muted-foreground"
+      >
         <span class="text-brand">{"//"}</span> {eyebrow}
       </Heading>
     )

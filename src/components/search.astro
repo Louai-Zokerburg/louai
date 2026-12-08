@@ -1,5 +1,164 @@
 ---
-import { Search } from "lucide-react";
+import { getCollection } from "astro:content";
+import {
+  Briefcase,
+  CornerDownLeft,
+  ExternalLink,
+  FileText,
+  FolderCode,
+  Hash,
+  NotebookPen,
+  Search,
+  SunMoon,
+  TextSearch,
+} from "lucide-react";
+
+import { EXPERIENCES } from "@/lib/constants/experience";
+import { SOCIAL_LINKS } from "@/lib/constants";
+
+type SearchEntry = {
+  group: string;
+  title: string;
+  subtitle?: string;
+  url?: string;
+  action?: "toggle-theme";
+  keywords?: string;
+  icon: string;
+  external?: boolean;
+  pinned?: boolean;
+};
+
+const articles = (
+  await getCollection("blog", ({ data }) => !data.draft)
+).toSorted(
+  (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime()
+);
+const projects = await getCollection("projects");
+
+const entries: SearchEntry[] = [
+  { group: "pages", title: "Home", url: "/", icon: "page", pinned: true },
+  {
+    group: "pages",
+    title: "Articles",
+    subtitle: "all articles, series and categories",
+    url: "/articles",
+    keywords: "blog posts writing",
+    icon: "page",
+    pinned: true,
+  },
+  {
+    group: "pages",
+    title: "Projects",
+    subtitle: "things I built",
+    url: "/projects",
+    keywords: "portfolio work",
+    icon: "page",
+    pinned: true,
+  },
+  ...[
+    ...new Set(
+      articles
+        .map(article => article.data.series)
+        .filter(series => series !== undefined)
+    ),
+  ].map(series => ({
+    group: "pages",
+    title: `${series.replaceAll("-", " ")} series`,
+    subtitle: "articles in reading order",
+    url: `/articles?series=${series}`,
+    icon: "page",
+  })),
+  ...[
+    { title: "About", id: "about", keywords: "bio who" },
+    { title: "Now", id: "now", keywords: "currently doing" },
+    { title: "Experience", id: "experience", keywords: "work jobs career cv" },
+    { title: "Featured projects", id: "featured-projects", keywords: "" },
+    { title: "Latest articles", id: "latest-articles", keywords: "blog" },
+    {
+      title: "Tech stack",
+      id: "tech-stack",
+      keywords: "skills tools languages",
+    },
+  ].map(section => ({
+    group: "sections",
+    title: section.title,
+    subtitle: "home",
+    url: `/#${section.id}`,
+    keywords: section.keywords,
+    icon: "section",
+    pinned: true,
+  })),
+  {
+    group: "sections",
+    title: "Built to last",
+    subtitle: "projects",
+    url: "/projects#built-to-last",
+    keywords: "core projects",
+    icon: "section",
+  },
+  {
+    group: "sections",
+    title: "Side hustles",
+    subtitle: "projects",
+    url: "/projects#side-hustles",
+    keywords: "side projects",
+    icon: "section",
+  },
+  ...articles.map(article => ({
+    group: "articles",
+    title: article.data.title,
+    subtitle: article.data.category.replaceAll("-", " "),
+    url: `/articles/${article.id}`,
+    keywords: [...article.data.tags, article.data.series ?? ""].join(" "),
+    icon: "article",
+  })),
+  ...projects.map(project => ({
+    group: "projects",
+    title: project.data.name,
+    subtitle: project.data.type === "core" ? "built to last" : "side hustle",
+    url: `/projects/${project.id}`,
+    keywords: project.data.technologies.join(" "),
+    icon: "project",
+  })),
+  ...EXPERIENCES.map(experience => ({
+    group: "experience",
+    title: experience.company,
+    subtitle: experience.positions[0]?.title,
+    url: "/#experience",
+    keywords: experience.positions
+      .flatMap(position => [position.title, ...position.skills])
+      .join(" "),
+    icon: "work",
+  })),
+  {
+    group: "links",
+    title: "Resume",
+    subtitle: "Google Drive",
+    url: "https://drive.google.com/file/d/1c7-UIHy8GUvgj2XHuf7nfhUU4vpjRXSt/view?usp=sharing",
+    keywords: "cv pdf",
+    icon: "link",
+    external: true,
+    pinned: true,
+  },
+  ...SOCIAL_LINKS.map(link => ({
+    group: "links",
+    title: link.name === "X" ? "X (Twitter)" : link.name,
+    url: link.url,
+    keywords: "social contact",
+    icon: "link",
+    external: true,
+    pinned: true,
+  })),
+  {
+    group: "actions",
+    title: "Toggle theme",
+    subtitle: "light / dark",
+    action: "toggle-theme",
+    keywords: "dark light mode color",
+    icon: "theme",
+    pinned: true,
+  },
+];
 ---
 
 <button
@@ -17,41 +176,100 @@ import { Search } from "lucide-react";
 <dialog
   data-search-dialog
   aria-label="Search the site"
-  class="m-auto mt-[12vh] w-[min(640px,calc(100vw-2rem))] overflow-hidden rounded-lg border !border-solid bg-background p-0 text-foreground shadow-2xl backdrop:bg-background/70 backdrop:backdrop-blur-sm"
+  class="m-auto mt-[8vh] w-[min(620px,calc(100vw-2rem))] overflow-hidden rounded-xl border !border-solid bg-background p-0 text-foreground shadow-2xl backdrop:bg-background/70 backdrop:backdrop-blur-sm sm:mt-[12vh]"
 >
-  <div class="flex items-center gap-2 border-b !border-solid px-4">
+  <div class="flex items-center gap-3 border-b !border-solid px-4">
     <Search className="size-4 shrink-0 text-muted-foreground" />
     <input
-      type="search"
+      type="text"
+      role="combobox"
       data-search-input
-      aria-label="Search"
+      aria-label="Search pages, sections and content"
+      aria-expanded="true"
       aria-controls="search-results"
-      placeholder="Search articles, projects, experience…"
+      aria-autocomplete="list"
+      placeholder="Jump to a page, section, article…"
       autocomplete="off"
-      class="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:appearance-none"
+      spellcheck="false"
+      class="h-14 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
     />
-    <kbd class="rounded border px-1.5 font-mono text-xs text-muted-foreground"
+    <kbd
+      class="rounded border !border-solid px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground"
       >esc</kbd
     >
   </div>
-  <ul
+
+  <div
     id="search-results"
     data-search-results
     role="listbox"
     aria-label="Results"
-    class="max-h-[60vh] overflow-y-auto"
+    class="max-h-[min(60vh,460px)] overflow-y-auto overscroll-contain p-2"
   >
-  </ul>
+  </div>
+
   <p
     data-search-status
     aria-live="polite"
-    class="px-4 py-6 font-mono text-xs text-muted-foreground"
+    class="px-4 pb-4 font-mono text-xs text-muted-foreground empty:hidden"
   >
-    type to search the whole site
   </p>
+
+  <div
+    class="hidden items-center gap-4 border-t !border-solid px-4 py-2 font-mono text-[11px] text-muted-foreground sm:flex"
+  >
+    <span class="flex items-center gap-1.5"
+      ><kbd class="rounded border !border-solid px-1">↑</kbd><kbd
+        class="rounded border !border-solid px-1">↓</kbd
+      > move</span
+    >
+    <span class="flex items-center gap-1.5"
+      ><kbd class="rounded border !border-solid px-1">↵</kbd> open</span
+    >
+    <span class="flex items-center gap-1.5"
+      ><kbd class="rounded border !border-solid px-1">esc</kbd> close</span
+    >
+  </div>
+
+  <script
+    is:inline
+    type="application/json"
+    data-search-entries
+    set:html={JSON.stringify(entries)}
+  />
+  <template data-search-icon="page"><FileText className="size-4" /></template>
+  <template data-search-icon="section"><Hash className="size-4" /></template>
+  <template data-search-icon="article"
+    ><NotebookPen className="size-4" /></template
+  >
+  <template data-search-icon="project"
+    ><FolderCode className="size-4" /></template
+  >
+  <template data-search-icon="work"><Briefcase className="size-4" /></template>
+  <template data-search-icon="link"
+    ><ExternalLink className="size-4" /></template
+  >
+  <template data-search-icon="theme"><SunMoon className="size-4" /></template>
+  <template data-search-icon="content"
+    ><TextSearch className="size-4" /></template
+  >
+  <template data-search-icon="enter"
+    ><CornerDownLeft className="size-3.5" /></template
+  >
 </dialog>
 
 <script>
+  type SearchEntry = {
+    group: string;
+    title: string;
+    subtitle?: string;
+    url?: string;
+    action?: "toggle-theme";
+    keywords?: string;
+    icon: string;
+    external?: boolean;
+    pinned?: boolean;
+  };
   type PagefindData = {
     url: string;
     excerpt: string;
@@ -67,8 +285,28 @@ import { Search } from "lucide-react";
       results: { data: () => Promise<PagefindData> }[];
     } | null>;
   };
+  type Row = {
+    title: string;
+    subtitle?: string;
+    excerpt?: string;
+    url?: string;
+    action?: "toggle-theme";
+    icon: string;
+    external?: boolean;
+  };
 
   const PAGEFIND_URL = "/pagefind/pagefind.js";
+  const GROUP_ORDER = [
+    "pages",
+    "sections",
+    "articles",
+    "projects",
+    "experience",
+    "links",
+    "actions",
+  ];
+  const PER_GROUP = 5;
+
   let pagefindModule: Promise<PagefindModule> | undefined;
   let searchController: AbortController | undefined;
 
@@ -83,6 +321,67 @@ import { Search } from "lucide-react";
     return pagefindModule;
   }
 
+  function isEntry(value: unknown): value is SearchEntry {
+    return (
+      typeof value === "object" &&
+      value !== null &&
+      "title" in value &&
+      typeof value.title === "string" &&
+      "group" in value &&
+      typeof value.group === "string"
+    );
+  }
+
+  function readEntries(dialog: HTMLElement): SearchEntry[] {
+    const raw = dialog.querySelector("[data-search-entries]")?.textContent;
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter(isEntry) : [];
+  }
+
+  const words = (text: string) =>
+    text
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}+#.]+/u)
+      .filter(Boolean);
+
+  function score(entry: SearchEntry, terms: string[]): number {
+    const titleWords = words(entry.title);
+    const allWords = [
+      ...titleWords,
+      ...words(entry.subtitle ?? ""),
+      ...words(entry.keywords ?? ""),
+    ];
+    const hits = (pool: string[]) =>
+      terms.every(term => pool.some(word => word.startsWith(term)));
+    if (!hits(allWords)) return 0;
+    if (entry.title.toLowerCase().startsWith(terms.join(" "))) return 3;
+    if (hits(titleWords)) return 2;
+    return 1;
+  }
+
+  function matchEntries(entries: SearchEntry[], query: string) {
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const groups = new Map<string, SearchEntry[]>();
+    const picked =
+      terms.length === 0
+        ? entries.filter(entry => entry.pinned)
+        : entries
+            .map(entry => ({ entry, rank: score(entry, terms) }))
+            .filter(({ rank }) => rank > 0)
+            .toSorted((a, b) => b.rank - a.rank)
+            .map(({ entry }) => entry);
+    for (const entry of picked) {
+      const list = groups.get(entry.group) ?? [];
+      if (terms.length === 0 || list.length < PER_GROUP) list.push(entry);
+      groups.set(entry.group, list);
+    }
+    return GROUP_ORDER.filter(group => groups.has(group)).map(group => ({
+      group,
+      rows: groups.get(group) ?? [],
+    }));
+  }
+
   function setupSearch(signal: AbortSignal) {
     const dialog = document.querySelector<HTMLDialogElement>(
       "[data-search-dialog]"
@@ -90,61 +389,224 @@ import { Search } from "lucide-react";
     const input = dialog?.querySelector<HTMLInputElement>(
       "[data-search-input]"
     );
-    const list = dialog?.querySelector<HTMLUListElement>(
-      "[data-search-results]"
-    );
+    const list = dialog?.querySelector<HTMLElement>("[data-search-results]");
     const status = dialog?.querySelector<HTMLElement>("[data-search-status]");
     if (!dialog || !input || !list || !status) return;
 
-    const state = { active: -1 };
+    const entries = readEntries(dialog);
+    const icons = new Map(
+      Array.from(
+        dialog.querySelectorAll<HTMLTemplateElement>(
+          "template[data-search-icon]"
+        )
+      ).map(template => [template.dataset.searchIcon ?? "", template])
+    );
+    const state = { active: -1, run: 0 };
 
-    const open = () => {
-      if (dialog.open) return;
-      dialog.showModal();
-      input.select();
-      loadPagefind().catch(() => undefined);
-    };
+    const icon = (name: string) =>
+      icons.get(name)?.content.cloneNode(true) ?? document.createTextNode("");
 
-    const links = () =>
-      Array.from(list.querySelectorAll<HTMLAnchorElement>("a"));
+    const options = () =>
+      Array.from(list.querySelectorAll<HTMLElement>("[role='option']"));
 
     const setActive = (index: number) => {
-      const all = links();
+      const all = options();
       state.active = all.length === 0 ? -1 : (index + all.length) % all.length;
-      all.forEach((link, i) => {
-        link.setAttribute("aria-selected", String(i === state.active));
-      });
-      all[state.active]?.scrollIntoView({ block: "nearest" });
+      all.forEach((option, i) =>
+        option.setAttribute(
+          "aria-selected",
+          i === state.active ? "true" : "false"
+        )
+      );
+      const current = all[state.active];
+      if (current) {
+        input.setAttribute("aria-activedescendant", current.id);
+        current.scrollIntoView({ block: "nearest" });
+      } else {
+        input.removeAttribute("aria-activedescendant");
+      }
     };
 
-    const render = (items: PagefindData[]) => {
-      list.replaceChildren(...items.map(resultItem));
-      status.hidden = items.length > 0;
-      status.textContent = items.length > 0 ? "" : "no results";
+    const runAction = (action: Row["action"]) => {
+      if (action === "toggle-theme") {
+        document.getElementById("theme-toggle")?.click();
+      }
+    };
+
+    const optionElement = (row: Row, id: string) => {
+      const option = document.createElement(row.url ? "a" : "button");
+      option.id = id;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", "false");
+      option.className =
+        "group/option flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left text-sm outline-none aria-selected:bg-muted";
+      if (option instanceof HTMLAnchorElement && row.url) {
+        option.href = row.url;
+        if (row.external) {
+          option.target = "_blank";
+          option.rel = "noopener noreferrer";
+        }
+      }
+      if (option instanceof HTMLButtonElement) {
+        option.type = "button";
+        option.addEventListener("click", () => {
+          runAction(row.action);
+          dialog.close();
+        });
+      }
+
+      const iconBox = document.createElement("span");
+      iconBox.className =
+        "flex size-7 shrink-0 items-center justify-center rounded-md border !border-solid text-muted-foreground group-aria-selected/option:!border-brand/60 group-aria-selected/option:text-brand";
+      iconBox.append(icon(row.icon));
+
+      const text = document.createElement("span");
+      text.className = "flex min-w-0 flex-1 flex-col";
+      const title = document.createElement("span");
+      title.className = "truncate font-medium";
+      title.textContent = row.title;
+      text.append(title);
+      if (row.excerpt) {
+        const excerpt = document.createElement("span");
+        excerpt.className =
+          "truncate text-xs text-muted-foreground [&_mark]:bg-transparent [&_mark]:text-foreground [&_mark]:underline [&_mark]:decoration-brand [&_mark]:underline-offset-2";
+        excerpt.innerHTML = row.excerpt;
+        text.append(excerpt);
+      }
+
+      const meta = document.createElement("span");
+      meta.className =
+        "hidden shrink-0 font-mono text-[11px] text-muted-foreground sm:block group-aria-selected/option:hidden";
+      meta.textContent = row.subtitle ?? "";
+      const enter = document.createElement("span");
+      enter.className =
+        "hidden shrink-0 text-muted-foreground group-aria-selected/option:block";
+      enter.append(icon("enter"));
+
+      option.append(iconBox, text, meta, enter);
+      return option;
+    };
+
+    const groupElement = (name: string, rows: Row[], offset: number) => {
+      const group = document.createElement("div");
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-labelledby", `search-group-${name}`);
+      group.className = "not-first:mt-2";
+      const label = document.createElement("div");
+      label.id = `search-group-${name}`;
+      label.className =
+        "px-3 pt-2 pb-1 font-mono text-[11px] text-muted-foreground";
+      const slashes = document.createElement("span");
+      slashes.className = "text-brand";
+      slashes.textContent = "// ";
+      label.append(slashes, name);
+      group.append(
+        label,
+        ...rows.map((row, i) =>
+          optionElement(row, `search-option-${offset + i}`)
+        )
+      );
+      return group;
+    };
+
+    const toRow = (entry: SearchEntry): Row => ({
+      title: entry.title,
+      subtitle: entry.subtitle,
+      url: entry.url,
+      action: entry.action,
+      icon: entry.icon,
+      external: entry.external,
+    });
+
+    const contentRow = (data: PagefindData): Row => {
+      const section = data.sub_results?.find(sub => sub.url !== data.url);
+      const page = data.meta.title ?? data.url;
+      const heading = section?.title.replace(/^\/\/\s*/, "");
+      return {
+        title: heading ? `${page} › ${heading}` : page,
+        subtitle: data.meta.type,
+        excerpt: section?.excerpt ?? data.excerpt,
+        url: section?.url ?? data.url,
+        icon: "content",
+      };
+    };
+
+    const render = (
+      groups: { group: string; rows: Row[] }[],
+      message: string
+    ) => {
+      let offset = 0;
+      list.replaceChildren(
+        ...groups
+          .filter(({ rows }) => rows.length > 0)
+          .map(({ group, rows }) => {
+            const element = groupElement(group, rows, offset);
+            offset += rows.length;
+            return element;
+          })
+      );
+      status.textContent = message;
       setActive(0);
     };
 
     const search = async () => {
-      const term = input.value.trim();
-      if (!term) {
-        list.replaceChildren();
-        status.hidden = false;
-        status.textContent = "type to search the whole site";
+      const run = ++state.run;
+      const query = input.value.trim();
+      const nav = matchEntries(entries, query).map(({ group, rows }) => ({
+        group,
+        rows: rows.map(toRow),
+      }));
+      const navCount = nav.reduce((sum, { rows }) => sum + rows.length, 0);
+
+      if (query.length < 2) {
+        render(
+          nav,
+          query && navCount === 0 ? "keep typing to search the text" : ""
+        );
         return;
       }
+      render(nav, navCount === 0 ? "searching…" : "");
+
       const pagefind = await loadPagefind().catch(() => undefined);
+      if (run !== state.run) return;
       if (!pagefind) {
-        status.hidden = false;
-        status.textContent =
-          "search index not found. run pnpm build once, then reload.";
+        if (navCount === 0) status.textContent = "no matches";
         return;
       }
-      const response = await pagefind.debouncedSearch(term, {}, 150);
-      if (!response) return;
-      const items = await Promise.all(
-        response.results.slice(0, 8).map(result => result.data())
+      const response = await pagefind.debouncedSearch(query, {}, 120);
+      if (!response || run !== state.run) return;
+      const data = await Promise.all(
+        response.results.slice(0, 6).map(result => result.data())
       );
-      render(items);
+      if (run !== state.run) return;
+
+      const pathOf = (url?: string) =>
+        (url ?? "").split(/[?#]/)[0].replace(/(.)\/$/, "$1");
+      const shown = new Set(
+        nav.flatMap(({ rows }) =>
+          rows
+            .filter(row => !row.url?.includes("#"))
+            .map(row => pathOf(row.url))
+        )
+      );
+      const content = data
+        .map(contentRow)
+        .filter(row => !shown.has(pathOf(row.url)));
+      const activeId = options()[state.active]?.id;
+      render(
+        [...nav, { group: "in content", rows: content }],
+        navCount + content.length === 0 ? `no matches for “${query}”` : ""
+      );
+      const keep = options().findIndex(option => option.id === activeId);
+      if (keep > 0) setActive(keep);
+    };
+
+    const open = () => {
+      if (dialog.open) return;
+      input.value = "";
+      dialog.showModal();
+      search().catch(() => undefined);
+      loadPagefind().catch(() => undefined);
     };
 
     document
@@ -157,13 +619,16 @@ import { Search } from "lucide-react";
         const target = event.target;
         const typing =
           target instanceof HTMLInputElement ||
-          target instanceof HTMLTextAreaElement;
+          target instanceof HTMLTextAreaElement ||
+          (target instanceof HTMLElement && target.isContentEditable);
         const shortcut =
-          (event.key === "k" && (event.metaKey || event.ctrlKey)) ||
+          (event.key.toLowerCase() === "k" &&
+            (event.metaKey || event.ctrlKey)) ||
           (event.key === "/" && !typing);
         if (!shortcut) return;
         event.preventDefault();
-        open();
+        if (dialog.open) dialog.close();
+        else open();
       },
       { signal }
     );
@@ -181,13 +646,41 @@ import { Search } from "lucide-react";
         }
         if (event.key === "Enter") {
           event.preventDefault();
-          links()[state.active]?.click();
+          options()[state.active]?.click();
         }
       },
       { signal }
     );
 
-    list.addEventListener("click", () => dialog.close(), { signal });
+    list.addEventListener(
+      "mousemove",
+      event => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const option = target.closest<HTMLElement>("[role='option']");
+        if (!option) return;
+        const index = options().indexOf(option);
+        if (index !== state.active) {
+          state.active = index;
+          options().forEach((item, i) =>
+            item.setAttribute("aria-selected", i === index ? "true" : "false")
+          );
+          input.setAttribute("aria-activedescendant", option.id);
+        }
+      },
+      { signal }
+    );
+
+    list.addEventListener(
+      "click",
+      event => {
+        const target = event.target;
+        if (target instanceof Element && target.closest("a[role='option']")) {
+          dialog.close();
+        }
+      },
+      { signal }
+    );
 
     dialog.addEventListener(
       "click",
@@ -196,36 +689,5 @@ import { Search } from "lucide-react";
       },
       { signal }
     );
-  }
-
-  function resultItem(data: PagefindData): HTMLLIElement {
-    const section = data.sub_results?.find(sub => sub.url !== data.url);
-    const item = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = section?.url ?? data.url;
-    link.setAttribute("role", "option");
-    link.className =
-      "block border-b px-4 py-3 transition-colors last:border-b-0 hover:bg-muted/40 aria-selected:bg-muted/60";
-
-    const head = document.createElement("span");
-    head.className = "flex items-baseline gap-2";
-    const type = document.createElement("span");
-    type.className = "font-mono text-xs text-brand";
-    type.textContent = data.meta.type ?? "page";
-    const title = document.createElement("span");
-    title.className = "font-medium";
-    title.textContent = section
-      ? `${data.meta.title ?? ""} › ${section.title}`
-      : (data.meta.title ?? data.url);
-    head.append(type, title);
-
-    const excerpt = document.createElement("span");
-    excerpt.className =
-      "mt-1 line-clamp-2 block text-sm text-muted-foreground [&_mark]:bg-brand-fill/40 [&_mark]:text-foreground";
-    excerpt.innerHTML = section?.excerpt ?? data.excerpt;
-
-    link.append(head, excerpt);
-    item.append(link);
-    return item;
   }
 </script>

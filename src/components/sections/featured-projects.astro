@@ -14,7 +14,7 @@ const featured = projects.slice(0, 3);
 ---
 
 <Box>
-  <BoxHeader eyebrow="featured projects" />
+  <BoxHeader eyebrow="featured projects" id="featured-projects" />
   {featured.map(project => <ProjectItem project={project} />)}
   <a
     href="/projects"
