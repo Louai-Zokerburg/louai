@@ -52,7 +52,7 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
       </Pattern>
 
       <Box>
-        <BoxHeader class="text-sm !font-medium text-muted-foreground">
+        <BoxHeader className="font-mono text-sm text-muted-foreground">
           {formattedDate} • {readTime}
         </BoxHeader>
 
@@ -92,7 +92,7 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
         "fixed duration-75 top-0 z-10 h-1 w-full bg-background";
 
       const progressBar = document.createElement("div");
-      progressBar.className = "h-1 w-0 bg-blue-500";
+      progressBar.className = "h-1 w-0 bg-brand";
       progressBar.id = "myBar";
 
       progressContainer.appendChild(progressBar);

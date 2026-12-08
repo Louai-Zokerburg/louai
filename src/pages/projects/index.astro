@@ -20,7 +20,7 @@ const sideProjects = projects.filter(project => project.data.type === "side");
 >
   <Pattern />
   <Box>
-    <BoxHeader>
+    <BoxHeader eyebrow="core">
       <BoxTitle> Built to Last </BoxTitle>
     </BoxHeader>
 
@@ -32,7 +32,7 @@ const sideProjects = projects.filter(project => project.data.type === "side");
       <>
         <Pattern />
         <Box>
-          <BoxHeader>
+          <BoxHeader eyebrow="side">
             <BoxTitle>Side Hustles</BoxTitle>
           </BoxHeader>
           {sideProjects.map(item => (

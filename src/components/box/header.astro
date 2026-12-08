@@ -1,11 +1,19 @@
 ---
 interface Props {
-  class?: string;
+  className?: string;
+  eyebrow?: string;
 }
 
-const { class: className } = Astro.props;
+const { className, eyebrow } = Astro.props;
 ---
 
 <div class:list={["relative px-4 py-2", className]}>
+  {
+    eyebrow && (
+      <p class="mb-0.5 font-mono text-xs text-muted-foreground">
+        <span class="text-brand">//</span> {eyebrow}
+      </p>
+    )
+  }
   <slot />
 </div>

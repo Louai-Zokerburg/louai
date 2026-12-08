@@ -21,6 +21,8 @@ interface Props {
 }
 
 const { title, description, backLink } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/$/, "");
 ---
 
 <Layout title={`${title}`}>
@@ -41,7 +43,7 @@ const { title, description, backLink } = Astro.props;
     </Pattern>
 
     <Box>
-      <BoxHeader>
+      <BoxHeader eyebrow={`~${path}`}>
         <BoxTitle className="text-2xl !font-black"
           >{capitalizeFirstLetter(title)}</BoxTitle
         >

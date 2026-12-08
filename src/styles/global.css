@@ -25,6 +25,7 @@
   --color-popover: hsl(var(--popover));
   --color-popover-foreground: hsl(var(--popover-foreground));
   --color-hover: hsl(var(--ring));
+  --color-brand: hsl(var(--brand));
   --color-radius: var(--radius);
 
   /* Chart Colors */
@@ -79,6 +80,7 @@
   --input: 240 5.9% 90%;
   --ring: 240 5.9% 10%;
   --radius: 0.5rem;
+  --brand: 160 84% 39%;
   --chart-1: 12 76% 61%;
   --chart-2: 173 58% 39%;
   --chart-3: 197 37% 24%;
@@ -106,6 +108,7 @@
   --border: 240 3.7% 19%;
   --input: 240 3.7% 15.9%;
   --ring: 240 4.9% 83.9%;
+  --brand: 158 64% 52%;
   --chart-1: 220 70% 50%;
   --chart-2: 160 60% 45%;
   --chart-3: 30 80% 55%;
@@ -162,6 +165,10 @@ pre {
 
 @utility screen-line-after {
   @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:h-0 after:w-[200vw] after:border-b after:border-dashed after:border-border;
+}
+
+a:focus-visible {
+  @apply rounded-sm outline-2 outline-offset-2 outline-brand;
 }
 
 .copy-code {
