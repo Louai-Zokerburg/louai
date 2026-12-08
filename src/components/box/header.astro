@@ -9,7 +9,7 @@ const { className, eyebrow, level = 2 } = Astro.props;
 const Heading = level === 1 ? "h1" : "h2";
 ---
 
-<div class:list={["relative px-4 py-2", className]}>
+<div class:list={["relative px-4", eyebrow ? "pt-4" : "py-2", className]}>
   {
     eyebrow && (
       <Heading class="!font-mono text-sm font-normal text-muted-foreground">
