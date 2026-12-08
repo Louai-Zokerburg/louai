@@ -92,8 +92,8 @@ const isHome = Astro.url.pathname === "/";
   function place({ source, target, clone }: Morph, t: number) {
     const from = source.getBoundingClientRect();
     const to = target.getBoundingClientRect();
-    if (from.height === 0) return;
-    const scale = lerp(1, to.height / from.height, t);
+    if (from.width === 0) return;
+    const scale = lerp(1, to.width / from.width, t);
     const centerX = lerp(from.left + from.width / 2, to.left + to.width / 2, t);
     const centerY = lerp(from.top + from.height / 2, to.top + to.height / 2, t);
     clone.style.width = `${from.width}px`;
