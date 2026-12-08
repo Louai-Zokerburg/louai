@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import {
   Briefcase,
+  Command,
   CornerDownLeft,
   ExternalLink,
   FileText,
@@ -155,16 +156,22 @@ const entries: SearchEntry[] = [
   data-search-open
   aria-label="Search the site"
   aria-haspopup="dialog"
+  aria-keyshortcuts="Control+K Meta+K"
   title="Search"
-  class="group flex h-7 cursor-pointer items-center gap-1 rounded-md border !border-solid px-1.5 text-muted-foreground transition-colors hover:!border-brand/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none"
+  class="group flex size-8 cursor-pointer items-center justify-center gap-1.5 rounded-md border !border-solid text-muted-foreground transition-colors hover:!border-brand/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none sm:w-auto sm:px-2"
 >
   <Search
-    className="size-3.5 shrink-0 transition-colors group-hover:text-brand motion-reduce:transition-none"
+    className="size-4 shrink-0 transition-colors group-hover:text-brand motion-reduce:transition-none"
   />
   <kbd
-    data-search-shortcut
-    class="hidden font-mono text-[10px] leading-none sm:inline">⌘K</kbd
+    class="hidden h-5 items-center gap-0.5 rounded border !border-solid bg-muted/50 px-1 font-sans text-[11px] leading-none font-medium sm:inline-flex"
   >
+    <span data-shortcut-mac class="hidden items-center"
+      ><Command className="size-3" /></span
+    >
+    <span data-shortcut-other>Ctrl</span>
+    <span>K</span>
+  </kbd>
 </button>
 
 <dialog
@@ -603,12 +610,14 @@ const entries: SearchEntry[] = [
       loadPagefind().catch(() => undefined);
     };
 
-    const isMac = /mac|iphone|ipad/i.test(navigator.userAgent);
-    document
-      .querySelectorAll<HTMLElement>("[data-search-shortcut]")
-      .forEach(kbd => {
-        kbd.textContent = isMac ? "⌘K" : "^K";
-      });
+    if (/mac|iphone|ipad/i.test(navigator.userAgent)) {
+      document
+        .querySelectorAll<HTMLElement>("[data-shortcut-mac]")
+        .forEach(element => element.classList.replace("hidden", "inline-flex"));
+      document
+        .querySelectorAll<HTMLElement>("[data-shortcut-other]")
+        .forEach(element => element.classList.add("hidden"));
+    }
 
     document
       .querySelectorAll("[data-search-open]")

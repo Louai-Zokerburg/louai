@@ -23,7 +23,7 @@ const isHome = Astro.url.pathname === "/";
   ]}
 >
   <div
-    class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-1 md:border-x"
+    class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2 md:border-x"
   >
     <a
       href="/"
@@ -46,10 +46,12 @@ const isHome = Astro.url.pathname === "/";
       </span>
     </a>
 
-    <div class="flex shrink-0 items-center justify-center gap-2 sm:gap-4">
+    <div class="flex shrink-0 items-center gap-3 sm:gap-5">
       <NavLinks />
-      <Search />
-      <ModeToggle />
+      <div class="flex items-center gap-1.5">
+        <Search />
+        <ModeToggle />
+      </div>
     </div>
   </div>
 </nav>
