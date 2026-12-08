@@ -1,8 +1,12 @@
 import {
   AWS,
   Docker,
+  Go,
+  Grafana,
   GraphQL,
+  JavaScript,
   Kubernetes,
+  Linux,
   MongoDB,
   NextJs,
   NodeJs,
@@ -14,7 +18,25 @@ import {
   TypeScript,
   Vitest,
 } from "developer-icons";
-import { Cable, Workflow } from "lucide-react";
+import {
+  Activity,
+  Anchor,
+  Binary,
+  Blocks,
+  Bot,
+  Cable,
+  Database,
+  FlaskConical,
+  Inbox,
+  Network,
+  Plug,
+  Radio,
+  Route,
+  Share2,
+  ShieldCheck,
+  Workflow,
+  Zap,
+} from "lucide-react";
 
 import FastapiIcon from "@/components/ui/icons/fastapi.astro";
 
@@ -22,9 +44,11 @@ export const TECH_STACK_CATEGORIES = [
   "Languages",
   "Frontend",
   "Backend",
-  "Data",
+  "Data & Messaging",
   "Cloud & DevOps",
-  "Testing",
+  "Testing & Observability",
+  "AI",
+  "Fundamentals",
 ] as const;
 
 export const TECH_STACK = [
@@ -35,10 +59,28 @@ export const TECH_STACK = [
     icon: TypeScript,
   },
   {
+    title: "JavaScript",
+    category: "Languages",
+    href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    icon: JavaScript,
+  },
+  {
     title: "Python",
     category: "Languages",
     href: "https://www.python.org/",
     icon: Python,
+  },
+  {
+    title: "Go",
+    category: "Languages",
+    href: "https://go.dev/",
+    icon: Go,
+  },
+  {
+    title: "SQL",
+    category: "Languages",
+    href: "https://en.wikipedia.org/wiki/SQL",
+    icon: Database,
   },
   {
     title: "React",
@@ -59,6 +101,12 @@ export const TECH_STACK = [
     icon: NodeJs,
   },
   {
+    title: "Fastify",
+    category: "Backend",
+    href: "https://fastify.dev/",
+    icon: Zap,
+  },
+  {
     title: "FastAPI",
     category: "Backend",
     href: "https://fastapi.tiangolo.com/",
@@ -71,6 +119,12 @@ export const TECH_STACK = [
     icon: GraphQL,
   },
   {
+    title: "gRPC",
+    category: "Backend",
+    href: "https://grpc.io/",
+    icon: Route,
+  },
+  {
     title: "WebSockets",
     category: "Backend",
     href: "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
@@ -78,21 +132,39 @@ export const TECH_STACK = [
   },
   {
     title: "PostgreSQL",
-    category: "Data",
+    category: "Data & Messaging",
     href: "https://www.postgresql.org/",
     icon: PostgreSQL,
   },
   {
     title: "MongoDB",
-    category: "Data",
+    category: "Data & Messaging",
     href: "https://www.mongodb.com/",
     icon: MongoDB,
   },
   {
     title: "Redis",
-    category: "Data",
+    category: "Data & Messaging",
     href: "https://redis.io/",
     icon: Redis,
+  },
+  {
+    title: "Message Queues",
+    category: "Data & Messaging",
+    href: "https://en.wikipedia.org/wiki/Message_queue",
+    icon: Inbox,
+  },
+  {
+    title: "Pub/Sub",
+    category: "Data & Messaging",
+    href: "https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern",
+    icon: Radio,
+  },
+  {
+    title: "Linux",
+    category: "Cloud & DevOps",
+    href: "https://www.kernel.org/",
+    icon: Linux,
   },
   {
     title: "Docker",
@@ -105,6 +177,18 @@ export const TECH_STACK = [
     category: "Cloud & DevOps",
     href: "https://kubernetes.io/",
     icon: Kubernetes,
+  },
+  {
+    title: "Helm",
+    category: "Cloud & DevOps",
+    href: "https://helm.sh/",
+    icon: Anchor,
+  },
+  {
+    title: "Terraform",
+    category: "Cloud & DevOps",
+    href: "https://www.terraform.io/",
+    icon: Blocks,
   },
   {
     title: "AWS",
@@ -120,14 +204,68 @@ export const TECH_STACK = [
   },
   {
     title: "Vitest",
-    category: "Testing",
+    category: "Testing & Observability",
     href: "https://vitest.dev/",
     icon: Vitest,
   },
   {
     title: "Playwright",
-    category: "Testing",
+    category: "Testing & Observability",
     href: "https://playwright.dev/",
     icon: Playwright,
+  },
+  {
+    title: "OpenTelemetry",
+    category: "Testing & Observability",
+    href: "https://opentelemetry.io/",
+    icon: Activity,
+  },
+  {
+    title: "Grafana",
+    category: "Testing & Observability",
+    href: "https://grafana.com/",
+    icon: Grafana,
+  },
+  {
+    title: "AI Agents",
+    category: "AI",
+    href: "https://www.anthropic.com/engineering/building-effective-agents",
+    icon: Bot,
+  },
+  {
+    title: "LLM Evals",
+    category: "AI",
+    href: "https://en.wikipedia.org/wiki/Large_language_model",
+    icon: FlaskConical,
+  },
+  {
+    title: "MCP",
+    category: "AI",
+    href: "https://modelcontextprotocol.io/",
+    icon: Plug,
+  },
+  {
+    title: "Data Structures & Algorithms",
+    category: "Fundamentals",
+    href: "https://en.wikipedia.org/wiki/Data_structure",
+    icon: Binary,
+  },
+  {
+    title: "System Design",
+    category: "Fundamentals",
+    href: "https://github.com/donnemartin/system-design-primer",
+    icon: Network,
+  },
+  {
+    title: "Distributed Systems",
+    category: "Fundamentals",
+    href: "https://en.wikipedia.org/wiki/Distributed_computing",
+    icon: Share2,
+  },
+  {
+    title: "Web Security",
+    category: "Fundamentals",
+    href: "https://owasp.org/www-project-top-ten/",
+    icon: ShieldCheck,
   },
 ];
