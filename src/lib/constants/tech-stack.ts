@@ -1,34 +1,30 @@
 import {
-  BunJs,
+  AWS,
   Docker,
-  Figma,
-  Framer,
-  Git,
+  GraphQL,
+  Kubernetes,
   MongoDB,
   NextJs,
   NodeJs,
+  Playwright,
+  PostgreSQL,
   Python,
   React,
-  ReactQuery,
   Redis,
-  Redux,
-  ShadcnUI,
-  TailwindCSS,
   TypeScript,
-  Appwrite,
-  Astro
+  Vitest,
 } from "developer-icons";
+import { Cable, Workflow } from "lucide-react";
 
-import HonoIcon from '@/components/ui/icons/hono.astro'
-import FastapiIcon from '@/components/ui/icons/fastapi.astro'
-
+import FastapiIcon from "@/components/ui/icons/fastapi.astro";
 
 export const TECH_STACK_CATEGORIES = [
   "Languages",
   "Frontend",
   "Backend",
   "Data",
-  "Tools",
+  "Cloud & DevOps",
+  "Testing",
 ] as const;
 
 export const TECH_STACK = [
@@ -44,7 +40,6 @@ export const TECH_STACK = [
     href: "https://www.python.org/",
     icon: Python,
   },
-
   {
     title: "React",
     category: "Frontend",
@@ -58,79 +53,35 @@ export const TECH_STACK = [
     icon: NextJs,
   },
   {
-    title: "Astro.js",
-    category: "Frontend",
-    href: "https://astro.build/",
-    icon: Astro,
-  },
-  {
-    title: "Tailwind CSS",
-    category: "Frontend",
-    href: "https://tailwindcss.com/",
-    icon: TailwindCSS,
-  },
-  {
-    title: "Redux",
-    category: "Frontend",
-    href: "https://redux.js.org/",
-    icon: Redux,
-  },
-  {
-    title: "Zustand",
-    category: "Frontend",
-    href: "https://zustand-demo.pmnd.rs/",
-  },
-  {
-    title: "React Query",
-    category: "Frontend",
-    href: "https://tanstack.com/query/latest",
-    icon: ReactQuery,
-  },
-  {
-    title: "shadcn/ui",
-    category: "Frontend",
-    href: "https://ui.shadcn.com/",
-    icon: ShadcnUI,
-  },
-  {
-    title: "Motion",
-    category: "Frontend",
-    href: "https://motion.dev/",
-    icon: Framer,
-  },
-
-
-  {
     title: "Node.js",
     category: "Backend",
     href: "https://nodejs.org/",
     icon: NodeJs,
   },
   {
-    title: "Bun",
-    category: "Backend",
-    href: "https://bun.sh/",
-    icon: BunJs,
-  },
-  {
     title: "FastAPI",
     category: "Backend",
     href: "https://fastapi.tiangolo.com/",
-    icon: FastapiIcon
+    icon: FastapiIcon,
   },
   {
-    title: "Honojs",
+    title: "GraphQL",
     category: "Backend",
-    href: "https://hono.dev/",
-    icon: HonoIcon
+    href: "https://graphql.org/",
+    icon: GraphQL,
   },
   {
-    title: "Appwrite",
+    title: "WebSockets",
     category: "Backend",
-    href: "https://appwrite.io",
-    icon: Appwrite
+    href: "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+    icon: Cable,
   },
-
+  {
+    title: "PostgreSQL",
+    category: "Data",
+    href: "https://www.postgresql.org/",
+    icon: PostgreSQL,
+  },
   {
     title: "MongoDB",
     category: "Data",
@@ -143,27 +94,40 @@ export const TECH_STACK = [
     href: "https://redis.io/",
     icon: Redis,
   },
-
   {
     title: "Docker",
-    category: "Tools",
+    category: "Cloud & DevOps",
     href: "https://www.docker.com/",
     icon: Docker,
   },
   {
-    title: "Git",
-    category: "Tools",
-    href: "https://git-scm.com/",
-    icon: Git,
+    title: "Kubernetes",
+    category: "Cloud & DevOps",
+    href: "https://kubernetes.io/",
+    icon: Kubernetes,
   },
-
-
-
   {
-    title: "Figma",
-    category: "Tools",
-    href: "https://www.figma.com/",
-    icon: Figma,
+    title: "AWS",
+    category: "Cloud & DevOps",
+    href: "https://aws.amazon.com/",
+    icon: AWS,
+  },
+  {
+    title: "GitHub Actions",
+    category: "Cloud & DevOps",
+    href: "https://github.com/features/actions",
+    icon: Workflow,
+  },
+  {
+    title: "Vitest",
+    category: "Testing",
+    href: "https://vitest.dev/",
+    icon: Vitest,
+  },
+  {
+    title: "Playwright",
+    category: "Testing",
+    href: "https://playwright.dev/",
+    icon: Playwright,
   },
 ];
-
