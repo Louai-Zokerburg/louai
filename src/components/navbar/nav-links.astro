@@ -26,17 +26,12 @@ const isActive = (path: string) => {
           link.href === "/" && "hidden sm:flex"
         )}
       >
-        <span class={cn("mb", isActive(link.href) && "text-primary")}>
+        <span
+          class={cn("link-underline", isActive(link.href) && "text-primary")}
+          data-active={isActive(link.href) ? "true" : undefined}
+        >
           {link.label}
         </span>
-
-        <span
-          class={cn(
-            "absolute -bottom-px h-px rounded-full bg-brand transition-all duration-150",
-            isActive(link.href) ? "w-full" : "w-0",
-            "group-hover:w-full"
-          )}
-        />
       </a>
     ))
   }

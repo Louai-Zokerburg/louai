@@ -127,7 +127,9 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
                     <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1 group-hover:text-brand" />
                     previous
                   </span>
-                  <span class="font-semibold">{prev.title}</span>
+                  <span class="font-semibold">
+                    <span class="link-underline">{prev.title}</span>
+                  </span>
                 </a>
               ) : (
                 <span />
@@ -141,7 +143,9 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
                     next
                     <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1 group-hover:text-brand" />
                   </span>
-                  <span class="font-semibold">{next.title}</span>
+                  <span class="font-semibold">
+                    <span class="link-underline">{next.title}</span>
+                  </span>
                 </a>
               )}
             </nav>

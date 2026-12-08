@@ -301,3 +301,68 @@ html.theme-transition *::after {
     transform: translateY(-3px);
   }
 }
+
+@layer components {
+  .link-underline,
+  .link-inline,
+  .prose a {
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding-bottom: 2px;
+    transition: background-size 250ms ease-out;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(hsl(var(--brand)), hsl(var(--brand)));
+    background-size: 0% 1px;
+  }
+
+  .link-inline,
+  .prose a {
+    text-decoration: none;
+    background-image:
+      linear-gradient(hsl(var(--brand)), hsl(var(--brand))),
+      linear-gradient(
+        hsl(var(--foreground) / 0.35),
+        hsl(var(--foreground) / 0.35)
+      );
+    background-size:
+      0% 1px,
+      100% 1px;
+  }
+
+  .link-underline[data-active="true"],
+  .group:focus-visible .link-underline {
+    background-size: 100% 1px;
+  }
+
+  .link-inline:focus-visible,
+  .prose a:focus-visible {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+
+  @media (hover: hover) {
+    .group:hover .link-underline {
+      background-size: 100% 1px;
+    }
+
+    .link-inline:hover,
+    .prose a:hover {
+      background-size:
+        100% 1px,
+        100% 1px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-underline,
+    .link-inline,
+    .prose a {
+      transition: none;
+    }
+  }
+}
