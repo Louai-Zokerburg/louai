@@ -19,7 +19,7 @@ The package manager is **pnpm** (`pnpm-lock.yaml`). Never use npm or yarn, they 
 | --- | --- |
 | Name, role, slogan, about text, "Currently" lines, banner terminal commands (`terminal`) | `src/lib/constants/profile.ts` |
 | Experience timeline | `src/lib/constants/experience.ts` (type in `src/lib/types.ts`) |
-| Tech stack (each entry needs a `category` from `TECH_STACK_CATEGORIES`) | `src/lib/constants/tech-stack.ts` |
+| Tech stack (each entry needs a `category` from `TECH_STACK_CATEGORIES`, and either a colour `logo` from `public/icons/tech/` (Devicon, MIT; add `logoDark` when the logo vanishes on dark) or a lucide `icon` for concepts) | `src/lib/constants/tech-stack.ts` |
 | Nav links, social links | `src/lib/constants/index.ts` |
 | Site title, description, default OG image | `src/lib/config.ts` |
 | Articles | `src/data/blog/*.mdx`, use the `add-article` skill |

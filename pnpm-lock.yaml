@@ -53,9 +53,6 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
-      developer-icons:
-        specifier: ^5.3.2
-        version: 5.3.2(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       eslint:
         specifier: ^9.23.0
         version: 9.23.0(jiti@2.4.2)
@@ -1404,12 +1401,6 @@ packages:
 
   devalue@5.1.1:
     resolution: {integrity: sha512-maua5KUiapvEwiEAe+XnlZ3Rh0GD+qI1J/nb9vrJc3muPXvcF/8gXYTWF76+5DAqHyDUtOIImEuo0YKE9mshVw==}
-
-  developer-icons@5.3.2:
-    resolution: {integrity: sha512-VWGbkNMFKM6PSG7rMDls7UjUaIMY1kvvCSF9b4BYmz3X27p0TEZj1ED5JqKZM4xn4cs4zncNq1nUiUdjDUNqjQ==}
-    peerDependencies:
-      react: ^18.2.0 || ^19.0.0
-      react-dom: ^18.2.0 || ^19.0.0
 
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
@@ -4412,11 +4403,6 @@ snapshots:
       base-64: 1.0.0
 
   devalue@5.1.1: {}
-
-  developer-icons@5.3.2(react-dom@19.0.0(react@19.0.0))(react@19.0.0):
-    dependencies:
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
 
   devlop@1.1.0:
     dependencies:

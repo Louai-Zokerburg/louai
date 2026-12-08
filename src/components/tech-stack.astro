@@ -27,10 +27,33 @@ const groups = TECH_STACK_CATEGORIES.map(category => ({
                 rel="noopener noreferrer"
                 class="group flex h-9 items-center gap-2 rounded-md border !border-solid px-3 text-sm transition-colors hover:!border-brand/60 hover:bg-muted/40"
               >
+                {item.logo && (
+                  <img
+                    src={item.logo}
+                    alt=""
+                    width="16"
+                    height="16"
+                    loading="lazy"
+                    decoding="async"
+                    class:list={[
+                      "size-4 shrink-0 object-contain",
+                      item.logoDark && "dark:hidden",
+                    ]}
+                  />
+                )}
+                {item.logoDark && (
+                  <img
+                    src={item.logoDark}
+                    alt=""
+                    width="16"
+                    height="16"
+                    loading="lazy"
+                    decoding="async"
+                    class="hidden size-4 shrink-0 object-contain dark:block"
+                  />
+                )}
                 {item.icon && (
-                  <span class="flex size-4 items-center justify-center grayscale transition-[filter] group-hover:grayscale-0">
-                    <item.icon className="size-4" />
-                  </span>
+                  <item.icon className="size-4 shrink-0 text-brand" />
                 )}
                 <span>{item.title}</span>
               </a>

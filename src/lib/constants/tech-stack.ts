@@ -1,28 +1,6 @@
+import type { LucideIcon } from "lucide-react";
 import {
-  AWS,
-  Docker,
-  Go,
-  Grafana,
-  GraphQL,
-  JavaScript,
-  Kubernetes,
-  Linux,
-  MongoDB,
-  NextJs,
-  NodeJs,
-  Playwright,
-  PostgreSQL,
-  Python,
-  React,
-  Redis,
-  TypeScript,
-  Vitest,
-} from "developer-icons";
-import {
-  Activity,
-  Anchor,
   Binary,
-  Blocks,
   Bot,
   Cable,
   Database,
@@ -31,14 +9,9 @@ import {
   Network,
   Plug,
   Radio,
-  Route,
   Share2,
   ShieldCheck,
-  Workflow,
-  Zap,
 } from "lucide-react";
-
-import FastapiIcon from "@/components/ui/icons/fastapi.astro";
 
 export const TECH_STACK_CATEGORIES = [
   "Languages",
@@ -51,30 +24,39 @@ export const TECH_STACK_CATEGORIES = [
   "Fundamentals",
 ] as const;
 
-export const TECH_STACK = [
+type TechStackItem = {
+  title: string;
+  category: (typeof TECH_STACK_CATEGORIES)[number];
+  href: string;
+  logo?: string;
+  logoDark?: string;
+  icon?: LucideIcon;
+};
+
+export const TECH_STACK: TechStackItem[] = [
   {
     title: "TypeScript",
     category: "Languages",
     href: "https://www.typescriptlang.org/",
-    icon: TypeScript,
+    logo: "/icons/tech/typescript.svg",
   },
   {
     title: "JavaScript",
     category: "Languages",
     href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-    icon: JavaScript,
+    logo: "/icons/tech/javascript.svg",
   },
   {
     title: "Python",
     category: "Languages",
     href: "https://www.python.org/",
-    icon: Python,
+    logo: "/icons/tech/python.svg",
   },
   {
     title: "Go",
     category: "Languages",
     href: "https://go.dev/",
-    icon: Go,
+    logo: "/icons/tech/go.svg",
   },
   {
     title: "SQL",
@@ -86,43 +68,45 @@ export const TECH_STACK = [
     title: "React",
     category: "Frontend",
     href: "https://react.dev/",
-    icon: React,
+    logo: "/icons/tech/react.svg",
   },
   {
     title: "Next.js",
     category: "Frontend",
     href: "https://nextjs.org/",
-    icon: NextJs,
+    logo: "/icons/tech/nextjs.svg",
   },
   {
     title: "Node.js",
     category: "Backend",
     href: "https://nodejs.org/",
-    icon: NodeJs,
+    logo: "/icons/tech/nodejs.svg",
   },
   {
     title: "Fastify",
     category: "Backend",
     href: "https://fastify.dev/",
-    icon: Zap,
+    logo: "/icons/tech/fastify.svg",
+    logoDark: "/icons/tech/fastify-dark.svg",
   },
   {
     title: "FastAPI",
     category: "Backend",
     href: "https://fastapi.tiangolo.com/",
-    icon: FastapiIcon,
+    logo: "/icons/tech/fastapi.svg",
   },
   {
     title: "GraphQL",
     category: "Backend",
     href: "https://graphql.org/",
-    icon: GraphQL,
+    logo: "/icons/tech/graphql.svg",
   },
   {
     title: "gRPC",
     category: "Backend",
     href: "https://grpc.io/",
-    icon: Route,
+    logo: "/icons/tech/grpc.svg",
+    logoDark: "/icons/tech/grpc-dark.svg",
   },
   {
     title: "WebSockets",
@@ -134,19 +118,19 @@ export const TECH_STACK = [
     title: "PostgreSQL",
     category: "Data & Messaging",
     href: "https://www.postgresql.org/",
-    icon: PostgreSQL,
+    logo: "/icons/tech/postgresql.svg",
   },
   {
     title: "MongoDB",
     category: "Data & Messaging",
     href: "https://www.mongodb.com/",
-    icon: MongoDB,
+    logo: "/icons/tech/mongodb.svg",
   },
   {
     title: "Redis",
     category: "Data & Messaging",
     href: "https://redis.io/",
-    icon: Redis,
+    logo: "/icons/tech/redis.svg",
   },
   {
     title: "Message Queues",
@@ -164,67 +148,69 @@ export const TECH_STACK = [
     title: "Linux",
     category: "Cloud & DevOps",
     href: "https://www.kernel.org/",
-    icon: Linux,
+    logo: "/icons/tech/linux.png",
   },
   {
     title: "Docker",
     category: "Cloud & DevOps",
     href: "https://www.docker.com/",
-    icon: Docker,
+    logo: "/icons/tech/docker.svg",
   },
   {
     title: "Kubernetes",
     category: "Cloud & DevOps",
     href: "https://kubernetes.io/",
-    icon: Kubernetes,
+    logo: "/icons/tech/kubernetes.svg",
   },
   {
     title: "Helm",
     category: "Cloud & DevOps",
     href: "https://helm.sh/",
-    icon: Anchor,
+    logo: "/icons/tech/helm.svg",
+    logoDark: "/icons/tech/helm-dark.svg",
   },
   {
     title: "Terraform",
     category: "Cloud & DevOps",
     href: "https://www.terraform.io/",
-    icon: Blocks,
+    logo: "/icons/tech/terraform.svg",
   },
   {
     title: "AWS",
     category: "Cloud & DevOps",
     href: "https://aws.amazon.com/",
-    icon: AWS,
+    logo: "/icons/tech/amazonwebservices.svg",
+    logoDark: "/icons/tech/amazonwebservices-dark.svg",
   },
   {
     title: "GitHub Actions",
     category: "Cloud & DevOps",
     href: "https://github.com/features/actions",
-    icon: Workflow,
+    logo: "/icons/tech/githubactions.svg",
   },
   {
     title: "Vitest",
     category: "Testing & Observability",
     href: "https://vitest.dev/",
-    icon: Vitest,
+    logo: "/icons/tech/vitest.svg",
   },
   {
     title: "Playwright",
     category: "Testing & Observability",
     href: "https://playwright.dev/",
-    icon: Playwright,
+    logo: "/icons/tech/playwright.svg",
   },
   {
     title: "OpenTelemetry",
     category: "Testing & Observability",
     href: "https://opentelemetry.io/",
-    icon: Activity,
+    logo: "/icons/tech/opentelemetry.svg",
   },
   {
     title: "Grafana",
     category: "Testing & Observability",
     href: "https://grafana.com/",
-    icon: Grafana,
+    logo: "/icons/tech/grafana.svg",
   },
   {
     title: "AI Agents",
