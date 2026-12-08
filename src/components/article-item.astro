@@ -11,7 +11,8 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const { title, description, pubDatetime, tags, image } = article.data;
+const { title, description, pubDatetime, tags, image, category, series } =
+  article.data;
 
 const formattedDate = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
@@ -23,6 +24,10 @@ const readTime = getReadingTime(article.body ?? "");
 
 <a
   href={`/articles/${article.id}`}
+  data-article
+  data-category={category}
+  data-series={series}
+  data-published={pubDatetime.getTime()}
   class="group flex cursor-pointer items-center transition-colors not-last:border-b hover:bg-muted/40"
 >
   <NotebookPen className="mx-4.5 size-5 shrink-0 text-muted-foreground" />

@@ -1,11 +1,11 @@
 ---
 import { getCollection } from "astro:content";
+import { ListOrdered } from "lucide-react";
+
 import ArticleItem from "@/components/article-item.astro";
 import Pattern from "@/components/ui/pattern.astro";
 import Box from "@/components/box/index.astro";
 import BoxHeader from "@/components/box/header.astro";
-import BoxContent from "@/components/box/content.astro";
-import LinkTag from "@/components/ui/link-tag.astro";
 import PageLayout from "@/layouts/page-layout.astro";
 
 const articles = (
@@ -14,14 +14,38 @@ const articles = (
   (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime()
 );
 
-const categories = [...new Set(articles.map(article => article.data.category))];
-const series = [
-  ...new Set(
+function countBy(values: string[]) {
+  const counts = new Map<string, number>();
+  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+  return [...counts].toSorted((a, b) => b[1] - a[1]);
+}
+
+const humanize = (slug: string) => slug.replaceAll("-", " ");
+
+const filters = [
+  { key: "category", value: "", label: "all", count: articles.length },
+  ...countBy(articles.map(article => article.data.category)).map(
+    ([value, count]) => ({
+      key: "category",
+      value,
+      label: humanize(value),
+      count,
+    })
+  ),
+  ...countBy(
     articles
       .map(article => article.data.series)
       .filter(series => series !== undefined)
-  ),
+  ).map(([value, count]) => ({
+    key: "series",
+    value,
+    label: humanize(value),
+    count,
+  })),
 ];
+
+const chipClass =
+  "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border !border-solid px-2.5 text-sm transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-pressed:!border-brand aria-pressed:bg-muted/40 motion-reduce:transition-none";
 ---
 
 <PageLayout
@@ -30,36 +54,127 @@ const series = [
 >
   <Pattern />
   <Box>
-    <BoxHeader eyebrow="series" />
-    <BoxContent>
-      <div class="flex flex-wrap items-center justify-start gap-x-4 gap-y-3">
-        {
-          series.map(seriesItem => (
-            <LinkTag href={`/articles/series/${seriesItem}`} tag={seriesItem} />
-          ))
-        }
-      </div>
-    </BoxContent>
-  </Box>
-  <Pattern />
-  <Box>
-    <BoxHeader eyebrow="categories" />
-    <BoxContent>
-      <div class="flex flex-wrap items-center justify-start gap-x-4 gap-y-3">
-        {
-          categories.map(category => (
-            <LinkTag href={`/articles/categories/${category}`} tag={category} />
-          ))
-        }
-      </div>
-    </BoxContent>
-  </Box>
-  <Pattern />
-  <Box>
-    <BoxHeader eyebrow="all articles" />
-    <div class="flex w-full flex-col">
+    <BoxHeader eyebrow="articles" />
+    <div
+      role="group"
+      aria-label="Filter articles"
+      class="flex flex-wrap gap-2 p-4"
+      data-article-filters
+    >
+      {
+        filters.map(filter => (
+          <button
+            type="button"
+            class={chipClass}
+            data-filter-key={filter.key}
+            data-filter-value={filter.value}
+            aria-pressed={filter.value === "" ? "true" : "false"}
+          >
+            {filter.key === "series" && (
+              <ListOrdered className="size-3.5 text-brand" />
+            )}
+            <span>{filter.label}</span>
+            {filter.key === "series" && (
+              <span class="font-mono text-xs text-muted-foreground">
+                series
+              </span>
+            )}
+            <span class="font-mono text-xs text-muted-foreground">
+              {filter.count}
+            </span>
+          </button>
+        ))
+      }
+    </div>
+    <p class="sr-only" aria-live="polite" data-article-status></p>
+    <div class="flex w-full flex-col border-t" data-article-list>
       {articles.map(article => <ArticleItem article={article} />)}
     </div>
   </Box>
   <Pattern />
 </PageLayout>
+
+<script>
+  type Filter = { key: string; value: string };
+
+  function readFilter(): Filter {
+    const params = new URLSearchParams(window.location.search);
+    const series = params.get("series");
+    if (series) return { key: "series", value: series };
+    return { key: "category", value: params.get("category") ?? "" };
+  }
+
+  function writeFilter({ key, value }: Filter) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("category");
+    url.searchParams.delete("series");
+    if (value) url.searchParams.set(key, value);
+    history.replaceState(history.state, "", url);
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    const bar = document.querySelector<HTMLElement>("[data-article-filters]");
+    const list = document.querySelector<HTMLElement>("[data-article-list]");
+    const status = document.querySelector<HTMLElement>("[data-article-status]");
+    if (!bar || !list || !status) return;
+
+    const chips = [
+      ...bar.querySelectorAll<HTMLButtonElement>("button[data-filter-key]"),
+    ];
+    const rows = [...list.querySelectorAll<HTMLElement>("[data-article]")];
+    const published = (row: HTMLElement) => Number(row.dataset.published);
+
+    const apply = (filter: Filter, announce: boolean) => {
+      const known = chips.some(
+        chip =>
+          chip.dataset.filterKey === filter.key &&
+          chip.dataset.filterValue === filter.value
+      );
+      const active = known ? filter : { key: "category", value: "" };
+
+      for (const chip of chips) {
+        const pressed =
+          chip.dataset.filterKey === active.key &&
+          chip.dataset.filterValue === active.value;
+        chip.setAttribute("aria-pressed", pressed ? "true" : "false");
+      }
+
+      const visible = rows
+        .filter(
+          row =>
+            active.value === "" ||
+            (active.key === "series"
+              ? row.dataset.series === active.value
+              : row.dataset.category === active.value)
+        )
+        .toSorted((a, b) =>
+          active.key === "series"
+            ? published(a) - published(b)
+            : published(b) - published(a)
+        );
+
+      list.replaceChildren(...visible);
+      if (announce) {
+        status.textContent = `${visible.length} ${visible.length === 1 ? "article" : "articles"}${active.key === "series" ? ", in reading order" : ""}`;
+      }
+      writeFilter(active);
+    };
+
+    for (const chip of chips) {
+      chip.addEventListener("click", () => {
+        const isActive = chip.getAttribute("aria-pressed") === "true";
+        apply(
+          isActive
+            ? { key: "category", value: "" }
+            : {
+                key: chip.dataset.filterKey ?? "category",
+                value: chip.dataset.filterValue ?? "",
+              },
+          true
+        );
+      });
+    }
+
+    apply(readFilter(), false);
+  });
+</script>
