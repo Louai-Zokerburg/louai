@@ -1,7 +1,7 @@
 export const PROFILE_INFO = {
-  role: 'Software Engineer / Full-stack Developer',
+  role: 'Senior Software Engineer',
   logo: 'Louai.b',
-  slogan: 'Coding, Creativity, Coffee...',
+  slogan: 'Coding, Boxing, AI...',
   terminal: [
     "ship ai --at activepieces",
     "blog --today-i-learned",
