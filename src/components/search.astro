@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 import { EXPERIENCES } from "@/lib/constants/experience";
-import { SOCIAL_LINKS } from "@/lib/constants";
+import { HOME_SECTIONS, SOCIAL_LINKS } from "@/lib/constants";
 
 type SearchEntry = {
   group: string;
@@ -68,18 +68,7 @@ const entries: SearchEntry[] = [
     url: `/articles?series=${series}`,
     icon: "page",
   })),
-  ...[
-    { title: "About", id: "about", keywords: "bio who" },
-    { title: "Now", id: "now", keywords: "currently doing" },
-    { title: "Experience", id: "experience", keywords: "work jobs career cv" },
-    { title: "Featured projects", id: "featured-projects", keywords: "" },
-    { title: "Latest articles", id: "latest-articles", keywords: "blog" },
-    {
-      title: "Tech stack",
-      id: "tech-stack",
-      keywords: "skills tools languages",
-    },
-  ].map(section => ({
+  ...HOME_SECTIONS.map(section => ({
     group: "sections",
     title: section.title,
     subtitle: "home",

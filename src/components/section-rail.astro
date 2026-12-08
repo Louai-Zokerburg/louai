@@ -1,0 +1,77 @@
+---
+import { HOME_SECTIONS } from "@/lib/constants";
+---
+
+<nav
+  aria-label="Page sections"
+  data-section-rail
+  data-visible="false"
+  class="group/rail fixed top-1/2 right-6 z-40 hidden -translate-y-1/2 transition-[translate,visibility] duration-500 ease-out data-[visible=false]:invisible data-[visible=false]:translate-x-[calc(100%+2rem)] motion-reduce:transition-none xl:block"
+>
+  <ol class="flex flex-col items-end gap-1">
+    {
+      HOME_SECTIONS.map(section => (
+        <li>
+          <a
+            href={`#${section.id}`}
+            data-section={section.id}
+            class="group/item flex items-center gap-3 rounded-sm py-1.5 pl-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[current=true]:text-foreground motion-reduce:transition-none"
+          >
+            <span class="transition-[clip-path] duration-300 ease-out [clip-path:inset(0_0_0_100%)] group-focus-within/rail:[clip-path:inset(0)] group-hover/rail:[clip-path:inset(0)] group-aria-[current=true]/item:[clip-path:inset(0)] motion-reduce:transition-none">
+              {section.label}
+            </span>
+            <span class="h-px w-3 rounded-full bg-muted-foreground/50 transition-[width,height,background-color] duration-300 ease-out group-hover/item:w-5 group-hover/item:bg-foreground group-aria-[current=true]/item:h-0.5 group-aria-[current=true]/item:w-8 group-aria-[current=true]/item:bg-brand-fill motion-reduce:transition-none" />
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  let railController: AbortController | undefined;
+
+  document.addEventListener("astro:page-load", () => {
+    railController?.abort();
+    const rail = document.querySelector<HTMLElement>("[data-section-rail]");
+    if (!rail) return;
+    railController = new AbortController();
+    const { signal } = railController;
+
+    const items = Array.from(
+      rail.querySelectorAll<HTMLAnchorElement>("a[data-section]")
+    ).flatMap(link => {
+      const target = document.getElementById(link.dataset.section ?? "");
+      return target ? [{ link, target }] : [];
+    });
+    if (items.length === 0) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.35;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      let active = -1;
+      items.forEach(({ target }, index) => {
+        if (target.getBoundingClientRect().top <= line) active = index;
+      });
+      if (atBottom) active = items.length - 1;
+
+      rail.dataset.visible = window.scrollY > 160 ? "true" : "false";
+      items.forEach(({ link }, index) => {
+        if (index === active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", schedule, { passive: true, signal });
+    window.addEventListener("resize", schedule, { signal });
+    signal.addEventListener("abort", () => cancelAnimationFrame(frame));
+    update();
+  });
+</script>
