@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import { ArrowRight } from "lucide-react";
+
+import Box from "@/components/box/index.astro";
+import BoxHeader from "@/components/box/header.astro";
+import BoxTitle from "@/components/box/title.astro";
+import ProjectItem from "@/components/sections/projects/project-item.astro";
+
+const projects = await getCollection(
+  "projects",
+  ({ data }) => data.type === "core"
+);
+const featured = projects.slice(0, 3);
+---
+
+<Box>
+  <BoxHeader eyebrow="projects">
+    <BoxTitle>Featured Projects</BoxTitle>
+  </BoxHeader>
+  {featured.map(project => <ProjectItem project={project} />)}
+  <a
+    href="/projects"
+    class="group flex items-center justify-end gap-2 border-t px-4 py-3 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+  >
+    see all projects
+    <ArrowRight
+      className="size-3.5 transition-transform group-hover:translate-x-1 group-hover:text-brand"
+    />
+  </a>
+</Box>

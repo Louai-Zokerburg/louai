@@ -4,27 +4,48 @@ import ExperiencePositionItem from "./position-item.astro";
 
 interface Props {
   experience: Experience;
+  openFirstPosition?: boolean;
 }
 
-const { experience } = Astro.props;
+const { experience, openFirstPosition = false } = Astro.props;
+
+const isCurrent = experience.positions.some(position =>
+  position.year.includes("present")
+);
 ---
 
 <div class="space-y-4 p-4 not-last:border-b">
   <div class="flex items-center space-x-4 px-2">
-    <span class="size-2 rounded-full bg-foreground/60"></span>
+    <span class="relative flex size-2">
+      {
+        isCurrent && (
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75 motion-reduce:animate-none" />
+        )
+      }
+      <span
+        class:list={[
+          "relative inline-flex size-2 rounded-full",
+          isCurrent ? "bg-brand" : "bg-foreground/60",
+        ]}></span>
+    </span>
 
     <h3 class="text-xl font-black">
       {experience.company}
     </h3>
+
+    {isCurrent && <span class="font-mono text-xs text-brand">current</span>}
   </div>
 
   <div
     class="relative space-y-4 pl-1 before:absolute before:left-3 before:h-full before:w-px before:bg-border"
   >
     {
-      experience.positions.map(position => {
-        return <ExperiencePositionItem position={position} />;
-      })
+      experience.positions.map((position, index) => (
+        <ExperiencePositionItem
+          position={position}
+          defaultOpen={openFirstPosition && index === 0}
+        />
+      ))
     }
   </div>
 </div>

@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import { ArrowRight } from "lucide-react";
+
+import Box from "@/components/box/index.astro";
+import BoxHeader from "@/components/box/header.astro";
+import BoxTitle from "@/components/box/title.astro";
+import ArticleItem from "@/components/article-item.astro";
+
+const articles = await getCollection("blog", ({ data }) => !data.draft);
+const latest = articles
+  .sort((a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime())
+  .slice(0, 3);
+---
+
+<Box>
+  <BoxHeader eyebrow="writing">
+    <BoxTitle>Latest Articles</BoxTitle>
+  </BoxHeader>
+  <div class="flex w-full flex-col divide-y divide-border">
+    {latest.map(article => <ArticleItem article={article} />)}
+  </div>
+  <a
+    href="/articles"
+    class="group flex items-center justify-end gap-2 border-t px-4 py-3 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+  >
+    all articles
+    <ArrowRight
+      className="size-3.5 transition-transform group-hover:translate-x-1 group-hover:text-brand"
+    />
+  </a>
+</Box>

@@ -1,0 +1,22 @@
+---
+import Pattern from "@/components/ui/pattern.astro";
+
+const year = new Date().getFullYear();
+---
+
+<Pattern className="h-36 flex-col justify-between px-4 py-3 font-mono">
+  <div
+    class="relative z-1 flex w-full items-center justify-between text-xs text-muted-foreground"
+  >
+    <span>louai.site</span>
+    <span>v{year}</span>
+  </div>
+
+  <p class="relative z-1 text-2xl text-foreground/80 sm:text-4xl">
+    <span class="text-brand">~/louai</span>
+    <span class="text-muted-foreground">$</span> whoami<span
+      aria-hidden="true"
+      class="ml-1 inline-block h-[0.9em] w-[0.55ch] translate-y-[0.1em] animate-blink bg-brand motion-reduce:animate-none"
+    ></span>
+  </p>
+</Pattern>

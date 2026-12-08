@@ -3,38 +3,44 @@ import Box from "@/components/box/index.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
 import BoxContent from "@/components/box/content.astro";
-import { TECH_STACK } from "@/lib/constants/tech-stack";
+import { TECH_STACK, TECH_STACK_CATEGORIES } from "@/lib/constants/tech-stack";
+
+const groups = TECH_STACK_CATEGORIES.map(category => ({
+  category,
+  items: TECH_STACK.filter(item => item.category === category),
+})).filter(group => group.items.length > 0);
 ---
 
 <Box>
   <BoxHeader eyebrow="stack">
     <BoxTitle>Tech Stack</BoxTitle>
   </BoxHeader>
-  <BoxContent>
-    <div
-      class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3"
-      style="content-visibility: auto; contain-intrinsic-size: auto 48px;"
-    >
-      {
-        TECH_STACK.map(item => (
-          <a
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class:list={[
-              "flex h-10 min-w-[120px] items-center justify-center gap-2 rounded-md border border-solid bg-blue-50/10 p-2",
-              "transition-all duration-200 hover:bg-blue-50/20",
-            ]}
-          >
-            {item.icon && (
-              <span class="flex size-5 items-center justify-center">
-                <item.icon className="size-5" />
-              </span>
-            )}
-            <span class="truncate text-sm">{item.title}</span>
-          </a>
-        ))
-      }
-    </div>
+  <BoxContent className="space-y-5">
+    {
+      groups.map(group => (
+        <div class="space-y-2">
+          <p class="font-mono text-xs text-muted-foreground">
+            {group.category.toLowerCase()}
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {group.items.map(item => (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex h-9 items-center gap-2 rounded-md border border-solid px-3 text-sm transition-colors hover:border-brand/60 hover:bg-muted/40"
+              >
+                {item.icon && (
+                  <span class="flex size-4 items-center justify-center grayscale transition-[filter] group-hover:grayscale-0">
+                    <item.icon className="size-4" />
+                  </span>
+                )}
+                <span>{item.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))
+    }
   </BoxContent>
 </Box>

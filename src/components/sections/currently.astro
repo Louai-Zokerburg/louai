@@ -1,0 +1,29 @@
+---
+import { PROFILE_INFO } from "@/lib/constants/profile";
+import MarkdownRenderer from "@/components/ui/markdown-renderer.astro";
+
+import Box from "@/components/box/index.astro";
+import BoxHeader from "@/components/box/header.astro";
+import BoxTitle from "@/components/box/title.astro";
+import BoxContent from "@/components/box/content.astro";
+---
+
+<Box>
+  <BoxHeader eyebrow="now">
+    <BoxTitle>Currently</BoxTitle>
+  </BoxHeader>
+  <BoxContent>
+    <ul class="space-y-2">
+      {
+        PROFILE_INFO.currently.map(line => (
+          <li class="flex items-start gap-3">
+            <span aria-hidden="true" class="font-mono leading-7 text-brand">
+              ▸
+            </span>
+            <MarkdownRenderer className="text-sm leading-7" content={line} />
+          </li>
+        ))
+      }
+    </ul>
+  </BoxContent>
+</Box>

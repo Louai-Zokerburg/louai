@@ -7,6 +7,10 @@ import Profile from "@/components/profile.astro";
 import About from "@/components/sections/about.astro";
 import TechStack from "@/components/tech-stack.astro";
 import Experience from "@/components/sections/experience/experience.astro";
+import Banner from "@/components/banner.astro";
+import Currently from "@/components/sections/currently.astro";
+import FeaturedProjects from "@/components/sections/featured-projects.astro";
+import LatestArticles from "@/components/sections/latest-articles.astro";
 ---
 
 <Layout title="Louai Boumediene">
@@ -16,14 +20,20 @@ import Experience from "@/components/sections/experience/experience.astro";
     aria-label="Main content"
     class="mx-auto min-h-[calc(100vh-120px)] max-w-3xl"
   >
-    <Pattern className="h-14" />
+    <Banner />
     <Profile />
     <Pattern />
     <About />
     <Pattern />
-    <TechStack />
+    <Currently />
     <Pattern />
     <Experience />
+    <Pattern />
+    <FeaturedProjects />
+    <Pattern />
+    <LatestArticles />
+    <Pattern />
+    <TechStack />
     <Pattern />
   </main>
 

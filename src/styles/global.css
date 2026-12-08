@@ -35,7 +35,14 @@
   --color-chart-4: hsl(var(--chart-4));
   --color-chart-5: hsl(var(--chart-5));
 
+  --animate-blink: blink 1s steps(2, start) infinite;
   --animate-accordion-down: accordion-down 0.3s ease-out;
+
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
   --animate-accordion-up: accordion-up 0.3s ease-out;
 
   @keyframes accordion-down {

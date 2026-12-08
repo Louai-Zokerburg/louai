@@ -2,6 +2,11 @@ export const PROFILE_INFO = {
   role: 'Software Engineer / Full-stack Developer',
   logo: 'Louai.b',
   slogan: 'Coding, Creativity, Coffee...',
+  currently: [
+    "Building AI-first workflow automation at **[Activepieces](https://activepieces.com)**.",
+    "Writing the **backend journey** series on this site.",
+    "Setting up my repos so AI agents can work on them well.",
+  ],
   displayName: "Louai Boumediene",
   email: "boumedienelouai2@gmail.com",
   about: `
