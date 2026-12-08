@@ -6,24 +6,65 @@ interface Props {
 }
 
 const { headings } = Astro.props;
+
+const items = headings.filter(({ depth }) => depth < 3);
 ---
 
-<div
-  class="sticky top-18 mt-4 ml-4 hidden max-h-fit min-w-fit flex-col gap-y-3 lg:flex"
->
-  <h3 class:list="text-xl">On This Page</h3>
-  {
-    headings
-      .filter(({ depth }) => depth < 3)
-      .map(({ slug, text }) => (
-        <a
-          href={`#${slug}`}
-          class:list={[
-            "text-sm font-normal text-foreground/70 no-underline duration-75 hover:text-foreground",
-          ]}
-        >
-          • {text}
-        </a>
-      ))
-  }
-</div>
+{
+  items.length > 0 && (
+    <aside class="absolute top-0 left-full hidden h-full pl-6 xl:block">
+      <nav aria-label="On this page" class="sticky top-20 w-52">
+        <p class="mb-3 font-mono text-xs text-muted-foreground">
+          <span class="text-brand">//</span> on this page
+        </p>
+        <ul class="toc-list border-l !border-solid">
+          {items.map(({ slug, text }) => (
+            <li>
+              <a
+                href={`#${slug}`}
+                data-toc-slug={slug}
+                class="-ml-px block border-l-2 !border-solid !border-transparent py-1 pl-3 text-sm text-muted-foreground transition-colors hover:text-foreground data-[active=true]:!border-brand data-[active=true]:text-foreground"
+              >
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  )
+}
+
+<script>
+  let tocController: AbortController | undefined;
+
+  document.addEventListener("astro:page-load", () => {
+    tocController?.abort();
+    tocController = new AbortController();
+
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("[data-toc-slug]")
+    );
+    if (links.length === 0) return;
+
+    const headings = links
+      .map(link => document.getElementById(link.dataset.tocSlug ?? ""))
+      .filter(heading => heading !== null);
+
+    const update = () => {
+      const passed = headings.filter(
+        heading => heading.getBoundingClientRect().top < 120
+      );
+      const current = passed.at(-1) ?? headings[0];
+      links.forEach(link => {
+        link.dataset.active = String(link.dataset.tocSlug === current?.id);
+      });
+    };
+
+    update();
+    document.addEventListener("scroll", update, {
+      passive: true,
+      signal: tocController.signal,
+    });
+  });
+</script>

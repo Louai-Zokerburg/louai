@@ -40,7 +40,7 @@ const { title, technologies, description, preview, sourceCode, image } =
         <LinkBtn ariaLabel="Back btn" href="/projects">
           <ArrowLeft />
         </LinkBtn>
-        <div>
+        <div class="flex items-center gap-2">
           {
             sourceCode && (
               <LinkBtn
@@ -59,7 +59,6 @@ const { title, technologies, description, preview, sourceCode, image } =
             preview && (
               <LinkBtn
                 ariaLabel="Deployed App"
-                variant="default"
                 target="_blank"
                 className="text-xs"
                 variant="default"

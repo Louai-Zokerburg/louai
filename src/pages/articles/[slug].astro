@@ -6,20 +6,42 @@ import { getReadingTime } from "@/lib/utils";
 
 export interface Props {
   post: CollectionEntry<"blog">;
+  prev?: { id: string; title: string };
+  next?: { id: string; title: string };
+  seriesArticles: CollectionEntry<"blog">[];
 }
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
+  const sorted = posts.sort(
+    (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime()
+  );
 
-  const postResult = posts.map(post => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  return sorted.map((post, index) => {
+    const older = sorted[index + 1];
+    const newer = sorted[index - 1];
+    const seriesArticles = post.data.series
+      ? sorted
+          .filter(
+            other =>
+              other.data.series === post.data.series && other.id !== post.id
+          )
+          .slice(0, 3)
+      : [];
 
-  return postResult;
+    return {
+      params: { slug: post.id },
+      props: {
+        post,
+        prev: older && { id: older.id, title: older.data.title },
+        next: newer && { id: newer.id, title: newer.data.title },
+        seriesArticles,
+      },
+    };
+  });
 }
 
-const { post } = Astro.props;
+const { post, prev, next, seriesArticles } = Astro.props;
 
 const rendered = await render(post);
 ---
@@ -31,6 +53,10 @@ const rendered = await render(post);
   readTime={getReadingTime(post.body!) || "unknown"}
   image={post.data.image}
   description={post.data.description}
+  prev={prev}
+  next={next}
+  series={post.data.series}
+  seriesArticles={seriesArticles}
 >
   <rendered.Content />
 </ArticleLayout>

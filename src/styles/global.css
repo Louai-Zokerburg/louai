@@ -178,11 +178,23 @@ a:focus-visible {
   @apply rounded-sm outline-2 outline-offset-2 outline-brand;
 }
 
+.code-block {
+  @apply my-6;
+}
+
+.code-block-bar {
+  @apply flex items-center justify-between rounded-t-lg border border-b-0 border-solid px-3 py-1 font-mono text-xs text-muted-foreground;
+}
+
+.code-block pre {
+  @apply !my-0 !rounded-t-none;
+}
+
 .copy-code {
-  @apply absolute top-2 right-2 cursor-pointer rounded-md border border-transparent p-2 text-xs font-bold duration-150 hover:bg-primary hover:text-primary-foreground;
+  @apply flex size-7 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand;
 }
 
 .copy-code svg {
-  @apply size-4;
+  @apply size-3.5;
 }
 
