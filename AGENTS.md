@@ -59,7 +59,7 @@ Every page follows the same shape. Copy it, do not invent a new layout.
 ## Gotchas
 
 - `BoxHeader` takes `class`, while `Box`, `BoxTitle` and `BoxContent` take `className`.
-- Category and series pages (`src/pages/articles/categories`, `src/pages/articles/series`) do not filter out `draft: true` articles. The main list and the article page do.
+- Every `getCollection("blog")` call must filter `({ data }) => !data.draft`, or drafts leak into lists and get their own pages.
 - `position-item.astro` auto-expands only the first experience position on the page (`index === 0` over every toggle button).
 - `.prettierignore` is an allowlist: it ignores everything except `src`, `public` and a few config files.
 

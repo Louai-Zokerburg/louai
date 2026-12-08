@@ -9,19 +9,22 @@ import BoxTitle from "@/components/box/title.astro";
 import BoxHeader from "@/components/box/header.astro";
 
 export async function getStaticPaths() {
-  const articles = await getCollection("blog");
+  const articles = await getCollection("blog", ({ data }) => !data.draft);
+  const allSeries = [
+    ...new Set(
+      articles
+        .map(article => article.data.series)
+        .filter(series => series !== undefined)
+    ),
+  ];
 
-  return articles
-    .map(article => ({
-      params: { series: article.data.series || "" },
-    }))
-    .filter(({ params }) => params.series !== "");
+  return allSeries.map(series => ({ params: { series } }));
 }
 
 const { series } = Astro.params;
 
-const articels = await getCollection("blog");
-const seiriesArticles = articels.filter(
+const articles = await getCollection("blog", ({ data }) => !data.draft);
+const seriesArticles = articles.filter(
   article => article.data.series === series
 );
 
@@ -40,7 +43,7 @@ const description = `Deep dive into ${series} a curated series from my software 
     <div
       class="flex w-full flex-col items-start justify-start divide-y divide-border"
     >
-      {seiriesArticles.map(article => <ArticleItem article={article} />)}
+      {seriesArticles.map(article => <ArticleItem article={article} />)}
     </div>
   </Box>
 </PageLayout>
