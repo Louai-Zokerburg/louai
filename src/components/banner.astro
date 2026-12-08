@@ -1,7 +1,11 @@
 ---
 import Pattern from "@/components/ui/pattern.astro";
+import { PROFILE_INFO } from "@/lib/constants/profile";
+import { TOKEN_CLASSES, tokenize } from "@/lib/terminal";
 
 const year = new Date().getFullYear();
+const commands = PROFILE_INFO.terminal;
+const firstCommand = tokenize(commands[0]);
 ---
 
 <Pattern className="h-36 flex-col justify-between px-4 py-3 font-mono">
@@ -12,11 +16,121 @@ const year = new Date().getFullYear();
     <span>v{year}</span>
   </div>
 
-  <p class="relative z-1 text-2xl text-foreground/80 sm:text-4xl">
-    <span class="text-brand">~/louai</span>
-    <span class="text-muted-foreground">$</span> whoami<span
-      aria-hidden="true"
-      class="ml-1 inline-block h-[0.9em] w-[0.55ch] translate-y-[0.1em] animate-blink bg-brand-fill motion-reduce:animate-none"
-    ></span>
+  <p class="relative z-1 text-xl md:text-3xl">
+    <span class="sr-only">
+      {commands.map(command => `~/louai $ ${command}`).join(". ")}
+    </span>
+    <span aria-hidden="true">
+      <span class="text-brand">~/louai</span>
+      <span class="text-muted-foreground">$</span>
+      <span data-terminal data-commands={JSON.stringify(commands)}
+        >{
+          firstCommand.map(token => (
+            <span class={TOKEN_CLASSES[token.kind]}>{token.text}</span>
+          ))
+        }</span
+      ><span
+        data-terminal-cursor
+        class="ml-1 inline-block h-[0.9em] w-[0.55ch] translate-y-[0.1em] animate-blink bg-brand-fill data-[typing=true]:animate-none motion-reduce:animate-none"
+      ></span>
+    </span>
   </p>
 </Pattern>
+
+<script>
+  import { TOKEN_CLASSES, tokenize } from "@/lib/terminal";
+
+  const TYPE_DELAY = 55;
+  const ERASE_DELAY = 22;
+  const HOLD_DELAY = 2600;
+
+  let terminalController: AbortController | undefined;
+
+  document.addEventListener("astro:page-load", () => {
+    terminalController?.abort();
+    terminalController = new AbortController();
+
+    const target = document.querySelector<HTMLElement>("[data-terminal]");
+    const cursor = document.querySelector<HTMLElement>(
+      "[data-terminal-cursor]"
+    );
+    if (!target || !cursor) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const commands = parseCommands(target.dataset.commands);
+    if (commands.length < 2) return;
+
+    runTerminal({
+      target,
+      cursor,
+      commands,
+      signal: terminalController.signal,
+    }).catch(() => undefined);
+  });
+
+  async function runTerminal({
+    target,
+    cursor,
+    commands,
+    signal,
+  }: {
+    target: HTMLElement;
+    cursor: HTMLElement;
+    commands: string[];
+    signal: AbortSignal;
+  }) {
+    const state = { index: 0 };
+
+    while (!signal.aborted) {
+      await sleep({ ms: HOLD_DELAY, signal });
+      const current = commands[state.index];
+      state.index = (state.index + 1) % commands.length;
+      const next = commands[state.index];
+
+      cursor.dataset.typing = "true";
+      for (let length = current.length - 1; length >= 0; length--) {
+        if (signal.aborted) return;
+        render({ target, text: current.slice(0, length) });
+        await sleep({ ms: ERASE_DELAY, signal });
+      }
+      await sleep({ ms: 350, signal });
+      for (let length = 1; length <= next.length; length++) {
+        if (signal.aborted) return;
+        render({ target, text: next.slice(0, length) });
+        await sleep({ ms: TYPE_DELAY + Math.random() * 60, signal });
+      }
+      cursor.dataset.typing = "false";
+    }
+  }
+
+  function render({ target, text }: { target: HTMLElement; text: string }) {
+    const spans = tokenize(text).map(token => {
+      const span = document.createElement("span");
+      span.className = TOKEN_CLASSES[token.kind];
+      span.textContent = token.text;
+      return span;
+    });
+    target.replaceChildren(...spans);
+  }
+
+  function sleep({ ms, signal }: { ms: number; signal: AbortSignal }) {
+    return new Promise<void>(resolve => {
+      const timer = setTimeout(resolve, ms);
+      signal.addEventListener(
+        "abort",
+        () => {
+          clearTimeout(timer);
+          resolve();
+        },
+        { once: true }
+      );
+    });
+  }
+
+  function parseCommands(raw: string | undefined): string[] {
+    const parsed: unknown = JSON.parse(raw ?? "[]");
+    return Array.isArray(parsed)
+      ? parsed.filter(item => typeof item === "string")
+      : [];
+  }
+</script>

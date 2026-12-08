@@ -2,6 +2,11 @@ export const PROFILE_INFO = {
   role: 'Software Engineer / Full-stack Developer',
   logo: 'Louai.b',
   slogan: 'Coding, Creativity, Coffee...',
+  terminal: [
+    "ship --at activepieces --ai",
+    "blog --series backend-journey",
+    "brew coffee --shots=2 --loop",
+  ],
   currently: [
     "Building AI-first workflow automation at **[Activepieces](https://activepieces.com)**.",
     "Writing the **backend journey** series on this site.",

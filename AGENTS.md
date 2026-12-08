@@ -17,7 +17,7 @@ The package manager is **pnpm** (`pnpm-lock.yaml`). Never use npm or yarn, they 
 
 | You want to change | Edit |
 | --- | --- |
-| Name, role, slogan, about text, "Currently" lines | `src/lib/constants/profile.ts` |
+| Name, role, slogan, about text, "Currently" lines, banner terminal commands (`terminal`) | `src/lib/constants/profile.ts` |
 | Experience timeline | `src/lib/constants/experience.ts` (type in `src/lib/types.ts`) |
 | Tech stack (each entry needs a `category` from `TECH_STACK_CATEGORIES`) | `src/lib/constants/tech-stack.ts` |
 | Nav links, social links | `src/lib/constants/index.ts` |
@@ -71,6 +71,7 @@ Every page follows the same shape. Copy it, do not invent a new layout.
 
 - The global `* { border-dashed border-border }` rule in `global.css` is unlayered, so it beats Tailwind's layered utilities. A solid or coloured border needs `!`: `!border-solid`, `!border-brand`, `!border-transparent`.
 - Every `getCollection("blog")` call must filter `({ data }) => !data.draft`, or drafts leak into lists and get their own pages.
+- Each banner command in `PROFILE_INFO.terminal` must be 29 characters or fewer. With the `~/louai $ ` prompt that is one line at desktop width; anything longer wraps mid-typing. `src/lib/terminal.ts` colours the first word, `--flags` and `"strings"`.
 - Only the first position of the first company starts expanded (`openFirstPosition` in `experience.astro` → `defaultOpen` in `position-item.astro`).
 - Lighthouse in `pnpm dev` reports fake layout shift, because Vite injects CSS with JS. Measure on `pnpm build && pnpm preview`.
 - `.prettierignore` is an allowlist: it ignores everything except `src`, `public` and a few config files.
