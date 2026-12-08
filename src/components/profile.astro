@@ -12,7 +12,10 @@ import GithubIcon from "@/components/ui/icons/github.astro";
 import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
 ---
 
-<div class="screen-line-after relative flex items-center p-4 md:border-x">
+<div
+  class="screen-line-after relative flex items-center p-4 md:border-x"
+  data-profile
+>
   <div class="shrink-0">
     <div class="relative z-1 mx-0.5 my-1" data-profile-avatar>
       <LouaiAvatar
@@ -22,19 +25,21 @@ import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
   </div>
 
   <div class="flex flex-1 flex-col">
-    <div class="flex grow items-end pb-1 pl-4">
+    <div class="flex grow items-end pb-1 pl-4" data-profile-fade>
       <div class="line-clamp-1 font-mono text-xs text-muted-foreground">
         {PROFILE_INFO.slogan}
       </div>
     </div>
 
     <div class="">
-      <h1 class="flex items-center gap-x-2 pl-4 text-2xl font-black">
-        {PROFILE_INFO.displayName}
-        <VerifiedIcon class="size-4 text-brand" />
+      <h1 class="pl-4 text-2xl font-black">
+        <span data-profile-name class="inline-flex items-center gap-x-[0.33em]">
+          {PROFILE_INFO.displayName}
+          <VerifiedIcon class="size-[0.667em] shrink-0 text-brand" />
+        </span>
       </h1>
 
-      <div class="py-1 pl-4">
+      <div class="py-1 pl-4" data-profile-fade>
         <p class="text-sm !font-normal">
           {PROFILE_INFO.role}
         </p>

@@ -1,6 +1,5 @@
 export const PROFILE_INFO = {
   role: 'Senior Software Engineer',
-  logo: 'Louai.b',
   slogan: 'Coding, Boxing, AI...',
   terminal: [
     "ship ai --at activepieces",

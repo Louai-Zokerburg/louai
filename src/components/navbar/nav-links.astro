@@ -22,7 +22,8 @@ const isActive = (path: string) => {
       <a
         href={link.href}
         class={cn(
-          "group relative flex flex-col items-center justify-center text-xs font-medium text-foreground/70 duration-150 hover:text-primary lg:text-sm"
+          "group relative flex flex-col items-center justify-center text-xs font-medium text-foreground/70 duration-150 hover:text-primary lg:text-sm",
+          link.href === "/" && "hidden sm:flex"
         )}
       >
         <span class={cn("mb", isActive(link.href) && "text-primary")}>
