@@ -19,17 +19,17 @@ export const NAV_LINKS = [
 
 export const SOCIAL_LINKS = [
   {
-    name: "Github",
+    name: "GitHub",
     icon: GithubIcon,
     url: "https://github.com/Louai-Zokerburg",
   },
   {
-    name: "Linkedin",
+    name: "LinkedIn",
     icon: LinkedinIcon,
     url: "https://www.linkedin.com/in/louai-boumediene-018919262/",
   },
   {
-    name: "X",
+    name: "X (Twitter)",
     icon: XIcon,
     url: "https://x.com/Louai_Dourov",
   },

@@ -1,5 +1,5 @@
 ---
-import { buttonVariants } from "@/lib/utils";
+import { buttonVariants, iconButtonClass } from "@/lib/utils";
 
 export interface Props {
   href: string;
@@ -8,6 +8,10 @@ export interface Props {
   className?: string;
   target?: string;
   variant?: "default" | "ghost" | "secondary";
+  iconOnly?: boolean;
+  tooltip?: string;
+  tooltipAlign?: "start" | "end";
+  tooltipSide?: "top" | "right";
 }
 
 const {
@@ -17,6 +21,10 @@ const {
   className,
   disabled = false,
   variant = "ghost",
+  iconOnly = false,
+  tooltip,
+  tooltipAlign,
+  tooltipSide,
 } = Astro.props;
 ---
 
@@ -37,11 +45,15 @@ const {
       {href}
       {target}
       class:list={[
-        buttonVariants({ size: "sm", variant }),
-        "!rounded-full",
+        iconOnly
+          ? [iconButtonClass, "bg-background"]
+          : [buttonVariants({ size: "sm", variant }), "!rounded-full"],
         className,
       ]}
       aria-label={ariaLabel}
+      data-tooltip={tooltip}
+      data-tooltip-align={tooltipAlign}
+      data-tooltip-side={tooltipSide}
     >
       <slot />
     </a>

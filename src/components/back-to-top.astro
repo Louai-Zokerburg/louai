@@ -52,8 +52,11 @@ import { buttonVariants, cn } from "@/lib/utils";
 </script>
 <button
   id="back-to-top"
-  aria-label="back-to-top-button"
-  title="Back to Top Button"
+  type="button"
+  aria-label="Back to top"
+  data-tooltip="Back to top"
+  data-tooltip-side="top"
+  data-tooltip-align="end"
   class={cn(
     buttonVariants({ size: "icon" }),
     "fixed right-4 bottom-[4rem] scale-0 z-50 cursor-pointer duration-150 transition-transform rounded-full lg:left-[calc(100vw/2+400px)]"

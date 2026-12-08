@@ -1,25 +1,24 @@
 ---
 import { Moon, Sun } from "lucide-react";
-import { cn, buttonVariants } from "@/lib/utils";
+import { cn, iconButtonGhostClass } from "@/lib/utils";
 ---
 
 <button
   id="theme-toggle"
-  title="Toggle theme"
-  class={cn(
-    buttonVariants({ size: "icon", variant: "ghost" }),
-    "relative size-8 cursor-pointer border !border-solid text-muted-foreground hover:!border-brand/60 hover:bg-transparent hover:text-foreground"
-  )}
+  type="button"
+  aria-label="Toggle theme"
+  data-tooltip="Toggle theme"
+  data-tooltip-align="end"
+  class={cn(iconButtonGhostClass, "relative")}
 >
   <Sun
     id="sun-icon"
-    className="size-4 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
+    className="scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
   />
   <Moon
     id="moon-icon"
-    className="absolute size-4 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
+    className="absolute scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
   />
-  <span class="sr-only">Toggle theme</span>
 </button>
 <script is:inline>
   // Check for theme preference in localStorage or system preference

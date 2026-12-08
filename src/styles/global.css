@@ -214,7 +214,7 @@ a:focus-visible {
 }
 
 .copy-code {
-  @apply flex size-7 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand;
+  @apply flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand;
 }
 
 .copy-code svg {
@@ -231,4 +231,73 @@ html.theme-transition *,
 html.theme-transition *::before,
 html.theme-transition *::after {
   transition: none !important;
+}
+
+@layer components {
+  :where([data-tooltip]) {
+    position: relative;
+  }
+
+  [data-tooltip]::after {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    z-index: 70;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    font:
+      500 11px/1.3 "JetBrains Mono",
+      ui-monospace,
+      monospace;
+    white-space: nowrap;
+    pointer-events: none;
+    translate: -50% 0;
+    animation: tooltip-in 150ms ease-out;
+  }
+
+  [data-tooltip]:focus-visible::after {
+    content: attr(data-tooltip);
+  }
+
+  @media (hover: hover) {
+    [data-tooltip]:hover::after {
+      content: attr(data-tooltip);
+    }
+  }
+
+  [data-tooltip-side="top"]::after {
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
+
+  [data-tooltip-side="right"]::after {
+    top: 50%;
+    left: calc(100% + 8px);
+    translate: 0 -50%;
+  }
+
+  [data-tooltip-align="start"]::after {
+    left: 0;
+    translate: none;
+  }
+
+  [data-tooltip-align="end"]::after {
+    left: auto;
+    right: 0;
+    translate: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-tooltip]::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes tooltip-in {
+  from {
+    transform: translateY(-3px);
+  }
 }

@@ -67,8 +67,11 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
     <div class="mx-auto max-w-3xl">
       <Pattern className="h-14">
         <LinkBtn
-          ariaLabel="Back link"
-          className="absolute bottom-0 left-2 z-1"
+          ariaLabel="Back to articles"
+          tooltip="Back to articles"
+          tooltipSide="right"
+          iconOnly
+          className="absolute bottom-2 left-2 z-1"
           href="/articles"
         >
           <ArrowLeft />
@@ -232,6 +235,8 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
       button.type = "button";
       button.className = "copy-code";
       button.setAttribute("aria-label", "Copy code");
+      button.dataset.tooltip = "Copy code";
+      button.dataset.tooltipAlign = "end";
       button.innerHTML = copyIcon;
       button.addEventListener("click", async () => {
         await navigator.clipboard.writeText(
@@ -239,9 +244,11 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
         );
         button.innerHTML = checkIcon;
         button.setAttribute("aria-label", "Copied");
+        button.dataset.tooltip = "Copied!";
         setTimeout(() => {
           button.innerHTML = copyIcon;
           button.setAttribute("aria-label", "Copy code");
+          button.dataset.tooltip = "Copy code";
         }, 1000);
       });
 

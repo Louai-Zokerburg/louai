@@ -1,9 +1,9 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { cva } from "class-variance-authority";
-import calculateReadingTime from 'reading-time';
-import { fromMarkdown } from 'mdast-util-from-markdown';
-import { toString } from 'mdast-util-to-string';
+import calculateReadingTime from "reading-time";
+import { fromMarkdown } from "mdast-util-from-markdown";
+import { toString } from "mdast-util-to-string";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -42,7 +42,6 @@ export const buttonVariants = cva(
   }
 );
 
-
 export const getReadingTime = (text: string): string | undefined => {
   if (!text || !text.length) return undefined;
   try {
@@ -55,3 +54,9 @@ export const getReadingTime = (text: string): string | undefined => {
     return undefined;
   }
 };
+
+export const iconButtonClass =
+  "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border !border-solid text-muted-foreground transition-colors hover:!border-brand/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none [&_svg]:size-4";
+
+export const iconButtonGhostClass =
+  "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none [&_svg]:size-4";

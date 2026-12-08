@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import {
   Briefcase,
-  Command,
   CornerDownLeft,
   ExternalLink,
   FileText,
@@ -16,6 +15,7 @@ import {
 
 import { EXPERIENCES } from "@/lib/constants/experience";
 import { HOME_SECTIONS, SOCIAL_LINKS } from "@/lib/constants";
+import { cn, iconButtonGhostClass } from "@/lib/utils";
 
 type SearchEntry = {
   group: string;
@@ -132,7 +132,7 @@ const entries: SearchEntry[] = [
   },
   ...SOCIAL_LINKS.map(link => ({
     group: "links",
-    title: link.name === "X" ? "X (Twitter)" : link.name,
+    title: link.name,
     url: link.url,
     keywords: "social contact",
     icon: "link",
@@ -157,21 +157,13 @@ const entries: SearchEntry[] = [
   aria-label="Search the site"
   aria-haspopup="dialog"
   aria-keyshortcuts="Control+K Meta+K"
-  title="Search"
-  class="group flex size-8 cursor-pointer items-center justify-center gap-1.5 rounded-md border !border-solid text-muted-foreground transition-colors hover:!border-brand/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none sm:w-auto sm:px-2"
+  data-tooltip="Search · Ctrl K"
+  data-tooltip-align="end"
+  class={cn(iconButtonGhostClass, "group")}
 >
   <Search
-    className="size-4 shrink-0 transition-colors group-hover:text-brand motion-reduce:transition-none"
+    className="transition-colors group-hover:text-brand motion-reduce:transition-none"
   />
-  <kbd
-    class="hidden h-5 items-center gap-0.5 rounded border !border-solid bg-muted/50 px-1 font-sans text-[11px] leading-none font-medium sm:inline-flex"
-  >
-    <span data-shortcut-mac class="hidden items-center"
-      ><Command className="size-3" /></span
-    >
-    <span data-shortcut-other>Ctrl</span>
-    <span>K</span>
-  </kbd>
 </button>
 
 <dialog
@@ -612,11 +604,10 @@ const entries: SearchEntry[] = [
 
     if (/mac|iphone|ipad/i.test(navigator.userAgent)) {
       document
-        .querySelectorAll<HTMLElement>("[data-shortcut-mac]")
-        .forEach(element => element.classList.replace("hidden", "inline-flex"));
-      document
-        .querySelectorAll<HTMLElement>("[data-shortcut-other]")
-        .forEach(element => element.classList.add("hidden"));
+        .querySelectorAll<HTMLElement>("[data-search-open]")
+        .forEach(button => {
+          button.dataset.tooltip = "Search · ⌘K";
+        });
     }
 
     document

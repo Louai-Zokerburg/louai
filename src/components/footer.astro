@@ -1,5 +1,6 @@
 ---
 import { SOCIAL_LINKS } from "@/lib/constants";
+import { iconButtonClass } from "@/lib/utils";
 ---
 
 <footer class="w-full border-t border-dashed md:border-b">
@@ -18,11 +19,17 @@ import { SOCIAL_LINKS } from "@/lib/constants";
       >
     </p>
 
-    <div class="flex items-center justify-center gap-4">
+    <div class="flex items-center justify-center gap-2">
       {
         SOCIAL_LINKS.map(link => (
-          <a href={link.url} aria-label={link.name}>
-            <link.icon className="size-4 duration-150 hover:text-brand" />
+          <a
+            href={link.url}
+            aria-label={link.name}
+            data-tooltip={link.name}
+            data-tooltip-side="top"
+            class={iconButtonClass}
+          >
+            <link.icon className="size-4" />
           </a>
         ))
       }

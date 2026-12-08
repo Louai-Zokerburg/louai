@@ -42,7 +42,13 @@ const { title, technologies, description, preview, sourceCode, image } =
   >
     <Pattern className="h-14">
       <div class="z-1 mx-2 mt-auto flex w-full items-center justify-between">
-        <LinkBtn ariaLabel="Back btn" href="/projects">
+        <LinkBtn
+          ariaLabel="Back to projects"
+          tooltip="Back to projects"
+          tooltipSide="right"
+          iconOnly
+          href="/projects"
+        >
           <ArrowLeft />
         </LinkBtn>
         <div class="flex items-center gap-2">
