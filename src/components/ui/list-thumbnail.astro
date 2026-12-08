@@ -7,7 +7,7 @@ const { image } = Astro.props;
 ---
 
 <div
-  class="hidden h-20 w-32 shrink-0 overflow-hidden rounded-md border !border-solid bg-muted/40 md:block"
+  class="hidden h-20 w-32 shrink-0 overflow-hidden rounded-md border !border-solid bg-muted/40 transition-[translate,border-color,box-shadow] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:!border-brand/60 group-hover:shadow-lg group-hover:shadow-brand-fill/15 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:block"
 >
   {
     image ? (
@@ -18,10 +18,10 @@ const { image } = Astro.props;
         height="80"
         loading="lazy"
         decoding="async"
-        class="size-full object-cover object-top"
+        class="size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
     ) : (
-      <div class="flex size-full items-center justify-center text-muted-foreground">
+      <div class="flex size-full items-center justify-center text-muted-foreground transition-[color,scale] duration-300 ease-out group-hover:scale-110 group-hover:text-brand motion-reduce:transition-none">
         <slot />
       </div>
     )

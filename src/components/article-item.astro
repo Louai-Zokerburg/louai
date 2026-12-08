@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { ChevronRightIcon, NotebookPen } from "lucide-react";
+import { NotebookPen } from "lucide-react";
 
 import Badge from "@/components/ui/badge.astro";
 import ListThumbnail from "@/components/ui/list-thumbnail.astro";
@@ -37,10 +37,6 @@ const readTime = getReadingTime(article.body ?? "");
         >
           {title}
         </h3>
-
-        <ChevronRightIcon
-          className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-1 group-hover:text-brand"
-        />
       </div>
 
       <p class="line-clamp-2 text-xs leading-5 font-medium md:text-sm">

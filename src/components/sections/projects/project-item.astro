@@ -1,5 +1,5 @@
 ---
-import { ChevronRightIcon, FolderCodeIcon } from "lucide-react";
+import { FolderCodeIcon } from "lucide-react";
 
 import MarkdownRenderer from "@/components/ui/markdown-renderer.astro";
 import ListThumbnail from "@/components/ui/list-thumbnail.astro";
@@ -29,10 +29,6 @@ const { project } = Astro.props;
         >
           {project.data.name}
         </h3>
-
-        <ChevronRightIcon
-          className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-1 group-hover:text-brand"
-        />
       </div>
 
       <MarkdownRenderer

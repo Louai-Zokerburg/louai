@@ -56,7 +56,7 @@ Every page follows the same shape. Copy it, do not invent a new layout.
 - Sections are `Box` > `BoxHeader` > `BoxTitle` + `BoxContent` (`src/components/box/`), separated by `<Pattern />`.
 - **One heading per section: the small mono label.** `<BoxHeader eyebrow="latest articles" />` renders `// latest articles` as the section's `<h2>` (`level={1}` for the page header in `PageLayout`). Never add a big `BoxTitle` under a label; Louai rejected the double title. `BoxTitle` is only for an article's or project's own title on its page.
 - Home order (`src/pages/index.astro`): Banner → Profile → About → Currently → Experience → Featured projects (the `core` ones) → Latest articles (3 newest) → Tech stack.
-- **Lists are rows, not cards.** `ProjectItem` and `ArticleItem` share one shape: icon column, title with a chevron, description, badges, and a `ListThumbnail` on the right from `md:` up. `ListThumbnail` shows the image, or a muted box with the item's icon when there is none. Louai rejected card grids and compact one-line indexes, so do not bring them back.
+- **Lists are rows, not cards.** `ProjectItem` and `ArticleItem` share one shape: icon column, title, description, badges, and a `ListThumbnail` on the right from `md:` up. No chevron (rejected). `ListThumbnail` shows the image, or a muted box with the item's icon when there is none; on row hover it lifts with an amber border and glow and the image zooms in. Louai rejected card grids and compact one-line indexes, so do not bring them back.
 - **Site search** is Pagefind (`src/integrations/pagefind.ts` builds the index in `astro:build:done` and serves it in `pnpm dev`; `src/components/search.astro` is the ⌘K / `/` dialog in the navbar). Only pages with `data-pagefind-body` are indexed: home, articles and projects. Repeated lists inside them are wrapped in `data-pagefind-ignore`. Set the result title with `data-pagefind-meta="title"` and the label with `data-pagefind-meta="type:..."`, one meta per element (Pagefind does not split `a:1, b:2`). In dev, search needs one `pnpm build` first.
 - Buttons and links use `buttonVariants` (`src/lib/utils.ts`) or `LinkBtn`. Tags use `Badge`.
 
@@ -75,6 +75,7 @@ Every page follows the same shape. Copy it, do not invent a new layout.
 - Only the first position of the first company starts expanded (`openFirstPosition` in `experience.astro` → `defaultOpen` in `position-item.astro`).
 - Inside a JSX expression or a dynamic tag like `<Heading>`, a literal `//` in markup becomes a JS comment and silently drops the rest of the line. Write `{"//"}`.
 - The global `h1, h2, h3 { font-family: Roboto Condensed }` rule is unlayered too, so a heading needs `!font-mono` to be mono.
+- Tailwind v4 `hover:` only applies under `@media (hover: hover)`. Headless Chromium reports no mouse, so start it with `--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4` to check hover states.
 - Lighthouse in `pnpm dev` reports fake layout shift, because Vite injects CSS with JS. Measure on `pnpm build && pnpm preview`.
 - `.prettierignore` is an allowlist: it ignores everything except `src`, `public` and a few config files.
 
