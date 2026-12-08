@@ -6,21 +6,24 @@ import { HOME_SECTIONS } from "@/lib/constants";
   aria-label="Page sections"
   data-section-rail
   data-visible="false"
-  class="group/rail fixed top-1/2 right-6 z-40 hidden -translate-y-1/2 transition-[translate,visibility] duration-500 ease-out data-[visible=false]:invisible data-[visible=false]:translate-x-[calc(100%+2rem)] motion-reduce:transition-none xl:block"
+  class="fixed top-1/2 right-6 z-40 hidden -translate-y-1/2 rounded-lg border !border-solid bg-background/70 p-2 shadow-lg backdrop-blur transition-[translate,visibility] duration-500 ease-out data-[visible=false]:invisible data-[visible=false]:translate-x-[calc(100%+2rem)] motion-reduce:transition-none xl:block"
 >
-  <ol class="flex flex-col items-end gap-1">
+  <ol class="flex flex-col gap-0.5">
     {
-      HOME_SECTIONS.map(section => (
+      HOME_SECTIONS.map((section, index) => (
         <li>
           <a
             href={`#${section.id}`}
             data-section={section.id}
-            class="group/item flex items-center gap-3 rounded-sm py-1.5 pl-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[current=true]:text-foreground motion-reduce:transition-none"
+            class="group/item flex items-center gap-3 rounded-md py-1.5 pr-2 pl-2.5 font-mono text-sm text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[current=true]:bg-muted/60 aria-[current=true]:text-foreground motion-reduce:transition-none"
           >
-            <span class="transition-[clip-path] duration-300 ease-out [clip-path:inset(0_0_0_100%)] group-focus-within/rail:[clip-path:inset(0)] group-hover/rail:[clip-path:inset(0)] group-aria-[current=true]/item:[clip-path:inset(0)] motion-reduce:transition-none">
-              {section.label}
+            <span class="text-xs text-muted-foreground group-aria-[current=true]/item:text-brand">
+              {String(index + 1).padStart(2, "0")}
             </span>
-            <span class="h-px w-3 rounded-full bg-muted-foreground/50 transition-[width,height,background-color] duration-300 ease-out group-hover/item:w-5 group-hover/item:bg-foreground group-aria-[current=true]/item:h-0.5 group-aria-[current=true]/item:w-8 group-aria-[current=true]/item:bg-brand-fill motion-reduce:transition-none" />
+            <span class="flex-1">{section.label}</span>
+            <span class="flex w-10 justify-end">
+              <span class="h-0.5 w-4 rounded-full bg-muted-foreground/60 transition-[width,height,background-color] duration-300 ease-out group-hover/item:w-6 group-hover/item:bg-foreground group-aria-[current=true]/item:h-1 group-aria-[current=true]/item:w-10 group-aria-[current=true]/item:bg-brand-fill motion-reduce:transition-none" />
+            </span>
           </a>
         </li>
       ))
