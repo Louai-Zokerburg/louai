@@ -54,6 +54,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "globals": "^17.15.0"
+    "globals": "^17.15.0",
+    "pagefind": "^1.6.0"
   }
 }

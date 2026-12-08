@@ -8,10 +8,12 @@ import mdx from "@astrojs/mdx";
 
 import sitemap from "@astrojs/sitemap";
 
+import { pagefind } from "./src/integrations/pagefind";
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://louai.site',
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [react(), mdx(), sitemap(), pagefind()],
   markdown: {
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark" },

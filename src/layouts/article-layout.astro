@@ -3,7 +3,7 @@ import { capitalizeFirstLetter } from "@/lib/utils";
 import Layout from "./layout.astro";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { CollectionEntry } from "astro:content";
-import ArticleRow from "@/components/article-row.astro";
+import ArticleItem from "@/components/article-item.astro";
 import Navbar from "@/components/navbar/index.astro";
 import Footer from "@/components/footer.astro";
 import Toc from "@/components/toc.astro";
@@ -58,7 +58,12 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
 <Layout title={`${title}`} ogImage={image} description={description}>
   <Navbar className="top-1" />
 
-  <main aria-label="Main content" class="min-h-screen">
+  <main
+    aria-label="Main content"
+    class="min-h-screen"
+    data-pagefind-body
+    data-pagefind-meta="type:article"
+  >
     <div class="mx-auto max-w-3xl">
       <Pattern className="h-14">
         <LinkBtn
@@ -79,7 +84,9 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
 
         <BoxHeader>
           <BoxTitle className="text-2xl !font-black md:text-3xl"
-            >{capitalizeFirstLetter(title)}</BoxTitle
+            ><span data-pagefind-meta="title"
+              >{capitalizeFirstLetter(title)}</span
+            ></BoxTitle
           >
         </BoxHeader>
 
@@ -96,10 +103,10 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
         </BoxContent>
       </Box>
 
-      <Toc headings={headings} />
+      <div data-pagefind-ignore><Toc headings={headings} /></div>
     </div>
 
-    <div class="mx-auto max-w-3xl">
+    <div class="mx-auto max-w-3xl" data-pagefind-ignore>
       {
         (prev || next) && (
           <>
@@ -147,9 +154,9 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
               <BoxHeader eyebrow="series">
                 <BoxTitle>More in {series}</BoxTitle>
               </BoxHeader>
-              <div class="flex w-full flex-col pb-2">
+              <div class="flex w-full flex-col">
                 {seriesArticles.map(article => (
-                  <ArticleRow article={article} withYear />
+                  <ArticleItem article={article} />
                 ))}
               </div>
             </Box>

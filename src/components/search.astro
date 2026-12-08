@@ -1,0 +1,231 @@
+---
+import { Search } from "lucide-react";
+---
+
+<button
+  type="button"
+  data-search-open
+  aria-label="Search the site"
+  aria-haspopup="dialog"
+  class="flex h-8 cursor-pointer items-center gap-2 rounded-md border px-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
+>
+  <Search className="size-4" />
+  <span class="hidden sm:inline">Search</span>
+  <kbd class="hidden font-mono sm:inline">⌘K</kbd>
+</button>
+
+<dialog
+  data-search-dialog
+  aria-label="Search the site"
+  class="m-auto mt-[12vh] w-[min(640px,calc(100vw-2rem))] overflow-hidden rounded-lg border !border-solid bg-background p-0 text-foreground shadow-2xl backdrop:bg-background/70 backdrop:backdrop-blur-sm"
+>
+  <div class="flex items-center gap-2 border-b !border-solid px-4">
+    <Search className="size-4 shrink-0 text-muted-foreground" />
+    <input
+      type="search"
+      data-search-input
+      aria-label="Search"
+      aria-controls="search-results"
+      placeholder="Search articles, projects, experience…"
+      autocomplete="off"
+      class="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:appearance-none"
+    />
+    <kbd class="rounded border px-1.5 font-mono text-xs text-muted-foreground"
+      >esc</kbd
+    >
+  </div>
+  <ul
+    id="search-results"
+    data-search-results
+    role="listbox"
+    aria-label="Results"
+    class="max-h-[60vh] overflow-y-auto"
+  >
+  </ul>
+  <p
+    data-search-status
+    aria-live="polite"
+    class="px-4 py-6 font-mono text-xs text-muted-foreground"
+  >
+    type to search the whole site
+  </p>
+</dialog>
+
+<script>
+  type PagefindData = {
+    url: string;
+    excerpt: string;
+    meta: { title?: string; type?: string };
+    sub_results?: { title: string; url: string; excerpt: string }[];
+  };
+  type PagefindModule = {
+    debouncedSearch: (
+      term: string,
+      options?: object,
+      debounceMs?: number
+    ) => Promise<{
+      results: { data: () => Promise<PagefindData> }[];
+    } | null>;
+  };
+
+  const PAGEFIND_URL = "/pagefind/pagefind.js";
+  let pagefindModule: Promise<PagefindModule> | undefined;
+  let searchController: AbortController | undefined;
+
+  document.addEventListener("astro:page-load", () => {
+    searchController?.abort();
+    searchController = new AbortController();
+    setupSearch(searchController.signal);
+  });
+
+  function loadPagefind(): Promise<PagefindModule> {
+    pagefindModule ??= import(/* @vite-ignore */ PAGEFIND_URL);
+    return pagefindModule;
+  }
+
+  function setupSearch(signal: AbortSignal) {
+    const dialog = document.querySelector<HTMLDialogElement>(
+      "[data-search-dialog]"
+    );
+    const input = dialog?.querySelector<HTMLInputElement>(
+      "[data-search-input]"
+    );
+    const list = dialog?.querySelector<HTMLUListElement>(
+      "[data-search-results]"
+    );
+    const status = dialog?.querySelector<HTMLElement>("[data-search-status]");
+    if (!dialog || !input || !list || !status) return;
+
+    const state = { active: -1 };
+
+    const open = () => {
+      if (dialog.open) return;
+      dialog.showModal();
+      input.select();
+      loadPagefind().catch(() => undefined);
+    };
+
+    const links = () =>
+      Array.from(list.querySelectorAll<HTMLAnchorElement>("a"));
+
+    const setActive = (index: number) => {
+      const all = links();
+      state.active = all.length === 0 ? -1 : (index + all.length) % all.length;
+      all.forEach((link, i) => {
+        link.setAttribute("aria-selected", String(i === state.active));
+      });
+      all[state.active]?.scrollIntoView({ block: "nearest" });
+    };
+
+    const render = (items: PagefindData[]) => {
+      list.replaceChildren(...items.map(resultItem));
+      status.hidden = items.length > 0;
+      status.textContent = items.length > 0 ? "" : "no results";
+      setActive(0);
+    };
+
+    const search = async () => {
+      const term = input.value.trim();
+      if (!term) {
+        list.replaceChildren();
+        status.hidden = false;
+        status.textContent = "type to search the whole site";
+        return;
+      }
+      const pagefind = await loadPagefind().catch(() => undefined);
+      if (!pagefind) {
+        status.hidden = false;
+        status.textContent =
+          "search index not found. run pnpm build once, then reload.";
+        return;
+      }
+      const response = await pagefind.debouncedSearch(term, {}, 150);
+      if (!response) return;
+      const items = await Promise.all(
+        response.results.slice(0, 8).map(result => result.data())
+      );
+      render(items);
+    };
+
+    document
+      .querySelectorAll("[data-search-open]")
+      .forEach(button => button.addEventListener("click", open, { signal }));
+
+    document.addEventListener(
+      "keydown",
+      event => {
+        const target = event.target;
+        const typing =
+          target instanceof HTMLInputElement ||
+          target instanceof HTMLTextAreaElement;
+        const shortcut =
+          (event.key === "k" && (event.metaKey || event.ctrlKey)) ||
+          (event.key === "/" && !typing);
+        if (!shortcut) return;
+        event.preventDefault();
+        open();
+      },
+      { signal }
+    );
+
+    input.addEventListener("input", () => search().catch(() => undefined), {
+      signal,
+    });
+
+    input.addEventListener(
+      "keydown",
+      event => {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          setActive(state.active + (event.key === "ArrowDown" ? 1 : -1));
+        }
+        if (event.key === "Enter") {
+          event.preventDefault();
+          links()[state.active]?.click();
+        }
+      },
+      { signal }
+    );
+
+    list.addEventListener("click", () => dialog.close(), { signal });
+
+    dialog.addEventListener(
+      "click",
+      event => {
+        if (event.target === dialog) dialog.close();
+      },
+      { signal }
+    );
+  }
+
+  function resultItem(data: PagefindData): HTMLLIElement {
+    const section = data.sub_results?.find(sub => sub.url !== data.url);
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = section?.url ?? data.url;
+    link.setAttribute("role", "option");
+    link.className =
+      "block border-b px-4 py-3 transition-colors last:border-b-0 hover:bg-muted/40 aria-selected:bg-muted/60";
+
+    const head = document.createElement("span");
+    head.className = "flex items-baseline gap-2";
+    const type = document.createElement("span");
+    type.className = "font-mono text-xs text-brand";
+    type.textContent = data.meta.type ?? "page";
+    const title = document.createElement("span");
+    title.className = "font-medium";
+    title.textContent = section
+      ? `${data.meta.title ?? ""} › ${section.title}`
+      : (data.meta.title ?? data.url);
+    head.append(type, title);
+
+    const excerpt = document.createElement("span");
+    excerpt.className =
+      "mt-1 line-clamp-2 block text-sm text-muted-foreground [&_mark]:bg-brand-fill/40 [&_mark]:text-foreground";
+    excerpt.innerHTML = section?.excerpt ?? data.excerpt;
+
+    link.append(head, excerpt);
+    item.append(link);
+    return item;
+  }
+</script>

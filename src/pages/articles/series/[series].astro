@@ -1,10 +1,12 @@
 ---
 import { getCollection } from "astro:content";
-import ArticleIndex from "@/components/article-index.astro";
+import ArticleItem from "@/components/article-item.astro";
 import PageLayout from "@/layouts/page-layout.astro";
 import Pattern from "@/components/ui/pattern.astro";
 
 import Box from "@/components/box/index.astro";
+import BoxTitle from "@/components/box/title.astro";
+import BoxHeader from "@/components/box/header.astro";
 
 export async function getStaticPaths() {
   const articles = await getCollection("blog", ({ data }) => !data.draft);
@@ -23,7 +25,9 @@ const { series } = Astro.params;
 
 const articles = await getCollection("blog", ({ data }) => !data.draft);
 const seriesArticles = articles
-  .sort((a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime())
+  .toSorted(
+    (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime()
+  )
   .filter(article => article.data.series === series);
 
 // Page properties
@@ -35,7 +39,11 @@ const description = `Deep dive into ${series} a curated series from my software 
   <Pattern />
 
   <Box>
-    <ArticleIndex articles={seriesArticles} />
+    <BoxHeader>
+      <BoxTitle>Articles</BoxTitle>
+    </BoxHeader>
+    <div class="flex w-full flex-col">
+      {seriesArticles.map(article => <ArticleItem article={article} />)}
+    </div>
   </Box>
-  <Pattern />
 </PageLayout>

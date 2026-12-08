@@ -5,26 +5,20 @@ import { ArrowRight } from "lucide-react";
 import Box from "@/components/box/index.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
-import ProjectCard from "@/components/project-card.astro";
+import ProjectItem from "@/components/sections/projects/project-item.astro";
 
 const projects = await getCollection(
   "projects",
   ({ data }) => data.type === "core"
 );
-const featured = projects
-  .toSorted(
-    (a, b) => Number(Boolean(b.data.image)) - Number(Boolean(a.data.image))
-  )
-  .slice(0, 2);
+const featured = projects.slice(0, 3);
 ---
 
 <Box>
   <BoxHeader eyebrow="projects">
     <BoxTitle>Featured Projects</BoxTitle>
   </BoxHeader>
-  <div class="grid gap-3 px-4 pt-2 pb-4 sm:grid-cols-2">
-    {featured.map(project => <ProjectCard project={project} />)}
-  </div>
+  {featured.map(project => <ProjectItem project={project} />)}
   <a
     href="/projects"
     class="group flex items-center justify-end gap-2 border-t px-4 py-3 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"

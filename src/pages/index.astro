@@ -17,10 +17,12 @@ import LatestArticles from "@/components/sections/latest-articles.astro";
   <Navbar />
 
   <main
+    data-pagefind-body
+    data-pagefind-meta="type:home"
     aria-label="Main content"
     class="mx-auto min-h-[calc(100vh-120px)] max-w-3xl"
   >
-    <Banner />
+    <div data-pagefind-meta="title:Louai Boumediene"><Banner /></div>
     <Profile />
     <Pattern />
     <About />
@@ -29,9 +31,9 @@ import LatestArticles from "@/components/sections/latest-articles.astro";
     <Pattern />
     <Experience />
     <Pattern />
-    <FeaturedProjects />
+    <div data-pagefind-ignore><FeaturedProjects /></div>
     <Pattern />
-    <LatestArticles />
+    <div data-pagefind-ignore><LatestArticles /></div>
     <Pattern />
     <TechStack />
     <Pattern />

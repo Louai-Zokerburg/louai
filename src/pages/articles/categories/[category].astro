@@ -1,11 +1,13 @@
 ---
 import { getCollection } from "astro:content";
-import ArticleIndex from "@/components/article-index.astro";
+import ArticleItem from "@/components/article-item.astro";
 import PageLayout from "@/layouts/page-layout.astro";
 
 import Pattern from "@/components/ui/pattern.astro";
 
 import Box from "@/components/box/index.astro";
+import BoxTitle from "@/components/box/title.astro";
+import BoxHeader from "@/components/box/header.astro";
 
 export async function getStaticPaths() {
   const articles = await getCollection("blog", ({ data }) => !data.draft);
@@ -19,7 +21,9 @@ const { category } = Astro.params;
 
 const articles = await getCollection("blog", ({ data }) => !data.draft);
 const categoryArticles = articles
-  .sort((a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime())
+  .toSorted(
+    (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime()
+  )
   .filter(article => article.data.category === category);
 
 // Page properties
@@ -31,7 +35,11 @@ const description = `Exploring ${category} insights, lessons, and discoveries fr
   <Pattern />
 
   <Box>
-    <ArticleIndex articles={categoryArticles} />
+    <BoxHeader>
+      <BoxTitle>Articles</BoxTitle>
+    </BoxHeader>
+    <div class="flex w-full flex-col">
+      {categoryArticles.map(article => <ArticleItem article={article} />)}
+    </div>
   </Box>
-  <Pattern />
 </PageLayout>

@@ -23,7 +23,7 @@ The package manager is **pnpm** (`pnpm-lock.yaml`). Never use npm or yarn, they 
 | Nav links, social links | `src/lib/constants/index.ts` |
 | Site title, description, default OG image | `src/lib/config.ts` |
 | Articles | `src/data/blog/*.mdx`, use the `add-article` skill |
-| Projects | `src/data/projects/*.mdx`, use the `add-project` skill. Spell `technologies` the canonical way (`React`, `Next.js`, `Tailwind CSS`, `TanStack Query`, `shadcn/ui`): the filter chips match them exactly. |
+| Projects | `src/data/projects/*.mdx`, use the `add-project` skill. Spell `technologies` the canonical way (`React`, `Next.js`, `Tailwind CSS`, `TanStack Query`, `shadcn/ui`). |
 | Frontmatter schema for both | `src/content.config.ts` |
 | Theme colours (shadcn tokens + `brand`, light + dark), scroll reveal | `src/styles/global.css` |
 | Article body styles | `src/styles/mdx.css` |
@@ -55,10 +55,9 @@ Every page follows the same shape. Copy it, do not invent a new layout.
 - Content column is `max-w-3xl` with `md:border-x`.
 - Sections are `Box` > `BoxHeader` > `BoxTitle` + `BoxContent` (`src/components/box/`), separated by `<Pattern />`.
 - `BoxHeader` takes an optional `eyebrow` (`<BoxHeader eyebrow="about">`), rendered as a mono `// about` label above the title. Every section header has one.
-- Home order (`src/pages/index.astro`): Banner → Profile → About → Currently → Experience → Featured projects (2 `core` projects, ones with an image first) → Latest articles (3 newest) → Tech stack.
-- **Article lists** are compact rows: `ArticleRow` (date, title, one-line description, read time). `ArticleIndex` adds year groups plus search. Every list of articles uses them: the index, category and series pages, home, and the article footer.
-- **Project lists** are `ProjectCard`s in a 2-column grid.
-- **Search and filter chips** come from `ListFilter` (`src/components/list-filter.astro`). Wrap the list in `data-filter-root data-noun="..."` and give each item `data-filter-item`, `data-search` (lowercase text) and `data-tags` (`|`-separated lowercase values). Optional: `data-filter-group` (hidden when empty) and `data-filter-empty`. State syncs to `?q=` and `?tag=`, and `/` focuses the search box.
+- Home order (`src/pages/index.astro`): Banner → Profile → About → Currently → Experience → Featured projects (the `core` ones) → Latest articles (3 newest) → Tech stack.
+- **Lists are rows, not cards.** `ProjectItem` and `ArticleItem` share one shape: icon column, title with a chevron, description, badges, and a `ListThumbnail` on the right from `md:` up. `ListThumbnail` shows the image, or a muted box with the item's icon when there is none. Louai rejected card grids and compact one-line indexes, so do not bring them back.
+- **Site search** is Pagefind (`src/integrations/pagefind.ts` builds the index in `astro:build:done` and serves it in `pnpm dev`; `src/components/search.astro` is the ⌘K / `/` dialog in the navbar). Only pages with `data-pagefind-body` are indexed: home, articles and projects. Repeated lists inside them are wrapped in `data-pagefind-ignore`. Set the result title with `data-pagefind-meta="title"` and the label with `data-pagefind-meta="type:..."`, one meta per element (Pagefind does not split `a:1, b:2`). In dev, search needs one `pnpm build` first.
 - Buttons and links use `buttonVariants` (`src/lib/utils.ts`) or `LinkBtn`. Tags use `Badge`.
 
 ## Coding conventions

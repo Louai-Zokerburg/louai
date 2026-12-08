@@ -1,5 +1,6 @@
 ---
 import ModeToggle from "@/components/mode-toggle.astro";
+import Search from "@/components/search.astro";
 import NavLinks from "./nav-links.astro";
 import { PROFILE_INFO } from "@/lib/constants/profile";
 
@@ -23,8 +24,9 @@ const { className } = Astro.props;
       <h1 class="text-xl font-bold">{PROFILE_INFO.logo}</h1>
     </a>
 
-    <div class="flex items-center justify-center gap-4">
+    <div class="flex items-center justify-center gap-2 sm:gap-4">
       <NavLinks />
+      <Search />
       <ModeToggle />
     </div>
   </div>

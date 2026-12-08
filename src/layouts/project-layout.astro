@@ -34,7 +34,12 @@ const { title, technologies, description, preview, sourceCode, image } =
 <Layout title={`${title}`} ogImage={image} description={description}>
   <Navbar />
 
-  <main class="mx-auto min-h-screen max-w-3xl" aria-label="Main content">
+  <main
+    class="mx-auto min-h-screen max-w-3xl"
+    aria-label="Main content"
+    data-pagefind-body
+    data-pagefind-meta="type:project"
+  >
     <Pattern className="h-14">
       <div class="z-1 mx-2 mt-auto flex w-full items-center justify-between">
         <LinkBtn ariaLabel="Back btn" href="/projects">
@@ -76,7 +81,8 @@ const { title, technologies, description, preview, sourceCode, image } =
     <Box>
       <BoxHeader>
         <BoxTitle className="text-2xl !font-black md:text-3xl"
-          >{capitalizeFirstLetter(title)}</BoxTitle
+          ><span data-pagefind-meta="title">{capitalizeFirstLetter(title)}</span
+          ></BoxTitle
         >
       </BoxHeader>
 

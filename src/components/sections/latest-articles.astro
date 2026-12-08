@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Box from "@/components/box/index.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
-import ArticleRow from "@/components/article-row.astro";
+import ArticleItem from "@/components/article-item.astro";
 
 const articles = await getCollection("blog", ({ data }) => !data.draft);
 const latest = articles
@@ -17,8 +17,8 @@ const latest = articles
   <BoxHeader eyebrow="writing">
     <BoxTitle>Latest Articles</BoxTitle>
   </BoxHeader>
-  <div class="flex w-full flex-col pb-2">
-    {latest.map(article => <ArticleRow article={article} withYear />)}
+  <div class="flex w-full flex-col">
+    {latest.map(article => <ArticleItem article={article} />)}
   </div>
   <a
     href="/articles"

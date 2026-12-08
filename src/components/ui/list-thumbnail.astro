@@ -1,0 +1,29 @@
+---
+interface Props {
+  image?: string;
+}
+
+const { image } = Astro.props;
+---
+
+<div
+  class="hidden h-20 w-32 shrink-0 overflow-hidden rounded-md border !border-solid bg-muted/40 md:block"
+>
+  {
+    image ? (
+      <img
+        src={image}
+        alt=""
+        width="128"
+        height="80"
+        loading="lazy"
+        decoding="async"
+        class="size-full object-cover object-top"
+      />
+    ) : (
+      <div class="flex size-full items-center justify-center text-muted-foreground">
+        <slot />
+      </div>
+    )
+  }
+</div>
