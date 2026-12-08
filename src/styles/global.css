@@ -87,7 +87,7 @@
   --input: 240 5.9% 90%;
   --ring: 240 5.9% 10%;
   --radius: 0.5rem;
-  --brand: 160 84% 39%;
+  --brand: 163 94% 24%;
   --chart-1: 12 76% 61%;
   --chart-2: 173 58% 39%;
   --chart-3: 197 37% 24%;
@@ -172,6 +172,22 @@ pre {
 
 @utility screen-line-after {
   @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:h-0 after:w-[200vw] after:border-b after:border-dashed after:border-border;
+}
+
+@keyframes reveal {
+  from {
+    translate: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal="true"] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 160px;
+    }
+  }
 }
 
 a:focus-visible {

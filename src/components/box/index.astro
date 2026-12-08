@@ -1,11 +1,12 @@
 ---
 interface Props {
   className?: string;
+  reveal?: boolean;
 }
 
-const { className } = Astro.props;
+const { className, reveal = true } = Astro.props;
 ---
 
-<section class:list={["md:border-x", className]}>
+<section class:list={["md:border-x", className]} data-reveal={reveal}>
   <slot />
 </section>

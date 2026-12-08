@@ -9,10 +9,12 @@ import { SOCIAL_LINKS } from "@/lib/constants";
     <p class="text-sm text-foreground/70">
       Built by <a
         href="https://github.com/Louai-Zokerburg"
-        class="font-medium text-primary underline underline-offset-4">Louai.b</a
+        class="font-medium text-primary underline underline-offset-4 transition-colors hover:decoration-brand"
+        >Louai.b</a
       > • source code available on <a
         href="https://github.com/Louai-Zokerburg/louai"
-        class="font-medium text-primary underline underline-offset-4">Github</a
+        class="font-medium text-primary underline underline-offset-4 transition-colors hover:decoration-brand"
+        >Github</a
       >
     </p>
 
@@ -20,7 +22,7 @@ import { SOCIAL_LINKS } from "@/lib/constants";
       {
         SOCIAL_LINKS.map(link => (
           <a href={link.url} aria-label={link.name}>
-            <link.icon className="size-4 duration-150 hover:text-primary" />
+            <link.icon className="size-4 duration-150 hover:text-brand" />
           </a>
         ))
       }

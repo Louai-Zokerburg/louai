@@ -53,6 +53,7 @@ const rendered = await render(post);
   readTime={getReadingTime(post.body!) || "unknown"}
   image={post.data.image}
   description={post.data.description}
+  slug={post.id}
   prev={prev}
   next={next}
   series={post.data.series}

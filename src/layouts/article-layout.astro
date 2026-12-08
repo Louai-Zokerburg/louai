@@ -25,6 +25,7 @@ interface Props {
   headings: MarkdownHeading[];
   image?: string;
   description: string;
+  slug: string;
   prev?: ArticleLink;
   next?: ArticleLink;
   series?: string;
@@ -37,6 +38,7 @@ const {
   title,
   readTime,
   description,
+  slug,
   date,
   headings,
   image,
@@ -79,7 +81,9 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
 
         <BoxHeader>
           <BoxTitle className="text-2xl !font-black md:text-3xl"
-            >{capitalizeFirstLetter(title)}</BoxTitle
+            ><span transition:name={`article-${slug}`}
+              >{capitalizeFirstLetter(title)}</span
+            ></BoxTitle
           >
         </BoxHeader>
 
