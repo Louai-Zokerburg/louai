@@ -166,16 +166,15 @@ const entries: SearchEntry[] = [
   data-search-open
   aria-label="Search the site"
   aria-haspopup="dialog"
-  class="group flex size-8 cursor-pointer items-center justify-center gap-1.5 rounded-md border !border-solid bg-muted/30 text-xs text-muted-foreground transition-colors hover:!border-brand/60 hover:bg-muted/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none sm:w-auto sm:pr-1 sm:pl-2"
+  title="Search"
+  class="group flex h-7 cursor-pointer items-center gap-1 rounded-md border !border-solid px-1.5 text-muted-foreground transition-colors hover:!border-brand/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none"
 >
   <Search
     className="size-3.5 shrink-0 transition-colors group-hover:text-brand motion-reduce:transition-none"
   />
-  <span class="hidden sm:inline">Search</span>
   <kbd
     data-search-shortcut
-    class="ml-1 hidden h-5 items-center rounded border !border-solid bg-background px-1 font-mono text-[10px] leading-none text-muted-foreground sm:inline-flex"
-    >⌘K</kbd
+    class="hidden font-mono text-[10px] leading-none sm:inline">⌘K</kbd
   >
 </button>
 
@@ -619,7 +618,7 @@ const entries: SearchEntry[] = [
     document
       .querySelectorAll<HTMLElement>("[data-search-shortcut]")
       .forEach(kbd => {
-        kbd.textContent = isMac ? "⌘K" : "Ctrl K";
+        kbd.textContent = isMac ? "⌘K" : "^K";
       });
 
     document
