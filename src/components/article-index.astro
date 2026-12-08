@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ArticleRow from "@/components/article-row.astro";
+import ListFilter from "@/components/list-filter.astro";
+
+interface Props {
+  articles: CollectionEntry<"blog">[];
+  chips?: { label: string; value: string }[];
+}
+
+const { articles, chips = [] } = Astro.props;
+
+const years = [
+  ...new Set(articles.map(article => article.data.pubDatetime.getFullYear())),
+].sort((a, b) => b - a);
+const groups = years.map(year => ({
+  year,
+  articles: articles.filter(
+    article => article.data.pubDatetime.getFullYear() === year
+  ),
+}));
+---
+
+<div data-filter-root data-noun="articles">
+  <ListFilter
+    noun="articles"
+    placeholder="search by title, topic or tag"
+    chips={chips}
+  />
+
+  {
+    groups.map(group => (
+      <section data-filter-group>
+        <h3 class="flex items-center gap-3 px-4 pt-5 pb-1 font-mono text-xs text-muted-foreground">
+          {group.year}
+          <span class="h-px flex-1 bg-border" />
+        </h3>
+        <div class="flex flex-col">
+          {group.articles.map(article => (
+            <ArticleRow article={article} />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <p
+    data-filter-empty
+    hidden
+    class="px-4 py-10 font-mono text-sm text-muted-foreground"
+  >
+    no articles match. press esc to clear the search.
+  </p>
+  <div class="h-3"></div>
+</div>

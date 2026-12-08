@@ -25,10 +25,9 @@ interface Props {
   preview?: string;
   image?: string;
   description: string;
-  slug: string;
 }
 
-const { title, technologies, description, preview, sourceCode, image, slug } =
+const { title, technologies, description, preview, sourceCode, image } =
   Astro.props;
 ---
 
@@ -77,9 +76,7 @@ const { title, technologies, description, preview, sourceCode, image, slug } =
     <Box>
       <BoxHeader>
         <BoxTitle className="text-2xl !font-black md:text-3xl"
-          ><span transition:name={`project-${slug}`}
-            >{capitalizeFirstLetter(title)}</span
-          ></BoxTitle
+          >{capitalizeFirstLetter(title)}</BoxTitle
         >
       </BoxHeader>
 

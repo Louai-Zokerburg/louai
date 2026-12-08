@@ -21,9 +21,9 @@ The package manager is **pnpm** (`pnpm-lock.yaml`). Never use npm or yarn, they 
 | Experience timeline | `src/lib/constants/experience.ts` (type in `src/lib/types.ts`) |
 | Tech stack (each entry needs a `category` from `TECH_STACK_CATEGORIES`) | `src/lib/constants/tech-stack.ts` |
 | Nav links, social links | `src/lib/constants/index.ts` |
-| Site title, description, default OG image, posts per page | `src/lib/config.ts` |
+| Site title, description, default OG image | `src/lib/config.ts` |
 | Articles | `src/data/blog/*.mdx`, use the `add-article` skill |
-| Projects | `src/data/projects/*.mdx`, use the `add-project` skill |
+| Projects | `src/data/projects/*.mdx`, use the `add-project` skill. Spell `technologies` the canonical way (`React`, `Next.js`, `Tailwind CSS`, `TanStack Query`, `shadcn/ui`): the filter chips match them exactly. |
 | Frontmatter schema for both | `src/content.config.ts` |
 | Theme colours (shadcn tokens + `brand`, light + dark), scroll reveal | `src/styles/global.css` |
 | Article body styles | `src/styles/mdx.css` |
@@ -37,9 +37,12 @@ The package manager is **pnpm** (`pnpm-lock.yaml`). Never use npm or yarn, they 
 - **No React islands.** React is installed only so `lucide-react` icons render to static SVG on the server. Do not add `client:*` directives. Put interactivity in an `.astro` `<script>`.
 - **Tailwind v4, CSS-first.** There is no `tailwind.config`. Tokens, the `dark` variant and custom utilities (`screen-line-before`, `screen-line-after`) are in `src/styles/global.css`.
 - **Dark mode is the `.dark` class on `<html>`**, set by `mode-toggle.astro`. Use `dark:` variants and the theme tokens (`bg-background`, `text-muted-foreground`, `border`). Do not hardcode colours.
-- **The site is monochrome plus one accent: `brand` (emerald).** Use `text-brand` / `bg-brand` / `border-brand` only for small highlights: active nav, the `//` of eyebrow labels, focus rings, hover chevrons, the "current" marker, the progress bar. Never for body text, backgrounds or large areas. Light mode is emerald-700 so small brand text passes WCAG AA; do not lighten it.
+- **The site is monochrome plus one amber accent**, the same palette as Louai's average-calculator app. Two tokens:
+  - `brand` for text, borders and focus rings (`#995A00` light, `#FFB547` dark). The dark light-mode shade keeps small text at WCAG AA; do not lighten it.
+  - `brand-fill` (`#FFB547` in both themes) for filled shapes only: the banner cursor, the "current" dot, the reading progress bar. Never put text on it or use it as a text colour.
+  - Use the accent only for small highlights (active nav, the `//` of eyebrow labels, hover chevrons, focus). Never for body text, backgrounds or large areas.
 - **Motion respects `prefers-reduced-motion`.** Add `motion-reduce:animate-none` / `motion-reduce:transition-none` to anything that animates. Every `Box` slides in on scroll through `data-reveal` (pure CSS, `animation-timeline: view()`); pass `reveal={false}` to opt out. Never animate `opacity` on text: half-faded text fails contrast audits.
-- **View transitions:** article and project titles carry `transition:name="article-<id>"` / `"project-<id>"` in both the list item and the page. A name must be unique on a page, so never render the same article or project twice on one page.
+- **No `transition:name` morphs.** Elements that slide from one page's layout into another's were tried and rejected. Page changes use the default crossfade only.
 - **A page script that adds listeners to `document` or `window`** must remove them on the next navigation (abort an `AbortController` at the top of its `astro:page-load` handler, see `toc.astro`). `document` survives view transitions, so listeners otherwise pile up.
 - **Classes:** use `cn()` from `@/lib/utils` in frontmatter, or `class:list` in markup. No template-string class names.
 - **Imports use the `@/` alias** for `src/`.
@@ -52,7 +55,10 @@ Every page follows the same shape. Copy it, do not invent a new layout.
 - Content column is `max-w-3xl` with `md:border-x`.
 - Sections are `Box` > `BoxHeader` > `BoxTitle` + `BoxContent` (`src/components/box/`), separated by `<Pattern />`.
 - `BoxHeader` takes an optional `eyebrow` (`<BoxHeader eyebrow="about">`), rendered as a mono `// about` label above the title. Every section header has one.
-- Home order (`src/pages/index.astro`): Banner → Profile → About → Currently → Experience → Featured projects (`type: core`, max 3) → Latest articles (3 newest) → Tech stack.
+- Home order (`src/pages/index.astro`): Banner → Profile → About → Currently → Experience → Featured projects (2 `core` projects, ones with an image first) → Latest articles (3 newest) → Tech stack.
+- **Article lists** are compact rows: `ArticleRow` (date, title, one-line description, read time). `ArticleIndex` adds year groups plus search. Every list of articles uses them: the index, category and series pages, home, and the article footer.
+- **Project lists** are `ProjectCard`s in a 2-column grid.
+- **Search and filter chips** come from `ListFilter` (`src/components/list-filter.astro`). Wrap the list in `data-filter-root data-noun="..."` and give each item `data-filter-item`, `data-search` (lowercase text) and `data-tags` (`|`-separated lowercase values). Optional: `data-filter-group` (hidden when empty) and `data-filter-empty`. State syncs to `?q=` and `?tag=`, and `/` focuses the search box.
 - Buttons and links use `buttonVariants` (`src/lib/utils.ts`) or `LinkBtn`. Tags use `Badge`.
 
 ## Coding conventions

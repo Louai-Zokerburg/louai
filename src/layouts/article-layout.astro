@@ -3,7 +3,7 @@ import { capitalizeFirstLetter } from "@/lib/utils";
 import Layout from "./layout.astro";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { CollectionEntry } from "astro:content";
-import ArticleItem from "@/components/article-item.astro";
+import ArticleRow from "@/components/article-row.astro";
 import Navbar from "@/components/navbar/index.astro";
 import Footer from "@/components/footer.astro";
 import Toc from "@/components/toc.astro";
@@ -25,7 +25,6 @@ interface Props {
   headings: MarkdownHeading[];
   image?: string;
   description: string;
-  slug: string;
   prev?: ArticleLink;
   next?: ArticleLink;
   series?: string;
@@ -38,7 +37,6 @@ const {
   title,
   readTime,
   description,
-  slug,
   date,
   headings,
   image,
@@ -81,9 +79,7 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
 
         <BoxHeader>
           <BoxTitle className="text-2xl !font-black md:text-3xl"
-            ><span transition:name={`article-${slug}`}
-              >{capitalizeFirstLetter(title)}</span
-            ></BoxTitle
+            >{capitalizeFirstLetter(title)}</BoxTitle
           >
         </BoxHeader>
 
@@ -151,9 +147,9 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
               <BoxHeader eyebrow="series">
                 <BoxTitle>More in {series}</BoxTitle>
               </BoxHeader>
-              <div class="flex w-full flex-col divide-y divide-border">
+              <div class="flex w-full flex-col pb-2">
                 {seriesArticles.map(article => (
-                  <ArticleItem article={article} />
+                  <ArticleRow article={article} withYear />
                 ))}
               </div>
             </Box>
@@ -192,7 +188,7 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
     const container = document.createElement("div");
     container.className = "fixed top-0 z-10 h-1 w-full bg-background";
     const bar = document.createElement("div");
-    bar.className = "h-1 w-0 bg-brand";
+    bar.className = "h-1 w-0 bg-brand-fill";
     container.appendChild(bar);
     document.body.appendChild(container);
 

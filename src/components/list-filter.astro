@@ -1,0 +1,194 @@
+---
+import { Search } from "lucide-react";
+
+interface Props {
+  noun: string;
+  placeholder: string;
+  chips?: { label: string; value: string }[];
+}
+
+const { noun, placeholder, chips = [] } = Astro.props;
+
+const chipClass =
+  "cursor-pointer rounded-full border px-3 py-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground aria-pressed:!border-solid aria-pressed:!border-foreground aria-pressed:bg-foreground aria-pressed:text-background";
+---
+
+<div class="space-y-3 border-b px-4 py-4">
+  <label
+    class="flex items-center gap-2 rounded-md border !border-solid px-3 transition-colors focus-within:!border-brand"
+  >
+    <Search className="size-4 shrink-0 text-muted-foreground" />
+    <span class="sr-only">Search {noun}</span>
+    <input
+      type="search"
+      data-filter-input
+      placeholder={placeholder}
+      autocomplete="off"
+      class="h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+    />
+    <kbd
+      class="hidden rounded border px-1.5 font-mono text-xs text-muted-foreground sm:inline"
+      >/</kbd
+    >
+  </label>
+
+  {
+    chips.length > 0 && (
+      <div
+        class="flex flex-wrap gap-2"
+        role="group"
+        aria-label={`Filter ${noun}`}
+      >
+        <button
+          type="button"
+          data-filter-chip
+          data-value=""
+          aria-pressed="true"
+          class={chipClass}
+        >
+          all
+        </button>
+        {chips.map(chip => (
+          <button
+            type="button"
+            data-filter-chip
+            data-value={chip.value}
+            aria-pressed="false"
+            class={chipClass}
+          >
+            {chip.label}
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  <p
+    class="font-mono text-xs text-muted-foreground"
+    aria-live="polite"
+    data-filter-count
+  >
+  </p>
+</div>
+
+<script>
+  let filterController: AbortController | undefined;
+
+  document.addEventListener("astro:page-load", () => {
+    filterController?.abort();
+    filterController = new AbortController();
+    const { signal } = filterController;
+
+    document
+      .querySelectorAll<HTMLElement>("[data-filter-root]")
+      .forEach(root => setupFilter({ root, signal }));
+  });
+
+  function setupFilter({
+    root,
+    signal,
+  }: {
+    root: HTMLElement;
+    signal: AbortSignal;
+  }) {
+    const input = root.querySelector<HTMLInputElement>("[data-filter-input]");
+    if (!input) return;
+
+    const chips = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-filter-chip]")
+    );
+    const items = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-filter-item]")
+    );
+    const groups = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-filter-group]")
+    );
+    const count = root.querySelector("[data-filter-count]");
+    const empty = root.querySelector<HTMLElement>("[data-filter-empty]");
+    const noun = root.dataset.noun ?? "items";
+
+    const params = new URLSearchParams(location.search);
+    const state = {
+      query: params.get("q") ?? "",
+      tag: params.get("tag") ?? "",
+    };
+    input.value = state.query;
+
+    const apply = () => {
+      const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+      const visible = items.filter(item => {
+        const text = item.dataset.search ?? "";
+        const tags = (item.dataset.tags ?? "").split("|");
+        const show =
+          words.every(word => text.includes(word)) &&
+          (state.tag === "" || tags.includes(state.tag));
+        item.hidden = !show;
+        return show;
+      });
+
+      groups.forEach(group => {
+        group.hidden = !group.querySelector("[data-filter-item]:not([hidden])");
+      });
+      chips.forEach(chip => {
+        chip.setAttribute(
+          "aria-pressed",
+          String((chip.dataset.value ?? "") === state.tag)
+        );
+      });
+      if (count)
+        count.textContent = `${visible.length} of ${items.length} ${noun}`;
+      if (empty) empty.hidden = visible.length > 0;
+
+      const url = new URL(location.href);
+      if (state.query) url.searchParams.set("q", state.query);
+      else url.searchParams.delete("q");
+      if (state.tag) url.searchParams.set("tag", state.tag);
+      else url.searchParams.delete("tag");
+      history.replaceState(history.state, "", url);
+    };
+
+    input.addEventListener(
+      "input",
+      () => {
+        state.query = input.value;
+        apply();
+      },
+      { signal }
+    );
+    input.addEventListener(
+      "keydown",
+      event => {
+        if (event.key !== "Escape") return;
+        input.value = "";
+        state.query = "";
+        apply();
+      },
+      { signal }
+    );
+    chips.forEach(chip =>
+      chip.addEventListener(
+        "click",
+        () => {
+          state.tag = chip.dataset.value ?? "";
+          apply();
+        },
+        { signal }
+      )
+    );
+    document.addEventListener(
+      "keydown",
+      event => {
+        const target = event.target;
+        const typing =
+          target instanceof HTMLInputElement ||
+          target instanceof HTMLTextAreaElement;
+        if (event.key !== "/" || typing) return;
+        event.preventDefault();
+        input.focus();
+      },
+      { signal }
+    );
+
+    apply();
+  }
+</script>

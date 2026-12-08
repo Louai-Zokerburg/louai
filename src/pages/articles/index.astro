@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import PageLayout from "@/layouts/page-layout.astro";
+import Pattern from "@/components/ui/pattern.astro";
+import Box from "@/components/box/index.astro";
+import ArticleIndex from "@/components/article-index.astro";
+
+const articles = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime()
+);
+
+const categories = [...new Set(articles.map(article => article.data.category))];
+const series = [
+  ...new Set(
+    articles
+      .map(article => article.data.series)
+      .filter(series => series !== undefined)
+  ),
+];
+const chips = [
+  ...series.map(value => ({ label: `series: ${value}`, value })),
+  ...categories.map(value => ({ label: value, value })),
+];
+---
+
+<PageLayout
+  description="Notes on backend, frontend and system design: deep dives, series and hands-on guides."
+  title="Software Engineering Notes"
+>
+  <Pattern />
+  <Box>
+    <ArticleIndex articles={articles} chips={chips} />
+  </Box>
+  <Pattern />
+</PageLayout>

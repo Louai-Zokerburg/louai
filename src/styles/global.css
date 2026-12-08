@@ -26,6 +26,7 @@
   --color-popover-foreground: hsl(var(--popover-foreground));
   --color-hover: hsl(var(--ring));
   --color-brand: hsl(var(--brand));
+  --color-brand-fill: hsl(var(--brand-fill));
   --color-radius: var(--radius);
 
   /* Chart Colors */
@@ -87,7 +88,8 @@
   --input: 240 5.9% 90%;
   --ring: 240 5.9% 10%;
   --radius: 0.5rem;
-  --brand: 163 94% 24%;
+  --brand: 35 100% 30%;
+  --brand-fill: 37 100% 64%;
   --chart-1: 12 76% 61%;
   --chart-2: 173 58% 39%;
   --chart-3: 197 37% 24%;
@@ -115,7 +117,8 @@
   --border: 240 3.7% 19%;
   --input: 240 3.7% 15.9%;
   --ring: 240 4.9% 83.9%;
-  --brand: 158 64% 52%;
+  --brand: 37 100% 64%;
+  --brand-fill: 37 100% 64%;
   --chart-1: 220 70% 50%;
   --chart-2: 160 60% 45%;
   --chart-3: 30 80% 55%;
@@ -188,6 +191,10 @@ pre {
       animation-range: entry 0% entry 160px;
     }
   }
+}
+
+::selection {
+  background-color: hsl(var(--brand-fill) / 0.35);
 }
 
 a:focus-visible {

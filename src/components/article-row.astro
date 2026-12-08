@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getReadingTime } from "@/lib/utils";
+
+interface Props {
+  article: CollectionEntry<"blog">;
+  withYear?: boolean;
+}
+
+const { article, withYear = false } = Astro.props;
+const { title, description, pubDatetime, category, series, tags } =
+  article.data;
+
+const date = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit",
+  month: "short",
+  ...(withYear ? { year: "numeric" } : {}),
+}).format(pubDatetime);
+const readTime = (getReadingTime(article.body ?? "") ?? "").replace(
+  " read",
+  ""
+);
+const search = [title, description, category, series ?? "", ...tags]
+  .join(" ")
+  .toLowerCase();
+const filterTags = [category, series ?? ""].filter(Boolean).join("|");
+---
+
+<a
+  href={`/articles/${article.id}`}
+  data-filter-item
+  data-search={search}
+  data-tags={filterTags}
+  class="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 px-4 py-3 transition-colors hover:bg-muted/40"
+>
+  <time
+    datetime={pubDatetime.toISOString()}
+    class:list={[
+      "font-mono text-xs text-muted-foreground tabular-nums",
+      withYear ? "w-20" : "w-12",
+    ]}
+  >
+    {date}
+  </time>
+  <span class="min-w-0 space-y-1">
+    <span
+      class="block leading-snug font-medium underline-offset-4 group-hover:underline group-hover:decoration-brand"
+    >
+      {title}
+    </span>
+    <span class="line-clamp-1 text-sm text-muted-foreground">
+      {description}
+    </span>
+  </span>
+  <span class="font-mono text-xs whitespace-nowrap text-muted-foreground">
+    {readTime}
+  </span>
+</a>

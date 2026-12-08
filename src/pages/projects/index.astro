@@ -1,47 +1,73 @@
 ---
+import { getCollection } from "astro:content";
 import Pattern from "@/components/ui/pattern.astro";
 import PageLayout from "@/layouts/page-layout.astro";
-
 import Box from "@/components/box/index.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
-import { getCollection } from "astro:content";
-import ProjectItem from "@/components/sections/projects/project-item.astro";
+import ListFilter from "@/components/list-filter.astro";
+import ProjectCard from "@/components/project-card.astro";
 
 const projects = await getCollection("projects");
 
-const coreProjects = projects.filter(project => project.data.type === "core");
-const sideProjects = projects.filter(project => project.data.type === "side");
+const groups = [
+  { type: "core", eyebrow: "core", title: "Built to Last" },
+  { type: "side", eyebrow: "side", title: "Side Hustles" },
+]
+  .map(group => ({
+    ...group,
+    projects: projects.filter(project => project.data.type === group.type),
+  }))
+  .filter(group => group.projects.length > 0);
+
+const techCounts = projects
+  .flatMap(project => project.data.technologies)
+  .reduce<
+    Record<string, number>
+  >((counts, tech) => ({ ...counts, [tech]: (counts[tech] ?? 0) + 1 }), {});
+const chips = Object.entries(techCounts)
+  .filter(([, count]) => count > 1)
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 8)
+  .map(([tech]) => ({ label: tech, value: tech.toLowerCase() }));
 ---
 
 <PageLayout
-  description="A collection of things I’ve built, full-stack apps, experiments, and side projects."
+  description="Things I've built: full-stack apps, experiments and side projects."
   title="My Projects"
 >
   <Pattern />
   <Box>
-    <BoxHeader eyebrow="core">
-      <BoxTitle> Built to Last </BoxTitle>
-    </BoxHeader>
+    <div data-filter-root data-noun="projects">
+      <ListFilter
+        noun="projects"
+        placeholder="search by name, description or tech"
+        chips={chips}
+      />
 
-    {coreProjects.map(item => <ProjectItem project={item} />)}
+      {
+        groups.map(group => (
+          <section data-filter-group class="pt-2 pb-4">
+            <BoxHeader eyebrow={group.eyebrow}>
+              <BoxTitle>{group.title}</BoxTitle>
+            </BoxHeader>
+            <div class="grid gap-3 px-4 pt-2 sm:grid-cols-2">
+              {group.projects.map(project => (
+                <ProjectCard project={project} />
+              ))}
+            </div>
+          </section>
+        ))
+      }
+
+      <p
+        data-filter-empty
+        hidden
+        class="px-4 py-10 font-mono text-sm text-muted-foreground"
+      >
+        no projects match. press esc to clear the search.
+      </p>
+    </div>
   </Box>
-
-  {
-    sideProjects.length > 0 && (
-      <>
-        <Pattern />
-        <Box>
-          <BoxHeader eyebrow="side">
-            <BoxTitle>Side Hustles</BoxTitle>
-          </BoxHeader>
-          {sideProjects.map(item => (
-            <ProjectItem project={item} />
-          ))}
-        </Box>
-      </>
-    )
-  }
-
   <Pattern />
 </PageLayout>

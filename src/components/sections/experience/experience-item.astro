@@ -19,13 +19,13 @@ const isCurrent = experience.positions.some(position =>
     <span class="relative flex size-2">
       {
         isCurrent && (
-          <span class="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75 motion-reduce:animate-none" />
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-brand-fill opacity-75 motion-reduce:animate-none" />
         )
       }
       <span
         class:list={[
           "relative inline-flex size-2 rounded-full",
-          isCurrent ? "bg-brand" : "bg-foreground/60",
+          isCurrent ? "bg-brand-fill" : "bg-foreground/60",
         ]}></span>
     </span>
 
