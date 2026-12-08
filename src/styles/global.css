@@ -226,3 +226,9 @@ html.theme-transition::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
+
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: none !important;
+}
