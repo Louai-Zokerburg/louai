@@ -166,15 +166,15 @@ const entries: SearchEntry[] = [
   data-search-open
   aria-label="Search the site"
   aria-haspopup="dialog"
-  class="group flex size-9 cursor-pointer items-center justify-center gap-2 rounded-md border !border-solid bg-muted/30 text-sm text-muted-foreground transition-colors hover:!border-brand/60 hover:bg-muted/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none sm:h-9 sm:w-48 sm:justify-start sm:pr-1.5 sm:pl-3"
+  class="group flex size-8 cursor-pointer items-center justify-center gap-1.5 rounded-md border !border-solid bg-muted/30 text-xs text-muted-foreground transition-colors hover:!border-brand/60 hover:bg-muted/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none sm:w-auto sm:pr-1 sm:pl-2"
 >
   <Search
-    className="size-4 shrink-0 transition-colors group-hover:text-brand motion-reduce:transition-none"
+    className="size-3.5 shrink-0 transition-colors group-hover:text-brand motion-reduce:transition-none"
   />
-  <span class="hidden flex-1 text-left sm:inline">Search…</span>
+  <span class="hidden sm:inline">Search</span>
   <kbd
     data-search-shortcut
-    class="hidden h-6 items-center rounded border !border-solid bg-background px-1.5 font-mono text-[11px] leading-none text-muted-foreground sm:inline-flex"
+    class="ml-1 hidden h-5 items-center rounded border !border-solid bg-background px-1 font-mono text-[10px] leading-none text-muted-foreground sm:inline-flex"
     >⌘K</kbd
   >
 </button>
