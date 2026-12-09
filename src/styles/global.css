@@ -454,7 +454,9 @@ html.theme-transition *::after {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  html[data-icon-motion="on"] :is(a, button, label):hover svg {
+  html[data-icon-motion="on"]
+    :is(a, button, label):hover
+    :is(svg, [data-wiggle]) {
     transform-origin: center;
     animation: icon-wiggle 550ms ease-in-out;
   }
