@@ -11,12 +11,12 @@ const { title, detail, copy = false } = Astro.props;
 ---
 
 <span
-  class="flex size-9 shrink-0 items-center justify-center rounded-md border !border-solid bg-background transition-colors group-hover:!border-brand/60 group-hover:text-brand motion-reduce:transition-none [&_svg]:size-4"
+  class="flex size-7 shrink-0 items-center justify-center rounded-md border !border-solid bg-background transition-colors group-hover:!border-brand/60 group-hover:text-brand motion-reduce:transition-none [&_svg]:size-3.5"
 >
   <slot name="icon" />
 </span>
-<span class="flex min-w-0 flex-1 flex-col">
-  <span class="text-sm font-medium">
+<span class="flex min-w-0 flex-1 items-baseline gap-2">
+  <span class="shrink-0 text-sm font-medium">
     <span class="link-underline">{title}</span>
   </span>
   <span class="truncate font-mono text-xs text-muted-foreground">
