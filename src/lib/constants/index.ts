@@ -35,8 +35,12 @@ export const SOCIAL_LINKS = [
   },
 ];
 export const HOME_SECTIONS = [
-  { id: "about", label: "about", title: "About", keywords: "bio who" },
-  { id: "now", label: "now", title: "Now", keywords: "currently doing" },
+  {
+    id: "about",
+    label: "about",
+    title: "About",
+    keywords: "bio who now currently doing",
+  },
   {
     id: "experience",
     label: "experience",
@@ -44,16 +48,16 @@ export const HOME_SECTIONS = [
     keywords: "work jobs career cv",
   },
   {
-    id: "featured-projects",
-    label: "projects",
-    title: "Featured projects",
-    keywords: "",
-  },
-  {
     id: "latest-articles",
     label: "articles",
     title: "Latest articles",
     keywords: "blog",
+  },
+  {
+    id: "featured-projects",
+    label: "projects",
+    title: "Featured projects",
+    keywords: "",
   },
   {
     id: "tech-stack",

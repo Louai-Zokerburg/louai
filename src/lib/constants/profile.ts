@@ -1,6 +1,6 @@
 export const PROFILE_INFO = {
-  role: 'Senior Software Engineer',
-  slogan: 'Coding, Boxing, AI...',
+  role: "Senior Software Engineer",
+  slogan: "Coding, Boxing, AI...",
   terminal: [
     "ship ai --at activepieces",
     "blog --today-i-learned",
@@ -13,9 +13,6 @@ export const PROFILE_INFO = {
   ],
   displayName: "Louai Boumediene",
   email: "boumedienelouai2@gmail.com",
-  about: `
-I'm a **software engineer** passionate about crafting high-quality digital experiences. With expertise in **full-stack** development and a strong eye for **UI/UX**, I build **performant, pixel-perfect** applications that are both functional and visually appealing.  
-Always **learning**, always **iterating**, always pushing boundaries.  
-`,
+  about:
+    "I'm a **senior software engineer** who builds products end to end, with a focus on **backend systems** and **AI**. Outside work I write down what I learn here and train **boxing**.",
 } as const;
-

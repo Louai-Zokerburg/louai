@@ -9,10 +9,25 @@ import BoxContent from "@/components/box/content.astro";
 
 <Box>
   <BoxHeader eyebrow="about" id="about" />
-  <BoxContent>
+  <BoxContent className="space-y-4">
     <MarkdownRenderer
-      className="text-sm leading-7 font-medium"
+      className="max-w-[65ch] text-sm leading-7"
       content={PROFILE_INFO.about}
     />
+    <div>
+      <p class="font-mono text-xs text-muted-foreground">currently</p>
+      <ul class="mt-1.5 space-y-1">
+        {
+          PROFILE_INFO.currently.map(line => (
+            <li class="flex items-start gap-3">
+              <span aria-hidden="true" class="font-mono leading-7 text-brand">
+                ▸
+              </span>
+              <MarkdownRenderer className="text-sm leading-7" content={line} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </BoxContent>
 </Box>

@@ -4,12 +4,56 @@ import Box from "@/components/box/index.astro";
 import BoxContent from "@/components/box/content.astro";
 
 import { PROFILE_INFO } from "@/lib/constants/profile";
-import { Briefcase } from "lucide-react";
+import { Briefcase, FileText, Mail } from "lucide-react";
+import LinkCell from "@/components/profile-link-cell.astro";
 
 import VerifiedIcon from "@/components/ui/icons/verified.astro";
 import XIcon from "@/components/ui/icons/x.astro";
 import GithubIcon from "@/components/ui/icons/github.astro";
 import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
+import { SOCIAL_LINKS } from "@/lib/constants";
+
+const social = (name: string) =>
+  SOCIAL_LINKS.find(link => link.name === name)?.url ?? "";
+
+const links = [
+  {
+    title: "Activepieces",
+    detail: "where I work now",
+    href: "https://activepieces.com",
+    icon: Briefcase,
+  },
+  {
+    title: "Resume",
+    detail: "PDF · Google Drive",
+    href: "https://drive.google.com/file/d/1c7-UIHy8GUvgj2XHuf7nfhUU4vpjRXSt/view?usp=sharing",
+    icon: FileText,
+  },
+  {
+    title: "GitHub",
+    detail: "@Louai-Zokerburg",
+    href: social("GitHub"),
+    icon: GithubIcon,
+  },
+  {
+    title: "LinkedIn",
+    detail: "louai-boumediene",
+    href: social("LinkedIn"),
+    icon: LinkedinIcon,
+  },
+  {
+    title: "X",
+    detail: "@Louai_Dourov",
+    href: social("X (Twitter)"),
+    icon: XIcon,
+  },
+  {
+    title: "Email",
+    detail: PROFILE_INFO.email,
+    copy: PROFILE_INFO.email,
+    icon: Mail,
+  },
+];
 ---
 
 <div
@@ -63,56 +107,70 @@ import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
 }
 
 <Box>
-  <BoxContent className="space-y-3">
-    <span class="flex items-center justify-start gap-2">
-      <Briefcase className="size-4" />
-      I build software at
-      <a href="https://activepieces.com" target="_blank" class="link-inline">
-        Activepieces
-      </a>
-    </span>
-    <span class="flex items-center justify-start gap-2">
-      <Briefcase className="size-4" />
-      Take a look at my
-      <a
-        href="https://drive.google.com/file/d/1c7-UIHy8GUvgj2XHuf7nfhUU4vpjRXSt/view?usp=sharing"
-        target="_blank"
-        class="link-inline"
-      >
-        Resume
-      </a>
-    </span>
-
-    <span class="flex items-center justify-start gap-2">
-      <XIcon className="size-4" />
-      Follow me on
-      <a href="https://x.com/Louai_Dourov" target="_blank" class="link-inline">
-        Twitter
-      </a>
-    </span>
-
-    <span class="flex items-center justify-start gap-2">
-      <LinkedinIcon className="size-4" />
-      Let's connect on
-      <a
-        href="https://www.linkedin.com/in/louai-boumediene-018919262/"
-        class="link-inline"
-        target="_blank"
-      >
-        LinkedIn
-      </a>
-    </span>
-
-    <span class="flex items-center justify-start gap-2">
-      <GithubIcon className="size-4" />
-      Check out my repos on
-      <a
-        href="https://github.com/Louai-Zokerburg"
-        class="link-inline"
-        target="_blank"
-      >
-        GitHub
-      </a>
-    </span>
+  <BoxContent className="p-0">
+    <ul class="grid sm:grid-cols-2">
+      {
+        links.map(link => (
+          <li class="border-b last:border-b-0 sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0">
+            {link.copy ? (
+              <button
+                type="button"
+                data-copy-email={link.copy}
+                aria-label={`Copy email address ${link.copy}`}
+                data-tooltip="Copy email"
+                data-tooltip-side="top"
+                data-tooltip-align="end"
+                class="group flex w-full cursor-pointer items-center gap-3 p-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none"
+              >
+                <LinkCell
+                  title={link.title}
+                  detail={link.detail}
+                  copy={Boolean(link.copy)}
+                >
+                  <span slot="icon">
+                    <link.icon />
+                  </span>
+                </LinkCell>
+              </button>
+            ) : (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener"
+                class="group flex items-center gap-3 p-4 transition-colors hover:bg-muted/40 focus-visible:!rounded-none focus-visible:-outline-offset-2 motion-reduce:transition-none"
+              >
+                <LinkCell
+                  title={link.title}
+                  detail={link.detail}
+                  copy={Boolean(link.copy)}
+                >
+                  <span slot="icon">
+                    <link.icon />
+                  </span>
+                </LinkCell>
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
   </BoxContent>
 </Box>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-copy-email]")
+      .forEach(button => {
+        button.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(button.dataset.copyEmail ?? "");
+          button.dataset.tooltip = "Copied!";
+          button.dataset.copied = "true";
+          setTimeout(() => {
+            button.dataset.tooltip = "Copy email";
+            delete button.dataset.copied;
+          }, 1500);
+        });
+      });
+  });
+</script>
