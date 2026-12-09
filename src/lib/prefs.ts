@@ -27,7 +27,7 @@ export type Prefs = {
 export const DEFAULT_PREFS: Prefs = {
   theme: "system",
   accent: "amber",
-  corners: "sharp",
+  corners: "soft",
   lines: "dashed",
   iconMotion: "on",
 };
