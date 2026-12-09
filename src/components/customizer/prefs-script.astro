@@ -37,9 +37,9 @@ const config = JSON.stringify({
       return prefs;
     }
 
-    function apply() {
+    function apply(target) {
       const prefs = read();
-      const root = document.documentElement;
+      const root = target || document.documentElement;
       const dark =
         prefs.theme === "dark" ||
         (prefs.theme === "system" &&
@@ -55,10 +55,17 @@ const config = JSON.stringify({
     apply();
     if (!window.__sitePrefsBound) {
       window.__sitePrefsBound = true;
-      document.addEventListener("astro:after-swap", apply);
+      document.addEventListener("astro:before-swap", function (event) {
+        apply(event.newDocument.documentElement);
+      });
+      document.addEventListener("astro:after-swap", function () {
+        apply();
+      });
       window
         .matchMedia("(prefers-color-scheme: dark)")
-        .addEventListener("change", apply);
+        .addEventListener("change", function () {
+          apply();
+        });
     }
   })();
 </script>

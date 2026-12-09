@@ -99,6 +99,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: 0 0% 3%;
   --foreground: 0 0% 98%;
   --card: 240 10% 3.9%;
@@ -198,6 +199,8 @@ html.dark[data-accent="rose"] {
 
 html {
   @apply scroll-smooth;
+  color-scheme: light;
+  background-color: hsl(var(--background));
   font-family: Geist Sans;
 }
 
