@@ -3,6 +3,7 @@ import { capitalizeFirstLetter } from "@/lib/utils";
 import Layout from "./layout.astro";
 import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/navbar/index.astro";
+import ReadingProgress from "@/components/reading-progress.astro";
 import Footer from "@/components/footer.astro";
 import Github from "@/components/ui/icons/github.astro";
 
@@ -32,7 +33,8 @@ const { title, technologies, description, preview, sourceCode, image } =
 ---
 
 <Layout title={`${title}`} ogImage={image} description={description}>
-  <Navbar />
+  <ReadingProgress />
+  <Navbar className="top-1" />
 
   <main
     class="mx-auto min-h-screen max-w-3xl"

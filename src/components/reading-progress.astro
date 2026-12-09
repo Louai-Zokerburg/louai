@@ -1,0 +1,26 @@
+<div aria-hidden="true" class="fixed top-0 z-10 h-1 w-full bg-background">
+  <div data-reading-progress class="h-1 w-0 bg-brand-fill"></div>
+</div>
+
+<script>
+  let progressController: AbortController | undefined;
+
+  document.addEventListener("astro:page-load", () => {
+    progressController?.abort();
+    const bar = document.querySelector<HTMLElement>("[data-reading-progress]");
+    if (!bar) return;
+    progressController = new AbortController();
+    const { signal } = progressController;
+
+    const update = () => {
+      const root = document.documentElement;
+      const scrollable = root.scrollHeight - root.clientHeight;
+      const progress = scrollable > 0 ? (root.scrollTop / scrollable) * 100 : 0;
+      bar.style.width = `${Math.min(100, Math.ceil(progress))}%`;
+    };
+
+    update();
+    document.addEventListener("scroll", update, { passive: true, signal });
+    window.addEventListener("resize", update, { signal });
+  });
+</script>

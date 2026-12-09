@@ -55,6 +55,7 @@ The package manager is **pnpm** (`pnpm-lock.yaml`). Never use npm or yarn, they 
 Every page follows the same shape. Copy it, do not invent a new layout.
 
 - `Layout` (head, meta, OG, theme) → `PageLayout` / `ArticleLayout` / `ProjectLayout` add the navbar, footer and back link.
+- `ArticleLayout` and `ProjectLayout` both render `<ReadingProgress />` (the amber bar on top) and push the navbar down with `<Navbar className="top-1" />`. A new long-read layout needs both.
 - Content column is `max-w-3xl` with `md:border-x`.
 - Sections are `Box` > `BoxHeader` > `BoxTitle` + `BoxContent` (`src/components/box/`), separated by `<Pattern />`.
 - **One heading per section: the small mono label.** `<BoxHeader eyebrow="latest articles" />` renders `// latest articles` as the section's `<h2>` (`level={1}` for the page header in `PageLayout`). Never add a big `BoxTitle` under a label; Louai rejected the double title. `BoxTitle` is only for an article's or project's own title on its page.
