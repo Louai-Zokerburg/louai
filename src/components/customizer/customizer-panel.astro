@@ -128,7 +128,7 @@ import Segmented from "./segmented.astro";
     <Segmented
       name="iconMotion"
       legend="icon animation"
-      hint="Icons draw themselves when you hover a link or button."
+      hint="Icons give a little wiggle when you hover a link or button."
       options={[
         { value: "on", label: "On" },
         { value: "off", label: "Off" },
@@ -167,7 +167,6 @@ import Segmented from "./segmented.astro";
   } from "@/lib/prefs";
 
   let panelController: AbortController | undefined;
-  const drawable = new WeakSet<SVGElement>();
 
   function changePrefs(next: Prefs, origin?: Element | null) {
     const root = document.documentElement;
@@ -227,23 +226,6 @@ import Segmented from "./segmented.astro";
       { ...prefs, theme },
       document.querySelector("[data-customizer-open]")
     );
-  });
-
-  document.addEventListener("pointerover", event => {
-    if (document.documentElement.dataset.iconMotion !== "on") return;
-    if (!(event.target instanceof Element)) return;
-    const host = event.target.closest("a, button, label");
-    if (!host) return;
-    host.querySelectorAll<SVGElement>("svg.lucide").forEach(svg => {
-      if (drawable.has(svg)) return;
-      drawable.add(svg);
-      svg
-        .querySelectorAll(
-          "path, circle, rect, line, polyline, polygon, ellipse"
-        )
-        .forEach(shape => shape.setAttribute("pathLength", "1"));
-      svg.dataset.draw = "";
-    });
   });
 
   document.addEventListener("astro:page-load", () => {
