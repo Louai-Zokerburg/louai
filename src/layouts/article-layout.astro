@@ -158,7 +158,7 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
           <>
             <Pattern />
             <Box>
-              <BoxHeader eyebrow={`more in ${series}`} />
+              <BoxHeader className="pb-4" eyebrow={`more in ${series}`} />
               <div class="flex w-full flex-col">
                 {seriesArticles.map(article => (
                   <ArticleItem article={article} />
