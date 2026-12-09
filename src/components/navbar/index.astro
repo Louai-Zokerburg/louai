@@ -1,5 +1,5 @@
 ---
-import ModeToggle from "@/components/mode-toggle.astro";
+import CustomizerTrigger from "@/components/customizer/customizer-trigger.astro";
 import Search from "@/components/search.astro";
 import LouaiAvatar from "@/components/ui/louai-avatar.astro";
 import VerifiedIcon from "@/components/ui/icons/verified.astro";
@@ -50,7 +50,7 @@ const isHome = Astro.url.pathname === "/";
       <NavLinks />
       <div class="flex items-center gap-1.5">
         <Search />
-        <ModeToggle />
+        <CustomizerTrigger />
       </div>
     </div>
   </div>

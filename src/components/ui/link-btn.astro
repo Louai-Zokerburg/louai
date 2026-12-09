@@ -33,7 +33,7 @@ const {
     <span
       class:list={[
         buttonVariants({ size: "sm", variant }),
-        "rounded-full text-muted-foreground hover:bg-transparent hover:text-muted-foreground [&_svg]:size-4",
+        "!rounded-round text-muted-foreground hover:bg-transparent hover:text-muted-foreground [&_svg]:size-4",
         className,
       ]}
       aria-disabled={disabled}
@@ -47,7 +47,7 @@ const {
       class:list={[
         iconOnly
           ? [iconButtonClass, "bg-background"]
-          : [buttonVariants({ size: "sm", variant }), "!rounded-full"],
+          : [buttonVariants({ size: "sm", variant }), "!rounded-round"],
         className,
       ]}
       aria-label={ariaLabel}

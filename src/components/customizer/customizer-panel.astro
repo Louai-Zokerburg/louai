@@ -1,0 +1,376 @@
+---
+import {
+  Check,
+  Monitor,
+  Moon,
+  RotateCcw,
+  Sparkles,
+  Sun,
+  X,
+} from "lucide-react";
+import { ACCENTS } from "@/lib/prefs";
+import { iconButtonGhostClass } from "@/lib/utils";
+import Segmented from "./segmented.astro";
+---
+
+<dialog
+  id="customizer"
+  data-customizer
+  aria-labelledby="customizer-title"
+  tabindex="-1"
+  class="fixed inset-x-0 top-auto bottom-0 z-[80] m-0 flex max-h-[85dvh] w-full max-w-none flex-col overflow-hidden rounded-t-xl border-t !border-solid bg-background p-0 text-foreground outline-none not-[[open]]:hidden sm:top-12 sm:right-0 sm:left-auto sm:h-[calc(100dvh-3rem)] sm:max-h-none sm:w-[360px] sm:rounded-none sm:border-t-0 sm:border-l"
+>
+  <div
+    class="flex items-start justify-between gap-4 border-b !border-solid p-5"
+  >
+    <div>
+      <p class="font-mono text-xs text-muted-foreground">
+        <span class="text-brand">{"//"}</span> customize
+      </p>
+      <h2 id="customizer-title" class="mt-1 text-xl font-black">
+        Make it yours
+      </h2>
+      <p class="mt-1 text-sm text-muted-foreground">
+        Pick how this site looks. Your choices stay on this device.
+      </p>
+    </div>
+    <button
+      type="button"
+      data-customizer-close
+      aria-label="Close"
+      data-tooltip="Close · Esc"
+      data-tooltip-align="end"
+      class={iconButtonGhostClass}
+    >
+      <X />
+    </button>
+  </div>
+
+  <form data-customizer-form class="flex-1 space-y-6 overflow-y-auto p-5">
+    <Segmented
+      name="theme"
+      legend="theme"
+      options={[
+        { value: "light", label: "Light" },
+        { value: "dark", label: "Dark" },
+        { value: "system", label: "Auto" },
+      ]}
+    >
+      <Sun slot="light" />
+      <Moon slot="dark" />
+      <Monitor slot="system" />
+    </Segmented>
+
+    <fieldset class="space-y-2">
+      <legend class="mb-2 font-mono text-xs text-muted-foreground">
+        accent · <span data-accent-name class="text-foreground">Amber</span>
+      </legend>
+      <div class="flex gap-3">
+        {
+          ACCENTS.map(accent => (
+            <label
+              data-tooltip={accent.label}
+              data-tooltip-side="top"
+              class="group flex size-9 cursor-pointer items-center justify-center rounded-round ring-offset-2 ring-offset-background transition-shadow has-[:checked]:ring-2 has-[:checked]:ring-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-brand"
+              style={`background-color: ${accent.swatch}`}
+            >
+              <input
+                type="radio"
+                name="accent"
+                value={accent.value}
+                aria-label={accent.label}
+                data-label={accent.label}
+                class="sr-only"
+              />
+              <Check className="hidden size-4 text-black group-has-[:checked]:block" />
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <Segmented
+      name="corners"
+      legend="corners"
+      options={[
+        { value: "sharp", label: "Sharp" },
+        { value: "soft", label: "Soft" },
+      ]}
+    >
+      <span
+        slot="sharp"
+        class="size-3.5 border-2 !border-solid border-current"
+        style="border-radius: 0"></span>
+      <span
+        slot="soft"
+        class="size-3.5 border-2 !border-solid border-current"
+        style="border-radius: 5px"></span>
+    </Segmented>
+
+    <Segmented
+      name="lines"
+      legend="lines"
+      options={[
+        { value: "dashed", label: "Dashed" },
+        { value: "solid", label: "Solid" },
+      ]}
+    >
+      <span
+        slot="dashed"
+        class="w-4 border-t-2 border-current"
+        style="border-top-style: dashed"></span>
+      <span
+        slot="solid"
+        class="w-4 border-t-2 border-current"
+        style="border-top-style: solid"></span>
+    </Segmented>
+
+    <Segmented
+      name="iconMotion"
+      legend="icon animation"
+      hint="Icons draw themselves when you hover a link or button."
+      options={[
+        { value: "on", label: "On" },
+        { value: "off", label: "Off" },
+      ]}
+    >
+      <Sparkles slot="on" />
+      <span slot="off" class="size-4"></span>
+    </Segmented>
+  </form>
+
+  <div
+    class="flex items-center justify-between gap-4 border-t !border-solid px-5 py-3"
+  >
+    <p class="font-mono text-xs text-muted-foreground">saved on this device</p>
+    <button
+      type="button"
+      data-customizer-reset
+      class="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 font-mono text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand motion-reduce:transition-none [&_svg]:size-3.5"
+    >
+      <RotateCcw />
+      reset
+    </button>
+  </div>
+</dialog>
+
+<script>
+  import {
+    CUSTOMIZER_SEEN_KEY,
+    DEFAULT_PREFS,
+    applyPrefs,
+    normalizePrefs,
+    prefersDark,
+    readPrefs,
+    savePrefs,
+    type Prefs,
+  } from "@/lib/prefs";
+
+  let panelController: AbortController | undefined;
+  const drawable = new WeakSet<SVGElement>();
+
+  function changePrefs(next: Prefs, origin?: Element | null) {
+    const root = document.documentElement;
+    const themeFlips = root.classList.contains("dark") !== prefersDark(next);
+    savePrefs(next);
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      !themeFlips ||
+      reduceMotion ||
+      typeof document.startViewTransition !== "function"
+    ) {
+      applyPrefs(next);
+      return;
+    }
+
+    const rect = origin?.getBoundingClientRect();
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+    const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    root.classList.add("theme-transition");
+    const transition = document.startViewTransition(() => applyPrefs(next));
+    transition.ready
+      .then(() => {
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${radius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 600,
+            easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      })
+      .catch(() => undefined);
+    transition.finished.finally(() =>
+      root.classList.remove("theme-transition")
+    );
+  }
+
+  document.addEventListener("site:toggle-theme", () => {
+    const prefs = readPrefs();
+    const theme = document.documentElement.classList.contains("dark")
+      ? "light"
+      : "dark";
+    changePrefs(
+      { ...prefs, theme },
+      document.querySelector("[data-customizer-open]")
+    );
+  });
+
+  document.addEventListener("pointerover", event => {
+    if (document.documentElement.dataset.iconMotion !== "on") return;
+    if (!(event.target instanceof Element)) return;
+    const host = event.target.closest("a, button, label");
+    if (!host) return;
+    host.querySelectorAll<SVGElement>("svg.lucide").forEach(svg => {
+      if (drawable.has(svg)) return;
+      drawable.add(svg);
+      svg
+        .querySelectorAll(
+          "path, circle, rect, line, polyline, polygon, ellipse"
+        )
+        .forEach(shape => shape.setAttribute("pathLength", "1"));
+      svg.dataset.draw = "";
+    });
+  });
+
+  document.addEventListener("astro:page-load", () => {
+    panelController?.abort();
+    const dialog =
+      document.querySelector<HTMLDialogElement>("[data-customizer]");
+    const form = dialog?.querySelector<HTMLFormElement>(
+      "[data-customizer-form]"
+    );
+    const triggers = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-customizer-open]")
+    );
+    if (!dialog || !form) return;
+    panelController = new AbortController();
+    const { signal } = panelController;
+
+    const seen = localStorage.getItem(CUSTOMIZER_SEEN_KEY) === "1";
+    document
+      .querySelectorAll<HTMLElement>("[data-customizer-dot]")
+      .forEach(dot => {
+        dot.hidden = seen;
+      });
+
+    const sync = () => {
+      const prefs = readPrefs();
+      Object.entries(prefs).forEach(([name, value]) => {
+        const input = form.querySelector<HTMLInputElement>(
+          `input[name="${name}"][value="${value}"]`
+        );
+        if (input) input.checked = true;
+      });
+      const accentName = form.querySelector("[data-accent-name]");
+      const accentInput = form.querySelector<HTMLInputElement>(
+        'input[name="accent"]:checked'
+      );
+      if (accentName && accentInput)
+        accentName.textContent = accentInput.dataset.label ?? "";
+    };
+
+    const setExpanded = (open: boolean) =>
+      triggers.forEach(trigger =>
+        trigger.setAttribute("aria-expanded", open ? "true" : "false")
+      );
+
+    const open = () => {
+      sync();
+      dialog.show();
+      setExpanded(true);
+      localStorage.setItem(CUSTOMIZER_SEEN_KEY, "1");
+      document
+        .querySelectorAll<HTMLElement>("[data-customizer-dot]")
+        .forEach(dot => {
+          dot.hidden = true;
+        });
+      dialog.focus();
+    };
+
+    const close = () => {
+      if (!dialog.open) return;
+      const hadFocus = dialog.contains(document.activeElement);
+      dialog.close();
+      setExpanded(false);
+      if (hadFocus) triggers.find(trigger => trigger.offsetParent)?.focus();
+    };
+
+    triggers.forEach(trigger =>
+      trigger.addEventListener(
+        "click",
+        () => (dialog.open ? close() : open()),
+        { signal }
+      )
+    );
+    dialog
+      .querySelector("[data-customizer-close]")
+      ?.addEventListener("click", close, { signal });
+
+    form.addEventListener(
+      "change",
+      event => {
+        const data = new FormData(form);
+        const next = normalizePrefs(Object.fromEntries(data.entries()));
+        const origin =
+          event.target instanceof Element
+            ? event.target.closest("label")
+            : null;
+        changePrefs(next, origin);
+        sync();
+      },
+      { signal }
+    );
+    form.addEventListener("submit", event => event.preventDefault(), {
+      signal,
+    });
+
+    dialog.querySelector("[data-customizer-reset]")?.addEventListener(
+      "click",
+      event => {
+        changePrefs(
+          DEFAULT_PREFS,
+          event.currentTarget instanceof Element ? event.currentTarget : null
+        );
+        sync();
+      },
+      { signal }
+    );
+
+    document.addEventListener(
+      "keydown",
+      event => {
+        if (event.key === "Escape" && dialog.open) close();
+      },
+      { signal }
+    );
+    document.addEventListener(
+      "click",
+      event => {
+        const target = event.target;
+        if (!dialog.open || !(target instanceof Node)) return;
+        if (dialog.contains(target)) return;
+        if (triggers.some(trigger => trigger.contains(target))) return;
+        close();
+      },
+      { signal }
+    );
+    document.addEventListener("site:open-customizer", open, { signal });
+    signal.addEventListener("abort", () => {
+      if (dialog.open) dialog.close();
+    });
+  });
+</script>

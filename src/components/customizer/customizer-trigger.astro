@@ -1,0 +1,31 @@
+---
+import { Palette } from "lucide-react";
+import { cn, iconButtonGhostClass } from "@/lib/utils";
+---
+
+<button
+  type="button"
+  data-customizer-open
+  aria-label="Customize the site"
+  aria-haspopup="dialog"
+  aria-expanded="false"
+  aria-controls="customizer"
+  data-tooltip="Customize"
+  data-tooltip-align="end"
+  class={cn(iconButtonGhostClass, "group relative")}
+>
+  <Palette
+    className="transition-colors group-hover:text-brand motion-reduce:transition-none"
+  />
+  <span
+    data-customizer-dot
+    hidden
+    aria-hidden="true"
+    class="absolute top-1 right-1 flex size-2"
+  >
+    <span
+      class="absolute inline-flex size-full animate-ping rounded-full bg-brand-fill opacity-75 motion-reduce:animate-none"
+    ></span>
+    <span class="relative inline-flex size-2 rounded-full bg-brand-fill"></span>
+  </span>
+</button>

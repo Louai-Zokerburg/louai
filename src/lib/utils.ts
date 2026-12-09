@@ -56,7 +56,7 @@ export const getReadingTime = (text: string): string | undefined => {
 };
 
 export const iconButtonClass =
-  "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border !border-solid text-muted-foreground transition-colors hover:!border-brand/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none [&_svg]:size-4";
+  "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-round border !border-solid text-muted-foreground transition-colors hover:!border-brand/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none [&_svg]:size-4";
 
 export const iconButtonGhostClass =
-  "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none [&_svg]:size-4";
+  "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-round text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none [&_svg]:size-4";

@@ -5,7 +5,7 @@ import { HOME_SECTIONS } from "@/lib/constants";
 <nav
   aria-label="Page sections"
   data-section-rail
-  class="fixed top-1/2 left-6 z-40 hidden -translate-y-1/2 border !border-solid bg-background p-2 xl:block"
+  class="fixed top-1/2 left-6 z-40 hidden -translate-y-1/2 rounded-lg border !border-solid bg-background p-2 xl:block"
 >
   <ol class="flex flex-col gap-0.5">
     {
@@ -14,14 +14,14 @@ import { HOME_SECTIONS } from "@/lib/constants";
           <a
             href={`#${section.id}`}
             data-section={section.id}
-            class="group/item flex items-center gap-3 py-1.5 pr-2 pl-2.5 font-mono text-sm text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[current=true]:bg-muted/60 aria-[current=true]:text-foreground motion-reduce:transition-none"
+            class="group/item flex items-center gap-3 rounded-md py-1.5 pr-2 pl-2.5 font-mono text-sm text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[current=true]:bg-muted/60 aria-[current=true]:text-foreground motion-reduce:transition-none"
           >
             <span class="text-xs text-muted-foreground group-aria-[current=true]/item:text-brand">
               {String(index + 1).padStart(2, "0")}
             </span>
             <span class="flex-1">{section.label}</span>
             <span class="flex w-10 justify-end">
-              <span class="h-0.5 w-4 bg-muted-foreground/60 transition-[width,height,background-color] duration-300 ease-out group-hover/item:w-6 group-hover/item:bg-foreground group-aria-[current=true]/item:h-1 group-aria-[current=true]/item:w-10 group-aria-[current=true]/item:bg-brand-fill motion-reduce:transition-none" />
+              <span class="h-0.5 w-4 rounded-round bg-muted-foreground/60 transition-[width,height,background-color] duration-300 ease-out group-hover/item:w-6 group-hover/item:bg-foreground group-aria-[current=true]/item:h-1 group-aria-[current=true]/item:w-10 group-aria-[current=true]/item:bg-brand-fill motion-reduce:transition-none" />
             </span>
           </a>
         </li>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  name: string;
+  legend: string;
+  hint?: string;
+  options: readonly { value: string; label: string }[];
+}
+
+const { name, legend, hint, options } = Astro.props;
+const icons = await Promise.all(
+  options.map(option =>
+    Astro.slots.has(option.value) ? Astro.slots.render(option.value) : ""
+  )
+);
+---
+
+<fieldset class="space-y-2">
+  <legend class="mb-2 font-mono text-xs text-muted-foreground">{legend}</legend>
+  <div class="flex gap-1 rounded-lg border !border-solid p-1">
+    {
+      options.map((option, index) => (
+        <label class="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors select-none hover:text-foreground has-[:checked]:bg-muted has-[:checked]:font-medium has-[:checked]:text-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand motion-reduce:transition-none [&_svg]:size-4 [&:has(:checked)_[data-option-icon]]:text-brand">
+          <input type="radio" {name} value={option.value} class="sr-only" />
+          <span data-option-icon class="flex items-center">
+            <Fragment set:html={icons[index]} />
+          </span>
+          {option.label}
+        </label>
+      ))
+    }
+  </div>
+  {hint && <p class="text-xs text-muted-foreground">{hint}</p>}
+</fieldset>

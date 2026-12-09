@@ -1,0 +1,64 @@
+---
+import { ACCENT_OPTIONS, DEFAULT_PREFS, PREFS_KEY } from "@/lib/prefs";
+
+const config = JSON.stringify({
+  key: PREFS_KEY,
+  defaults: DEFAULT_PREFS,
+  accents: ACCENT_OPTIONS,
+});
+---
+
+<script is:inline define:vars={{ config }}>
+  (function () {
+    const settings = JSON.parse(config);
+    const allowed = {
+      theme: ["light", "dark", "system"],
+      accent: settings.accents,
+      corners: ["sharp", "soft"],
+      lines: ["dashed", "solid"],
+      iconMotion: ["on", "off"],
+    };
+
+    function read() {
+      let stored = {};
+      try {
+        stored = JSON.parse(localStorage.getItem(settings.key) || "{}") || {};
+      } catch {
+        stored = {};
+      }
+      if (!stored.theme) stored.theme = localStorage.getItem("theme");
+      const prefs = {};
+      Object.keys(allowed).forEach(function (name) {
+        prefs[name] =
+          allowed[name].indexOf(stored[name]) === -1
+            ? settings.defaults[name]
+            : stored[name];
+      });
+      return prefs;
+    }
+
+    function apply() {
+      const prefs = read();
+      const root = document.documentElement;
+      const dark =
+        prefs.theme === "dark" ||
+        (prefs.theme === "system" &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.classList.toggle("dark", dark);
+      root.style.colorScheme = dark ? "dark" : "light";
+      root.dataset.accent = prefs.accent;
+      root.dataset.corners = prefs.corners;
+      root.dataset.lines = prefs.lines;
+      root.dataset.iconMotion = prefs.iconMotion;
+    }
+
+    apply();
+    if (!window.__sitePrefsBound) {
+      window.__sitePrefsBound = true;
+      document.addEventListener("astro:after-swap", apply);
+      window
+        .matchMedia("(prefers-color-scheme: dark)")
+        .addEventListener("change", apply);
+    }
+  })();
+</script>

@@ -8,6 +8,7 @@ import {
   FolderCode,
   Hash,
   NotebookPen,
+  Palette,
   Search,
   SunMoon,
   TextSearch,
@@ -22,7 +23,7 @@ type SearchEntry = {
   title: string;
   subtitle?: string;
   url?: string;
-  action?: "toggle-theme";
+  action?: "toggle-theme" | "customize";
   keywords?: string;
   icon: string;
   external?: boolean;
@@ -148,6 +149,16 @@ const entries: SearchEntry[] = [
     icon: "theme",
     pinned: true,
   },
+  {
+    group: "actions",
+    title: "Customize the site",
+    subtitle: "theme, accent, corners, lines",
+    action: "customize",
+    keywords:
+      "settings style colour color accent corners rounded sharp lines appearance",
+    icon: "customize",
+    pinned: true,
+  },
 ];
 ---
 
@@ -187,7 +198,7 @@ const entries: SearchEntry[] = [
       class="h-14 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
     />
     <kbd
-      class="rounded border !border-solid px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground"
+      class="rounded-sm border !border-solid px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground"
       >esc</kbd
     >
   </div>
@@ -212,15 +223,15 @@ const entries: SearchEntry[] = [
     class="hidden items-center gap-4 border-t !border-solid px-4 py-2 font-mono text-[11px] text-muted-foreground sm:flex"
   >
     <span class="flex items-center gap-1.5"
-      ><kbd class="rounded border !border-solid px-1">↑</kbd><kbd
-        class="rounded border !border-solid px-1">↓</kbd
+      ><kbd class="rounded-sm border !border-solid px-1">↑</kbd><kbd
+        class="rounded-sm border !border-solid px-1">↓</kbd
       > move</span
     >
     <span class="flex items-center gap-1.5"
-      ><kbd class="rounded border !border-solid px-1">↵</kbd> open</span
+      ><kbd class="rounded-sm border !border-solid px-1">↵</kbd> open</span
     >
     <span class="flex items-center gap-1.5"
-      ><kbd class="rounded border !border-solid px-1">esc</kbd> close</span
+      ><kbd class="rounded-sm border !border-solid px-1">esc</kbd> close</span
     >
   </div>
 
@@ -243,6 +254,9 @@ const entries: SearchEntry[] = [
     ><ExternalLink className="size-4" /></template
   >
   <template data-search-icon="theme"><SunMoon className="size-4" /></template>
+  <template data-search-icon="customize"
+    ><Palette className="size-4" /></template
+  >
   <template data-search-icon="content"
     ><TextSearch className="size-4" /></template
   >
@@ -257,7 +271,7 @@ const entries: SearchEntry[] = [
     title: string;
     subtitle?: string;
     url?: string;
-    action?: "toggle-theme";
+    action?: "toggle-theme" | "customize";
     keywords?: string;
     icon: string;
     external?: boolean;
@@ -283,7 +297,7 @@ const entries: SearchEntry[] = [
     subtitle?: string;
     excerpt?: string;
     url?: string;
-    action?: "toggle-theme";
+    action?: "toggle-theme" | "customize";
     icon: string;
     external?: boolean;
   };
@@ -422,7 +436,10 @@ const entries: SearchEntry[] = [
 
     const runAction = (action: Row["action"]) => {
       if (action === "toggle-theme") {
-        document.getElementById("theme-toggle")?.click();
+        document.dispatchEvent(new CustomEvent("site:toggle-theme"));
+      }
+      if (action === "customize") {
+        document.dispatchEvent(new CustomEvent("site:open-customizer"));
       }
     };
 

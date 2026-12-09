@@ -28,6 +28,7 @@
   --color-brand: hsl(var(--brand));
   --color-brand-fill: hsl(var(--brand-fill));
   --color-radius: var(--radius);
+  --radius-round: calc(infinity * 1px);
 
   /* Chart Colors */
   --color-chart-1: hsl(var(--chart-1));
@@ -126,8 +127,70 @@
   --chart-5: 340 75% 55%;
 }
 
+html {
+  --line-style: dashed;
+}
+
+html[data-lines="solid"] {
+  --line-style: solid;
+}
+
+html[data-corners="sharp"] {
+  --radius: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-round: 0px;
+}
+
+html[data-accent="emerald"] {
+  --brand: 161 94% 24%;
+  --brand-fill: 158 64% 52%;
+}
+
+html[data-accent="blue"] {
+  --brand: 224 76% 48%;
+  --brand-fill: 213 94% 68%;
+}
+
+html[data-accent="violet"] {
+  --brand: 263 70% 50%;
+  --brand-fill: 255 92% 76%;
+}
+
+html[data-accent="rose"] {
+  --brand: 345 83% 41%;
+  --brand-fill: 351 95% 71%;
+}
+
+html.dark[data-accent="emerald"] {
+  --brand: 158 64% 52%;
+}
+
+html.dark[data-accent="blue"] {
+  --brand: 213 94% 68%;
+}
+
+html.dark[data-accent="violet"] {
+  --brand: 255 92% 76%;
+}
+
+html.dark[data-accent="rose"] {
+  --brand: 351 95% 71%;
+}
+
+*,
+::before,
+::after {
+  --tw-border-style: var(--line-style);
+  border-style: var(--line-style);
+}
+
 * {
-  @apply border-dashed border-border;
+  @apply border-border;
 
   scrollbar-width: thin;
   scrollbar-color: hsl(var(--border)) transparent;
@@ -170,11 +233,11 @@ pre {
 }
 
 @utility screen-line-before {
-  @apply relative before:absolute before:top-0 before:-left-[100vw] before:h-0 before:w-[200vw] before:border-t before:border-dashed before:border-border;
+  @apply relative before:absolute before:top-0 before:-left-[100vw] before:h-0 before:w-[200vw] before:border-t before:border-border;
 }
 
 @utility screen-line-after {
-  @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:h-0 after:w-[200vw] after:border-b after:border-dashed after:border-border;
+  @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:h-0 after:w-[200vw] after:border-b after:border-border;
 }
 
 @keyframes reveal {
@@ -214,7 +277,7 @@ a:focus-visible {
 }
 
 .copy-code {
-  @apply flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand;
+  @apply flex size-7 cursor-pointer items-center justify-center rounded-round transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand;
 }
 
 .copy-code svg {
@@ -244,7 +307,7 @@ html.theme-transition *::after {
     left: 50%;
     z-index: 70;
     padding: 4px 8px;
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     background: hsl(var(--foreground));
     color: hsl(var(--background));
     font:
@@ -363,6 +426,46 @@ html.theme-transition *::after {
     .link-inline,
     .prose a {
       transition: none;
+    }
+  }
+}
+
+@keyframes icon-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html[data-icon-motion="on"]
+    :is(a, button, label):hover
+    svg[data-draw]
+    :is(path, circle, rect, line, polyline, polygon, ellipse) {
+    stroke-dasharray: 1;
+    animation: icon-draw 650ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-customizer][open] {
+    transition: translate 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @starting-style {
+    [data-customizer][open] {
+      translate: 0 100%;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    @starting-style {
+      [data-customizer][open] {
+        translate: 100% 0;
+      }
     }
   }
 }
