@@ -13,23 +13,31 @@ const items = headings.filter(({ depth }) => depth < 3);
 {
   items.length > 0 && (
     <aside class="absolute top-0 left-full hidden h-full pl-6 xl:block">
-      <nav aria-label="On this page" class="sticky top-20 w-52">
-        <p class="mb-3 font-mono text-xs text-muted-foreground">
+      <nav
+        aria-label="On this page"
+        class="sticky top-20 flex max-h-[calc(100dvh-12rem)] w-52 flex-col"
+      >
+        <p class="mb-3 shrink-0 font-mono text-xs text-muted-foreground">
           <span class="text-brand">//</span> on this page
         </p>
-        <ul class="toc-list border-l !border-solid">
-          {items.map(({ slug, text }) => (
-            <li>
-              <a
-                href={`#${slug}`}
-                data-toc-slug={slug}
-                class="-ml-px block border-l-2 !border-solid !border-transparent py-1 pl-3 text-sm text-muted-foreground transition-colors hover:text-foreground data-[active=true]:!border-brand data-[active=true]:text-foreground"
-              >
-                {text}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div
+          data-toc-scroll
+          class="min-h-0 overflow-y-auto overscroll-contain pr-2 [scrollbar-width:thin]"
+        >
+          <ul class="toc-list border-l !border-solid">
+            {items.map(({ slug, text }) => (
+              <li>
+                <a
+                  href={`#${slug}`}
+                  data-toc-slug={slug}
+                  class="-ml-px block border-l-2 !border-solid !border-transparent py-1 pl-3 text-sm text-muted-foreground transition-colors hover:text-foreground data-[active=true]:!border-brand data-[active=true]:text-foreground"
+                >
+                  {text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
     </aside>
   )
@@ -51,6 +59,21 @@ const items = headings.filter(({ depth }) => depth < 3);
       .map(link => document.getElementById(link.dataset.tocSlug ?? ""))
       .filter(heading => heading !== null);
 
+    const scroller = document.querySelector<HTMLElement>("[data-toc-scroll]");
+    let activeSlug: string | undefined;
+
+    const keepInView = (link: HTMLAnchorElement) => {
+      if (!scroller || scroller.scrollHeight <= scroller.clientHeight) return;
+      const top = link.offsetTop - scroller.offsetTop;
+      const bottom = top + link.offsetHeight;
+      const margin = 32;
+      if (top < scroller.scrollTop + margin) {
+        scroller.scrollTop = Math.max(0, top - margin);
+      } else if (bottom > scroller.scrollTop + scroller.clientHeight - margin) {
+        scroller.scrollTop = bottom - scroller.clientHeight + margin;
+      }
+    };
+
     const update = () => {
       const passed = headings.filter(
         heading => heading.getBoundingClientRect().top < 120
@@ -59,6 +82,13 @@ const items = headings.filter(({ depth }) => depth < 3);
       links.forEach(link => {
         link.dataset.active = String(link.dataset.tocSlug === current?.id);
       });
+      if (current && current.id !== activeSlug) {
+        activeSlug = current.id;
+        const activeLink = links.find(
+          link => link.dataset.tocSlug === current.id
+        );
+        if (activeLink) keepInView(activeLink);
+      }
     };
 
     update();
