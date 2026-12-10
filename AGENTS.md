@@ -1,6 +1,6 @@
-# louai.site
+# louai.tech
 
-Louai's personal website: profile, experience, articles and projects. Static Astro 5 site, Tailwind v4, MDX content, deployed at https://louai.site.
+Louai's personal website: profile, experience, articles and projects. Static Astro 5 site, Tailwind v4, MDX content, deployed at https://louai.tech.
 
 ## Commands
 

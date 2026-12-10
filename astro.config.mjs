@@ -12,7 +12,7 @@ import { pagefind } from "./src/integrations/pagefind";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://louai.site',
+  site: 'https://louai.tech',
   integrations: [react(), mdx(), sitemap(), pagefind()],
   markdown: {
     shikiConfig: {
