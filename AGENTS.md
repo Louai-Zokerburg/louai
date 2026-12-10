@@ -9,6 +9,7 @@ pnpm dev                 # local server on :4321
 pnpm verify              # astro check + eslint + build. Run before calling any change done.
 pnpm lint:fix            # eslint auto-fix
 pnpm format <files>      # prettier on the files you touched (never on the whole repo)
+pnpm screenshots [slug]  # screenshot each project's live preview URL into its image
 ```
 
 The package manager is **pnpm** (`pnpm-lock.yaml`). Never use npm or yarn, they would create a second lockfile.
@@ -80,6 +81,7 @@ Every page follows the same shape. Copy it, do not invent a new layout.
 
 - The global `*, ::before, ::after { border-style: var(--line-style) }` rule (plus `* { border-border }`) in `global.css` is unlayered, so it beats Tailwind's layered utilities. Do not write `border-dashed` (it would ignore the visitor's line setting). A border that must always be solid or coloured needs `!`: `!border-solid`, `!border-brand`, `!border-transparent`.
 - Icons wiggle on hover: CSS in `global.css` runs `icon-wiggle` (a short `transform: rotate()` shake) on every `svg` (and any `img` marked `data-wiggle`, like the tech stack logos) inside a hovered `a`, `button` or `label` while `data-icon-motion="on"`. It uses `transform`, which stacks with Tailwind v4's separate `rotate` / `translate` / `scale` properties, so an icon's own hover motion keeps working; do not put `transform-*` utilities on icons.
+- **Project images are screenshots of the live site.** `scripts/screenshot-projects.mjs` (`pnpm screenshots`) opens each project's `preview` URL in headless Chrome (1280×800, dark scheme), saves `public/og-images/projects/<slug>.jpg` and points `image:` at it. It needs a local Chrome or Chromium (`CHROME_PATH` to override). `.github/workflows/project-screenshots.yml` runs it every Monday and commits the new images, so thumbnails follow the live projects. Projects without `preview` keep a hand-made image.
 - Every `getCollection("blog")` call must filter `({ data }) => !data.draft`, or drafts leak into lists and get their own pages.
 - Each banner command in `PROFILE_INFO.terminal` must be 29 characters or fewer. With the `~/louai $ ` prompt that is one line at desktop width; anything longer wraps mid-typing. `src/lib/terminal.ts` colours the first word, `--flags` and `"strings"`.
 - Only the first position of the first company starts expanded (`openFirstPosition` in `experience.astro` → `defaultOpen` in `position-item.astro`).

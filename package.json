@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write",
+    "screenshots": "node scripts/screenshot-projects.mjs",
     "verify": "astro check && eslint . && astro build"
   },
   "dependencies": {
@@ -54,6 +55,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "globals": "^17.15.0",
-    "pagefind": "^1.6.0"
+    "pagefind": "^1.6.0",
+    "playwright-core": "^1.65.2"
   }
 }
