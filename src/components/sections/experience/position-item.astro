@@ -1,0 +1,93 @@
+---
+import { Code2, ChevronDown } from "lucide-react";
+import type { ExperiencePosition } from "@/lib/types";
+import Badge from "@/components/ui/badge.astro";
+import { markdownToHtml } from "@/lib/markdown";
+
+interface Props {
+  position: ExperiencePosition;
+  defaultOpen?: boolean;
+}
+
+const { position, defaultOpen = false } = Astro.props;
+
+const panelId = `position-${`${position.title}-${position.year}`
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")}`;
+---
+
+<div class="position-item group/position" data-open={String(defaultOpen)}>
+  <div class="block w-full text-left">
+    <div class="relative z-1 mb-1 flex items-center space-x-3">
+      <Code2 className="size-4 bg-background" />
+      <h3 class="text-base font-black underline-offset-4">
+        {position.title}
+      </h3>
+    </div>
+    <span
+      class="flex items-center gap-2 pl-7 font-mono text-sm text-muted-foreground"
+    >
+      {position.year}
+    </span>
+  </div>
+
+  <div class="mt-2 mb-3">
+    <div
+      id={panelId}
+      inert={!defaultOpen}
+      class="position-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-data-[open=true]/position:grid-rows-[1fr] motion-reduce:transition-none"
+    >
+      <div class="overflow-hidden">
+        <div
+          class="ml-7 max-w-[65ch] text-sm leading-6 text-foreground/80 [&_li]:relative [&_li]:pl-5 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:font-mono [&_li]:before:text-brand [&_li]:before:content-['▸'] [&_strong]:font-medium [&_strong]:text-foreground [&_ul]:space-y-2.5"
+          set:html={markdownToHtml(position.description, "")}
+        />
+
+        {
+          position.skills.length > 0 && (
+            <div class="mt-2 ml-7 flex max-w-full flex-wrap items-center justify-start gap-1.5 py-2">
+              {position.skills.map(skill => (
+                <Badge>{skill}</Badge>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <button
+      type="button"
+      aria-expanded={defaultOpen ? "true" : "false"}
+      aria-controls={panelId}
+      class="position-toggle mt-1 ml-7 flex cursor-pointer items-center gap-1 rounded-sm border px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    >
+      <span class="position-toggle-label">
+        {defaultOpen ? "show less" : "show more"}
+      </span>
+      <ChevronDown
+        className="size-3 transition-transform duration-300 group-data-[open=true]/position:rotate-180"
+      />
+    </button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document
+      .querySelectorAll<HTMLButtonElement>(".position-toggle")
+      .forEach(button => {
+        button.addEventListener("click", () => {
+          const item = button.closest<HTMLElement>(".position-item");
+          const panel = item?.querySelector<HTMLElement>(".position-panel");
+          const label = button.querySelector(".position-toggle-label");
+          if (!item || !panel) return;
+
+          const open = item.dataset.open !== "true";
+          item.dataset.open = String(open);
+          panel.inert = !open;
+          button.setAttribute("aria-expanded", String(open));
+          if (label) label.textContent = open ? "show less" : "show more";
+        });
+      });
+  });
+</script>

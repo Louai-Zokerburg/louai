@@ -10,6 +10,13 @@ import ExperienceItem from "./experience-item.astro";
 <Box>
   <BoxHeader eyebrow="experience" id="experience" />
   <BoxContent className="p-0">
-    {EXPERIENCES.map(experience => <ExperienceItem experience={experience} />)}
+    {
+      EXPERIENCES.map((experience, index) => (
+        <ExperienceItem
+          experience={experience}
+          openFirstPosition={index === 0}
+        />
+      ))
+    }
   </BoxContent>
 </Box>
