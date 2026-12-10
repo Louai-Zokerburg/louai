@@ -84,14 +84,18 @@ const entries: SearchEntry[] = [
     keywords: "core projects",
     icon: "section",
   },
-  {
-    group: "sections",
-    title: "Side hustles",
-    subtitle: "projects",
-    url: "/projects#side-hustles",
-    keywords: "side projects",
-    icon: "section",
-  },
+  ...(projects.some(project => project.data.type === "side")
+    ? [
+        {
+          group: "sections",
+          title: "Side hustles",
+          subtitle: "projects",
+          url: "/projects#side-hustles",
+          keywords: "side projects",
+          icon: "section",
+        },
+      ]
+    : []),
   ...articles.map(article => ({
     group: "articles",
     title: article.data.title,
