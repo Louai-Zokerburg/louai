@@ -1,11 +1,11 @@
 export type ExperiencePosition = {
-    title: string;
-    year: string;
-    description: string;
-    skills: string[];
+  title: string;
+  year: string;
 };
 
 export type Experience = {
-    company: string;
-    positions: ExperiencePosition[];
+  company: string;
+  about?: string;
+  positions: ExperiencePosition[];
+  points?: string[];
 };

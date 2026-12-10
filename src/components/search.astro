@@ -117,9 +117,10 @@ const entries: SearchEntry[] = [
     title: experience.company,
     subtitle: experience.positions[0]?.title,
     url: "/#experience",
-    keywords: experience.positions
-      .flatMap(position => [position.title, ...position.skills])
-      .join(" "),
+    keywords: [
+      ...experience.positions.map(position => position.title),
+      experience.about ?? "",
+    ].join(" "),
     icon: "work",
   })),
   {
