@@ -21,15 +21,18 @@ const projects = defineCollection({
   schema: () =>
     z.object({
       name: z.string(),
-      technologies: z.array(z.string()),
       description: z.string(),
+      kind: z.enum(["work", "personal"]),
+      role: z.string(),
+      period: z.string(),
+      technologies: z.array(z.string()),
+      points: z.array(z.string()).min(1),
+      workedOn: z.array(z.string()).min(1),
+      learned: z.array(z.string()).min(1),
       image: z.string().optional(),
       sourceCode: z.string().optional(),
       preview: z.string().optional(),
-      type: z.union([
-        z.literal("core"),
-        z.literal("side"),
-      ])
+      type: z.union([z.literal("core"), z.literal("side")]),
     }),
 });
 

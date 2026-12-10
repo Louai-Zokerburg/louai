@@ -24,7 +24,7 @@ The package manager is **pnpm** (`pnpm-lock.yaml`). Never use npm or yarn, they 
 | Nav links, social links | `src/lib/constants/index.ts` |
 | Site title, description, default OG image | `src/lib/config.ts` |
 | Articles | `src/data/blog/*.mdx`, use the `add-article` skill |
-| Projects | `src/data/projects/*.mdx`, use the `add-project` skill. Spell `technologies` the canonical way (`React`, `Next.js`, `Tailwind CSS`, `TanStack Query`, `shadcn/ui`). |
+| Projects | `src/data/projects/*.mdx`, use the `add-project` skill. Frontmatter only, no body: `project-layout.astro` renders every project the same way (description, role · period, live preview frame, technologies, then `points`, `workedOn`, `learned`). `kind: work` labels the badges "technologies i worked with", `kind: personal` "tech stack". Quote list items. Spell `technologies` the canonical way (`React`, `Next.js`, `Tailwind CSS`, `TanStack Query`, `shadcn/ui`). |
 | Frontmatter schema for both | `src/content.config.ts` |
 | Theme colours (shadcn tokens + `brand`, light + dark), scroll reveal | `src/styles/global.css` |
 | Article body styles | `src/styles/mdx.css` |

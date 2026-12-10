@@ -1,0 +1,49 @@
+---
+import { ExternalLink } from "lucide-react";
+
+interface Props {
+  image: string;
+  url?: string;
+  name: string;
+}
+
+const { image, url, name } = Astro.props;
+const host = url ? new URL(url).host.replace(/^www\./, "") : undefined;
+const Frame = url ? "a" : "div";
+---
+
+<Frame
+  href={url}
+  target={url ? "_blank" : undefined}
+  rel={url ? "noopener" : undefined}
+  aria-label={url ? `Open ${host} in a new tab` : undefined}
+  class="group block overflow-hidden rounded-lg border bg-muted/40 transition-colors hover:!border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none"
+>
+  <div class="flex items-center gap-3 border-b px-3 py-2">
+    <div class="flex gap-1.5" aria-hidden="true">
+      <span class="size-2.5 rounded-full bg-foreground/15"></span>
+      <span class="size-2.5 rounded-full bg-foreground/15"></span>
+      <span class="size-2.5 rounded-full bg-foreground/15"></span>
+    </div>
+    {
+      host && (
+        <span class="mx-auto flex min-w-0 items-center gap-1.5 rounded-round border bg-background px-3 py-0.5 font-mono text-xs text-muted-foreground">
+          <span class="truncate">{host}</span>
+          <ExternalLink className="size-3 shrink-0 transition-colors group-hover:text-brand" />
+        </span>
+      )
+    }
+    <div class="w-[42px]" aria-hidden="true"></div>
+  </div>
+  <div class="overflow-hidden">
+    <img
+      src={image}
+      alt={`Screenshot of ${name}`}
+      width="1280"
+      height="800"
+      loading="lazy"
+      decoding="async"
+      class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+    />
+  </div>
+</Frame>

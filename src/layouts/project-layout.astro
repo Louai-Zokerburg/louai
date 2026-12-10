@@ -1,38 +1,52 @@
 ---
-import { capitalizeFirstLetter } from "@/lib/utils";
+import type { CollectionEntry } from "astro:content";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import Layout from "./layout.astro";
-import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/navbar/index.astro";
 import ReadingProgress from "@/components/reading-progress.astro";
 import Footer from "@/components/footer.astro";
 import Github from "@/components/ui/icons/github.astro";
-
-import { ExternalLink } from "lucide-react";
-
 import Pattern from "@/components/ui/pattern.astro";
-
 import Box from "@/components/box/index.astro";
 import BoxTitle from "@/components/box/title.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxContent from "@/components/box/content.astro";
-
 import LinkBtn from "@/components/ui/link-btn.astro";
 import Badge from "@/components/ui/badge.astro";
+import ProjectPreview from "@/components/project-preview.astro";
+import { markdownToHtml } from "@/lib/markdown";
 
 interface Props {
-  title: string;
-  technologies: string[];
-  sourceCode?: string;
-  preview?: string;
-  image?: string;
-  description: string;
+  project: CollectionEntry<"projects">;
 }
 
-const { title, technologies, description, preview, sourceCode, image } =
-  Astro.props;
+const { project } = Astro.props;
+const {
+  name,
+  description,
+  kind,
+  role,
+  period,
+  technologies,
+  points,
+  workedOn,
+  learned,
+  image,
+  preview,
+  sourceCode,
+} = project.data;
+
+const listSections = [
+  { eyebrow: "main points", items: points },
+  { eyebrow: "what i worked on", items: workedOn },
+  { eyebrow: "what i learned", items: learned },
+];
+
+const toList = (items: string[]) =>
+  markdownToHtml(items.map(item => `- ${item}`).join("\n"), "");
 ---
 
-<Layout title={`${title}`} ogImage={image} description={description}>
+<Layout title={name} ogImage={image} description={description}>
   <ReadingProgress />
   <Navbar className="top-1" />
 
@@ -57,7 +71,7 @@ const { title, technologies, description, preview, sourceCode, image } =
           {
             sourceCode && (
               <LinkBtn
-                ariaLabel="Source code"
+                ariaLabel="Source code on GitHub"
                 target="_blank"
                 className="text-xs"
                 variant="default"
@@ -71,13 +85,13 @@ const { title, technologies, description, preview, sourceCode, image } =
           {
             preview && (
               <LinkBtn
-                ariaLabel="Deployed App"
+                ariaLabel="Open the live site"
                 target="_blank"
                 className="text-xs"
                 variant="default"
                 href={preview}
               >
-                Preview
+                Live site
                 <ExternalLink className="size-3" />
               </LinkBtn>
             )
@@ -87,33 +101,64 @@ const { title, technologies, description, preview, sourceCode, image } =
     </Pattern>
 
     <Box>
-      <BoxHeader>
-        <BoxTitle className="text-2xl !font-black md:text-3xl"
-          ><span data-pagefind-meta="title">{capitalizeFirstLetter(title)}</span
-          ></BoxTitle
-        >
+      <BoxHeader className="pt-4">
+        <BoxTitle className="text-2xl !font-black md:text-3xl">
+          <span data-pagefind-meta="title">{name}</span>
+        </BoxTitle>
       </BoxHeader>
-
-      <BoxContent className="space-y-4">
-        <div class="flex flex-wrap gap-1.5">
-          {
-            technologies.map(technology => {
-              return <Badge>{technology}</Badge>;
-            })
-          }
-        </div>
+      <BoxContent className="space-y-2">
+        <p class="text-foreground/80">{description}</p>
+        <p class="font-mono text-xs text-muted-foreground">
+          {role} · {period}
+        </p>
       </BoxContent>
     </Box>
+
+    {
+      image && (
+        <>
+          <Pattern />
+          <Box>
+            <BoxHeader eyebrow="preview" />
+            <BoxContent>
+              <ProjectPreview image={image} url={preview} name={name} />
+            </BoxContent>
+          </Box>
+        </>
+      )
+    }
 
     <Pattern />
 
-    <Box className="min-w-full">
-      <BoxContent className="pt-8">
-        <article class="prose min-w-full">
-          <slot />
-        </article>
+    <Box>
+      <BoxHeader
+        eyebrow={kind === "personal"
+          ? "tech stack"
+          : "technologies i worked with"}
+      />
+      <BoxContent className="flex flex-wrap gap-1.5">
+        {technologies.map(technology => <Badge>{technology}</Badge>)}
       </BoxContent>
     </Box>
+
+    {
+      listSections.map(section => (
+        <>
+          <Pattern />
+          <Box>
+            <BoxHeader eyebrow={section.eyebrow} />
+            <BoxContent>
+              <div
+                class="max-w-[65ch] text-sm leading-6 text-foreground/80 [&_li]:relative [&_li]:pl-5 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:font-mono [&_li]:before:text-brand [&_li]:before:content-['▸'] [&_strong]:font-medium [&_strong]:text-foreground [&_ul]:space-y-2"
+                set:html={toList(section.items)}
+              />
+            </BoxContent>
+          </Box>
+        </>
+      ))
+    }
+
+    <slot />
   </main>
 </Layout>
 
