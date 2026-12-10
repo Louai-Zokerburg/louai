@@ -23,7 +23,7 @@ The package manager is **pnpm** (`pnpm-lock.yaml`). Never use npm or yarn, they 
 | Tech stack (each entry needs a `category` from `TECH_STACK_CATEGORIES`, and either a colour `logo` from `public/icons/tech/` (Devicon, MIT; add `logoDark` when the logo vanishes on dark) or a lucide `icon` for concepts) | `src/lib/constants/tech-stack.ts` |
 | Nav links, social links | `src/lib/constants/index.ts` |
 | Site title, description, default OG image | `src/lib/config.ts` |
-| Articles | `src/data/blog/*.mdx`, use the `add-article` skill |
+| Articles | `src/data/blog/*.mdx`, use the `add-article` skill. The `.md` files are imports of Louai's dev.to posts (user `louaiboumediene`, public API `https://dev.to/api/articles/<id>`); plain Markdown, so `<` and `{` need no escaping. |
 | Projects | `src/data/projects/*.mdx`, use the `add-project` skill. Frontmatter only, no body: `project-layout.astro` renders every project the same way (description, role · period, live preview frame, technologies, then `points`, `workedOn`, `learned`). `kind: work` labels the badges "technologies i worked with", `kind: personal` "tech stack". Quote list items. Spell `technologies` the canonical way (`React`, `Next.js`, `Tailwind CSS`, `TanStack Query`, `shadcn/ui`). |
 | Frontmatter schema for both | `src/content.config.ts` |
 | Theme colours (shadcn tokens + `brand`, light + dark), scroll reveal | `src/styles/global.css` |
