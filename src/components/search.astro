@@ -8,9 +8,7 @@ import {
   FolderCode,
   Hash,
   NotebookPen,
-  Palette,
   Search,
-  SunMoon,
   TextSearch,
 } from "lucide-react";
 
@@ -23,7 +21,6 @@ type SearchEntry = {
   title: string;
   subtitle?: string;
   url?: string;
-  action?: "toggle-theme" | "customize";
   keywords?: string;
   icon: string;
   external?: boolean;
@@ -140,25 +137,6 @@ const entries: SearchEntry[] = [
     external: true,
     pinned: true,
   })),
-  {
-    group: "actions",
-    title: "Toggle theme",
-    subtitle: "light / dark",
-    action: "toggle-theme",
-    keywords: "dark light mode color",
-    icon: "theme",
-    pinned: true,
-  },
-  {
-    group: "actions",
-    title: "Customize the site",
-    subtitle: "theme, accent, corners, lines",
-    action: "customize",
-    keywords:
-      "settings style colour color accent corners rounded sharp lines appearance",
-    icon: "customize",
-    pinned: true,
-  },
 ];
 ---
 
@@ -192,7 +170,7 @@ const entries: SearchEntry[] = [
       aria-expanded="true"
       aria-controls="search-results"
       aria-autocomplete="list"
-      placeholder="Jump to a page, section, article…"
+      placeholder="Search articles, projects and pages…"
       autocomplete="off"
       spellcheck="false"
       class="h-14 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
@@ -253,10 +231,6 @@ const entries: SearchEntry[] = [
   <template data-search-icon="link"
     ><ExternalLink className="size-4" /></template
   >
-  <template data-search-icon="theme"><SunMoon className="size-4" /></template>
-  <template data-search-icon="customize"
-    ><Palette className="size-4" /></template
-  >
   <template data-search-icon="content"
     ><TextSearch className="size-4" /></template
   >
@@ -271,7 +245,6 @@ const entries: SearchEntry[] = [
     title: string;
     subtitle?: string;
     url?: string;
-    action?: "toggle-theme" | "customize";
     keywords?: string;
     icon: string;
     external?: boolean;
@@ -297,7 +270,6 @@ const entries: SearchEntry[] = [
     subtitle?: string;
     excerpt?: string;
     url?: string;
-    action?: "toggle-theme" | "customize";
     icon: string;
     external?: boolean;
   };
@@ -310,7 +282,6 @@ const entries: SearchEntry[] = [
     "projects",
     "experience",
     "links",
-    "actions",
   ];
   const PER_GROUP = 5;
 
@@ -434,17 +405,8 @@ const entries: SearchEntry[] = [
       }
     };
 
-    const runAction = (action: Row["action"]) => {
-      if (action === "toggle-theme") {
-        document.dispatchEvent(new CustomEvent("site:toggle-theme"));
-      }
-      if (action === "customize") {
-        document.dispatchEvent(new CustomEvent("site:open-customizer"));
-      }
-    };
-
     const optionElement = (row: Row, id: string) => {
-      const option = document.createElement(row.url ? "a" : "button");
+      const option = document.createElement("a");
       option.id = id;
       option.setAttribute("role", "option");
       option.setAttribute("aria-selected", "false");
@@ -456,13 +418,6 @@ const entries: SearchEntry[] = [
           option.target = "_blank";
           option.rel = "noopener noreferrer";
         }
-      }
-      if (option instanceof HTMLButtonElement) {
-        option.type = "button";
-        option.addEventListener("click", () => {
-          dialog.close();
-          runAction(row.action);
-        });
       }
 
       const iconBox = document.createElement("span");
@@ -523,7 +478,6 @@ const entries: SearchEntry[] = [
       title: entry.title,
       subtitle: entry.subtitle,
       url: entry.url,
-      action: entry.action,
       icon: entry.icon,
       external: entry.external,
     });
@@ -585,26 +539,28 @@ const entries: SearchEntry[] = [
       }
       const response = await pagefind.debouncedSearch(query, {}, 120);
       if (!response || run !== state.run) return;
-      const data = await Promise.all(
-        response.results.slice(0, 6).map(result => result.data())
-      );
+      const data = (
+        await Promise.all(
+          response.results.slice(0, 12).map(result => result.data())
+        )
+      )
+        .filter(
+          item => item.meta.type === "article" || item.meta.type === "project"
+        )
+        .slice(0, 6);
       if (run !== state.run) return;
 
       const pathOf = (url?: string) =>
         (url ?? "").split(/[?#]/)[0].replace(/(.)\/$/, "$1");
       const shown = new Set(
-        nav.flatMap(({ rows }) =>
-          rows
-            .filter(row => !row.url?.includes("#"))
-            .map(row => pathOf(row.url))
-        )
+        nav.flatMap(({ rows }) => rows.map(row => pathOf(row.url)))
       );
       const content = data
         .map(contentRow)
-        .filter(row => !shown.has(pathOf(row.url)));
+        .filter(row => row.url?.includes("#") || !shown.has(pathOf(row.url)));
       const activeId = options()[state.active]?.id;
       render(
-        [...nav, { group: "in content", rows: content }],
+        [...nav, { group: "in articles & projects", rows: content }],
         navCount + content.length === 0 ? `no matches for “${query}”` : ""
       );
       const keep = options().findIndex(option => option.id === activeId);
